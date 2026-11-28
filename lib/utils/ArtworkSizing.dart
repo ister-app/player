@@ -47,7 +47,7 @@ class ArtworkSizing {
   /// [url] asking for the [bucket]-wide variant, or unchanged when [bucket] is
   /// null or [url] is not a server artwork download.
   ///
-  /// Only `…/images/{id}/download` urls are touched. Everything else —
+  /// Only `…/images/{id}/download` and `…/photo/{id}/thumb` urls are touched. Everything else —
   /// downloaded artwork (`file:`), third-party podcast art, comic pages and
   /// epub resources — passes through untouched, which is what keeps the
   /// offline paths and their manifests out of this entirely.
@@ -74,5 +74,9 @@ class ArtworkSizing {
     return params.isEmpty ? base : '$base?${params.join('&')}';
   }
 
-  static final RegExp _artworkDownload = RegExp(r'/images/[^/]+/download$');
+  // A photo's thumbnail endpoint takes the same `width` buckets (it has one more,
+  // 1920, which this ladder never asks for: above 1280 the width is dropped and
+  // the server answers with the stored preview).
+  static final RegExp _artworkDownload =
+      RegExp(r'/(images/[^/]+/download|photo/[^/]+/thumb)$');
 }

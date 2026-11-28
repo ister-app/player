@@ -111,6 +111,18 @@ so; check the library a little later.
 The folder layout, the platform folder names and the per-platform rules are described in the
 server's naming conventions. Playing, saves and achievements from the user's side: [Games](10-games.md).
 
+## Photo folders
+
+Photos are personal: after a scan nobody sees the photos in a new folder until an administrator
+says whose they are. *Settings › Photo folders* lists every top-level folder of the photo
+libraries with its photo count — a folder nobody was given yet is marked. Give each folder to
+**one person**, to **Everyone** (every user who may see the library), or back to **Nobody**.
+
+A folder that belongs to an album is listed too, but cannot be assigned: its album decides who
+sees it. Uploads from a person's phone land in the folder you gave them, so assign existing
+folders before people start backing up. You do not see other people's photos yourself — being an
+administrator makes no difference there. From the user's side: [Photos](11-photos.md).
+
 ## Podcasts
 
 Managing which podcasts the server carries is an admin task. In a podcast library, **Add podcast** subscribes the server to a new feed, and **Unsubscribe** on a podcast's page removes it. Ordinary users can browse, download and play episodes, but never see these controls.

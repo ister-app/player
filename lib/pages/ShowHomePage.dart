@@ -1,3 +1,4 @@
+import 'package:player/components/photos/PhotoLibraryView.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:graphql_flutter/graphql_flutter.dart';
@@ -541,6 +542,22 @@ class _ShowHomePageState extends State<ShowHomePage> {
               _selectLibrary(libraries.first);
             });
           }
+        }
+
+        // A photo library is not a catalogue to browse and sort but a place of
+        // its own (timeline, albums, folders, places), so it replaces the whole
+        // discover/browse body and keeps only the library switcher.
+        if (_selectedLibraryType == Enum$LibraryType.PHOTO) {
+          return Scaffold(
+            appBar: AppBar(
+              title: _libraryTitle(context, libraries),
+              titleSpacing: 8,
+            ),
+            body: PhotoLibraryView(
+              key: ValueKey('photo-library-${_selectedLibraryId ?? ''}'),
+              serverName: widget.serverName,
+            ),
+          );
         }
 
         return Scaffold(

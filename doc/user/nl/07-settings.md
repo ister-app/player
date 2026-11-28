@@ -104,3 +104,4 @@ De pagina **Over & bronvermelding** vermeldt de externe bronnen — zoals levera
 - Gebruikers en bibliotheken beheren (beheerders): [Beheer](09-admin.md)
 - Platformspecifieke bijzonderheden: [Platforms](08-platforms.md)
 - Games spelen uit een gamebibliotheek: [Games](10-games.md)
+- Je foto's, de telefoon-backup en gedeelde albums: [Foto's](11-photos.md)

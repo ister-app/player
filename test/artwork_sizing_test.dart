@@ -158,4 +158,17 @@ void main() {
       expect(huge.memCacheWidth, 1800);
     });
   });
+
+  test('a photo thumbnail takes the same width buckets as artwork', () {
+    expect(
+      ArtworkSizing.sizedUrl('http://node/photo/abc/thumb?token=t', 320),
+      'http://node/photo/abc/thumb?width=320&token=t',
+    );
+    // No bucket (a surface wider than the top one): the server's stored preview.
+    expect(ArtworkSizing.sizedUrl('http://node/photo/abc/thumb?token=t', null),
+        'http://node/photo/abc/thumb?token=t');
+    // The full-size and original endpoints are not sized.
+    expect(ArtworkSizing.sizedUrl('http://node/photo/abc/full?token=t', 320),
+        'http://node/photo/abc/full?token=t');
+  });
 }

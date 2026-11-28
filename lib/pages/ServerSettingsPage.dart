@@ -1,3 +1,4 @@
+import 'package:player/components/photos/PhotoRootsAdminPage.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
@@ -166,6 +167,16 @@ class ServerSettingsPage extends StatelessWidget {
                     trailing: const Icon(Icons.chevron_right),
                     onTap: () =>
                         AutoRouter.of(context).push(AdminLibrariesRoute()),
+                  ),
+                  const Divider(height: 1, indent: 56),
+                  ListTile(
+                    key: const ValueKey('settings-tile-photo-roots'),
+                    leading: const Icon(Icons.folder_shared_outlined),
+                    title: Text(loc.photosRootsTitle),
+                    subtitle: Text(loc.photosRootsSubtitle),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(
+                        builder: (_) => PhotoRootsAdminPage(serverName: serverName))),
                   ),
                   // Hidden where no folder can be picked (a platform without a source
                   // implementation): an entry that can only say "not here" is just noise.

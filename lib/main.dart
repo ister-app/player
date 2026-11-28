@@ -34,6 +34,7 @@ import 'utils/download/DownloadForegroundService.dart';
 import 'utils/download/DownloadWakelock.dart';
 import 'utils/download/DownloadService.dart';
 import 'utils/games/GameLibraryService.dart';
+import 'utils/photos/PhotoBackupService.dart';
 import 'utils/games/GamePlatformSupport.dart';
 import 'utils/download/MusicCacheService.dart';
 
@@ -155,6 +156,9 @@ Future<void> main() async {
   // Game installs form their own queue; an install the previous run left
   // half-way continues now (desktop only, where games can be played).
   if (kGamesSupported) unawaited(GameLibraryService.instance.ensureStarted());
+  // Re-arms the background schedule and backs up what is new; a no-op where
+  // there is no camera roll (everything but Android and iOS).
+  unawaited(PhotoBackupService.instance.ensureStarted());
   unawaited(DownloadService.instance.ensureStarted().then((_) {
     MusicCacheService.instance.ensurePeriodic();
     for (final server in DownloadService.instance.store.loadedServers) {

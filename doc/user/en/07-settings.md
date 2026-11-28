@@ -104,3 +104,4 @@ The **About & data sources** page credits the external sources — such as metad
 - Managing users and libraries (admins): [Administration](09-admin.md)
 - Platform-specific notes: [Platforms](08-platforms.md)
 - Playing games from a game library: [Games](10-games.md)
+- Your photos, the phone backup and shared albums: [Photos](11-photos.md)

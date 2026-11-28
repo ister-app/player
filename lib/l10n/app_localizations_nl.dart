@@ -3712,4 +3712,453 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get uploadUnfinishedHomeBodyUnnamed =>
       'Hij is gestopt voordat het klaar was. Verdergaan waar het bleef?';
+
+  @override
+  String get photosTabTimeline => 'Tijdlijn';
+
+  @override
+  String get photosTabAlbums => 'Albums';
+
+  @override
+  String get photosTabFolders => 'Mappen';
+
+  @override
+  String get photosTabPlaces => 'Plaatsen';
+
+  @override
+  String get photosFavorites => 'Favorieten';
+
+  @override
+  String get photosTrash => 'Prullenbak';
+
+  @override
+  String get photosSharedLibrary => 'Gedeeld met iedereen';
+
+  @override
+  String get photosMine => 'Mijn foto\'s';
+
+  @override
+  String get photosEmptyTimeline => 'Nog geen foto\'s';
+
+  @override
+  String get photosEmptyTimelineHint =>
+      'Foto\'s die je toevoegt of vanaf je telefoon back-upt verschijnen hier.';
+
+  @override
+  String get photosEmptyList => 'Hier staat niets';
+
+  @override
+  String photosSelectedCount(int count) {
+    return '$count geselecteerd';
+  }
+
+  @override
+  String get photosAddToAlbum => 'Toevoegen aan album';
+
+  @override
+  String get photosRemoveFromAlbum => 'Uit album halen';
+
+  @override
+  String get photosMoveToTrash => 'Naar prullenbak';
+
+  @override
+  String photosMoveToTrashConfirm(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count foto\'s naar de prullenbak verplaatsen?',
+      one: 'Deze foto naar de prullenbak verplaatsen?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String photosTrashRetentionNote(int days) {
+    return 'Foto\'s in de prullenbak worden na $days dagen definitief verwijderd.';
+  }
+
+  @override
+  String get photosRestore => 'Terugzetten';
+
+  @override
+  String get photosDeleteForever => 'Definitief verwijderen';
+
+  @override
+  String photosDeleteForeverConfirm(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count foto\'s definitief verwijderen? Dit kan niet ongedaan worden gemaakt.',
+      one: 'Deze foto definitief verwijderen? Dit kan niet ongedaan worden gemaakt.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get photosEmptyTrash => 'Prullenbak legen';
+
+  @override
+  String get photosEmptyTrashConfirm =>
+      'Alles in de prullenbak wordt definitief verwijderd. Dit kan niet ongedaan worden gemaakt.';
+
+  @override
+  String get photosTrashIsEmpty => 'De prullenbak is leeg';
+
+  @override
+  String get photosFavorite => 'Favoriet';
+
+  @override
+  String get photosUnfavorite => 'Uit favorieten halen';
+
+  @override
+  String get photosInfo => 'Info';
+
+  @override
+  String get photosDownloadOriginal => 'Origineel opslaan';
+
+  @override
+  String photosSavedTo(String path) {
+    return 'Opgeslagen in $path';
+  }
+
+  @override
+  String get photosSlideshow => 'Diashow';
+
+  @override
+  String get photosJumpToDate => 'Naar datum';
+
+  @override
+  String get photosNewAlbum => 'Nieuw album';
+
+  @override
+  String get photosAlbumName => 'Naam van het album';
+
+  @override
+  String get photosCreate => 'Aanmaken';
+
+  @override
+  String photosPhotoCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count foto\'s',
+      one: '1 foto',
+      zero: 'Geen foto\'s',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get photosNoAlbums => 'Nog geen albums';
+
+  @override
+  String get photosNoAlbumsHint =>
+      'Verzamel foto\'s in een album en deel het met anderen.';
+
+  @override
+  String get photosShareAlbum => 'Album delen';
+
+  @override
+  String get photosAlbumMembers => 'Gedeeld met';
+
+  @override
+  String get photosAlbumNotShared => 'Alleen jij kunt dit album zien.';
+
+  @override
+  String get photosAddMember => 'Iemand toevoegen';
+
+  @override
+  String get photosRoleViewer => 'Kan bekijken';
+
+  @override
+  String get photosRoleContributor => 'Kan foto\'s toevoegen';
+
+  @override
+  String get photosRoleManager => 'Kan beheren';
+
+  @override
+  String get photosRemoveMember => 'Toegang intrekken';
+
+  @override
+  String get photosAlbumOwner => 'Eigenaar';
+
+  @override
+  String get photosRenameAlbum => 'Album hernoemen';
+
+  @override
+  String get photosDeleteAlbum => 'Album verwijderen';
+
+  @override
+  String get photosDeleteAlbumConfirm =>
+      'Foto\'s die naar dit album zijn geüpload gaan naar de prullenbak. Foto\'s die uit een library zijn toegevoegd blijven waar ze zijn.';
+
+  @override
+  String get photosLeaveAlbum => 'Album verlaten';
+
+  @override
+  String get photosLeaveAlbumConfirm =>
+      'Je ziet dit album en de foto\'s erin daarna niet meer.';
+
+  @override
+  String get photosSetAsCover => 'Als albumcover gebruiken';
+
+  @override
+  String photosSharedBy(String name) {
+    return 'Gedeeld door $name';
+  }
+
+  @override
+  String get photosAddPhotos => 'Foto\'s toevoegen';
+
+  @override
+  String photosUploadProgress(int done, int total) {
+    return 'Uploaden: $done van $total';
+  }
+
+  @override
+  String photosUploadDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count foto\'s toegevoegd',
+      one: '1 foto toegevoegd',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String photosUploadDuplicates(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count stonden er al',
+      one: '1 stond er al',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String photosUploadFailed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count konden niet worden geüpload',
+      one: '1 kon niet worden geüpload',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get photosUploadUnavailable =>
+      'Deze server accepteert geen foto-uploads.';
+
+  @override
+  String get photosNoFolders => 'Geen mappen';
+
+  @override
+  String get photosNoPlaces => 'Nog geen plaatsen';
+
+  @override
+  String get photosNoPlacesHint =>
+      'Foto\'s die met locatie aan zijn gemaakt verschijnen hier.';
+
+  @override
+  String get photosMap => 'Kaart';
+
+  @override
+  String get photosLive => 'Live';
+
+  @override
+  String get photosNoPreview => 'Geen voorbeeld';
+
+  @override
+  String get photosDetailTaken => 'Gemaakt';
+
+  @override
+  String get photosDetailFile => 'Bestand';
+
+  @override
+  String get photosDetailCamera => 'Camera';
+
+  @override
+  String get photosDetailPlace => 'Plaats';
+
+  @override
+  String get photosDetailFolder => 'Map';
+
+  @override
+  String get photosDetailAlbums => 'Albums';
+
+  @override
+  String get photosDetailUploadedBy => 'Geüpload door';
+
+  @override
+  String get photosBackup => 'Telefoon-backup';
+
+  @override
+  String get photosBackupEnable => 'Foto\'s van dit apparaat back-uppen';
+
+  @override
+  String get photosBackupEnableHint =>
+      'Nieuwe foto\'s en video\'s worden gekopieerd naar je eigen foto\'s op deze server.';
+
+  @override
+  String get photosBackupWifiOnly => 'Alleen via wifi';
+
+  @override
+  String get photosBackupCharging => 'Op de achtergrond alleen tijdens opladen';
+
+  @override
+  String get photosBackupAlbums => 'Albums om te back-uppen';
+
+  @override
+  String get photosBackupAllAlbums => 'Alle foto\'s';
+
+  @override
+  String get photosBackupNow => 'Nu back-uppen';
+
+  @override
+  String get photosBackupUpToDate => 'Alles is geback-upt';
+
+  @override
+  String photosBackupRunning(int done, int total) {
+    return 'Back-uppen: $done van $total';
+  }
+
+  @override
+  String get photosBackupChecking => 'Zoeken naar nieuwe foto\'s…';
+
+  @override
+  String get photosBackupWaitingWifi => 'Wacht op wifi';
+
+  @override
+  String photosBackupPending(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count foto\'s wachten',
+      one: '1 foto wacht',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String photosBackupLastRun(String when) {
+    return 'Laatste backup: $when';
+  }
+
+  @override
+  String get photosBackupNever => 'Nog niet geback-upt';
+
+  @override
+  String photosBackupErrors(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count mislukt; worden de volgende keer opnieuw geprobeerd',
+      one: '1 mislukt; wordt de volgende keer opnieuw geprobeerd',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get photosBackupPermission =>
+      'Ister heeft toegang tot je foto\'s nodig om ze te back-uppen.';
+
+  @override
+  String get photosBackupGrant => 'Toegang geven';
+
+  @override
+  String get photosBackupIosNote =>
+      'iOS bepaalt wanneer een backup op de achtergrond mag draaien, meestal terwijl de telefoon via wifi aan de lader ligt. Open de app om meteen te back-uppen.';
+
+  @override
+  String photosBackupOtherServer(String server) {
+    return 'Dit apparaat back-upt naar $server. Zet het daar eerst uit.';
+  }
+
+  @override
+  String get photosFreeUpSpace => 'Ruimte vrijmaken';
+
+  @override
+  String photosFreeUpSpaceBody(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count foto\'s ($size) staan veilig op de server en kunnen van dit apparaat worden verwijderd.',
+      one:
+          '1 foto ($size) staat veilig op de server en kan van dit apparaat worden verwijderd.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get photosFreeUpSpaceNone =>
+      'Niets om vrij te maken. Alleen foto\'s waarvan de server heeft bevestigd dat hij ze heeft, worden aangeboden.';
+
+  @override
+  String get photosFreeUpSpaceConfirm => 'Van apparaat verwijderen';
+
+  @override
+  String photosFreeUpSpaceDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count foto\'s van dit apparaat verwijderd',
+      one: '1 foto van dit apparaat verwijderd',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get photosRootsTitle => 'Fotomappen';
+
+  @override
+  String get photosRootsIntro =>
+      'Alleen de eigenaar ziet de foto\'s in een map. Geef elke map aan degene van wie hij is, of deel hem met iedereen.';
+
+  @override
+  String get photosRootUnassigned => 'Niemand';
+
+  @override
+  String get photosRootEveryone => 'Iedereen';
+
+  @override
+  String photosRootAlbum(String name) {
+    return 'Album: $name';
+  }
+
+  @override
+  String get photosRootLoose => 'Bestanden los in de library';
+
+  @override
+  String get photosRootsEmpty => 'Nog geen mappen. Scan eerst de fotolibrary.';
+
+  @override
+  String get photosOfflineSave => 'Offline bewaren';
+
+  @override
+  String photosOfflineSaved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count foto\'s offline bewaard',
+      one: '1 foto offline bewaard',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get photosOfflineTitle => 'Offline foto\'s';
+
+  @override
+  String get photosActionFailed => 'Dat is niet gelukt. Probeer het opnieuw.';
+
+  @override
+  String get photosRecent => 'Recente foto\'s';
+
+  @override
+  String get photosRootsSubtitle => 'Van wie elke fotomap is';
 }

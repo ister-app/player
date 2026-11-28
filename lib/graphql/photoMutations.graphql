@@ -1,0 +1,55 @@
+mutation setPhotoFavorite($ids: [ID!]!, $favorite: Boolean!) {
+    setPhotoFavorite(ids: $ids, favorite: $favorite)
+}
+
+mutation trashPhotos($ids: [ID!]!) {
+    trashPhotos(ids: $ids)
+}
+
+mutation restorePhotos($ids: [ID!]!) {
+    restorePhotos(ids: $ids)
+}
+
+mutation purgePhotos($ids: [ID!]) {
+    purgePhotos(ids: $ids)
+}
+
+mutation createPhotoAlbum($name: String!) {
+    createPhotoAlbum(name: $name) { ...fragmentPhotoAlbum }
+}
+
+mutation renamePhotoAlbum($id: ID!, $name: String!) {
+    renamePhotoAlbum(id: $id, name: $name) { ...fragmentPhotoAlbum }
+}
+
+mutation deletePhotoAlbum($id: ID!) {
+    deletePhotoAlbum(id: $id)
+}
+
+mutation setPhotoAlbumCover($id: ID!, $photoId: ID) {
+    setPhotoAlbumCover(id: $id, photoId: $photoId) { ...fragmentPhotoAlbum }
+}
+
+mutation addPhotosToAlbum($albumId: ID!, $photoIds: [ID!]!) {
+    addPhotosToAlbum(albumId: $albumId, photoIds: $photoIds)
+}
+
+mutation removePhotosFromAlbum($albumId: ID!, $photoIds: [ID!]!) {
+    removePhotosFromAlbum(albumId: $albumId, photoIds: $photoIds)
+}
+
+mutation setPhotoAlbumMember($albumId: ID!, $userId: ID!, $role: PhotoAlbumRole) {
+    setPhotoAlbumMember(albumId: $albumId, userId: $userId, role: $role)
+}
+
+mutation leavePhotoAlbum($albumId: ID!) {
+    leavePhotoAlbum(albumId: $albumId)
+}
+
+mutation setPhotoRootOwner($rootId: ID!, $userId: ID, $visibleToAll: Boolean) {
+    setPhotoRootOwner(rootId: $rootId, userId: $userId, visibleToAll: $visibleToAll) {
+        id name visibleToAll albumName photoCount
+        owner { id name }
+        directory { id name }
+    }
+}

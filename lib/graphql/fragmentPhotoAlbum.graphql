@@ -1,0 +1,6 @@
+fragment fragmentPhotoAlbum on PhotoAlbum {
+    id name isOwner role canContribute canManage photoCount createdAt
+    owner { id name }
+    cover { ...fragmentPhoto }
+    members { role user { id name } }
+}

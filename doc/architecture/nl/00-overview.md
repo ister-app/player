@@ -34,6 +34,7 @@ Dezelfde widget-tree bedient touch, D-pad en web; platformverschillen worden op 
 5. [GraphQL en codegeneratie](05-graphql-codegen.md) — codegen-workflow en querypatronen
 6. [Epub-lezer](06-epub-reader.md) — de native leesstack, sync en voorlezen
 7. [Games](07-games.md) — games installeren, starten en synchroniseren op de desktop
+8. [Foto's](08-photos.md) — de tijdlijn in buckets, de viewer, uploads en de telefoon-backup
 
 ## Diagrammen
 

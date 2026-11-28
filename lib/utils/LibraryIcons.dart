@@ -19,6 +19,8 @@ IconData libraryTypeIcon(Enum$LibraryType type) {
       return Icons.collections_bookmark;
     case Enum$LibraryType.GAME:
       return Icons.sports_esports;
+    case Enum$LibraryType.PHOTO:
+      return Icons.photo_library;
     default:
       return Icons.video_library;
   }

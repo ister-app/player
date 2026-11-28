@@ -104,6 +104,8 @@ class ServerSettingsAboutPage extends StatelessWidget {
         return Icons.article_outlined;
       case Enum$MetadataSource.PODCAST_FEED:
         return Icons.podcasts_outlined;
+      case Enum$MetadataSource.STEAM:
+        return Icons.sports_esports_outlined;
       case Enum$MetadataSource.LOCAL_FILE:
       case Enum$MetadataSource.USER:
       case Enum$MetadataSource.$unknown:

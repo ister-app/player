@@ -1,0 +1,51 @@
+query photoConfig {
+    photoConfig { available uploadNodeUrl mapTileUrl mapAttribution placesEnabled trashRetentionDays }
+}
+
+query photoTimelineBuckets($filter: PhotoFilterInput) {
+    photoTimelineBuckets(filter: $filter) { month count }
+}
+
+query photoTimeline($filter: PhotoFilterInput, $month: String!) {
+    photoTimeline(filter: $filter, month: $month) { ...fragmentPhoto }
+}
+
+query recentPhotos($filter: PhotoFilterInput, $limit: Int) {
+    recentPhotos(filter: $filter, limit: $limit) { ...fragmentPhoto }
+}
+
+query photoDetail($id: ID!) {
+    photo(id: $id) { ...fragmentPhotoDetail }
+}
+
+query photoFolders($scope: PhotoScope) {
+    photoFolders(scope: $scope) { directoryId path count cover { ...fragmentPhoto } }
+}
+
+query photoAlbums {
+    photoAlbums { ...fragmentPhotoAlbum }
+}
+
+query photoAlbum($id: ID!) {
+    photoAlbum(id: $id) { ...fragmentPhotoAlbum }
+}
+
+query photoPlaces($filter: PhotoFilterInput) {
+    photoPlaces(filter: $filter) {
+        count
+        place { id name state country countryCode latitude longitude }
+        cover { ...fragmentPhoto }
+    }
+}
+
+query photoMapClusters($filter: PhotoFilterInput, $zoom: Int!) {
+    photoMapClusters(filter: $filter, zoom: $zoom) { latitude longitude count sample { ...fragmentPhoto } }
+}
+
+query photoRoots {
+    photoRoots {
+        id name visibleToAll albumName photoCount
+        owner { id name }
+        directory { id name }
+    }
+}

@@ -50,7 +50,20 @@
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>audio</string>
+		<!-- The photo backup (PhotoBackupService): a BGProcessingTask iOS runs when it sees fit,
+		     usually on the charger and on Wi-Fi. -->
+		<string>processing</string>
 	</array>
+	<!-- The one background task the app schedules; must match PhotoBackupService.taskName and
+	     the registration in AppDelegate, or BGTaskScheduler refuses it. -->
+	<key>BGTaskSchedulerPermittedIdentifiers</key>
+	<array>
+		<string>app.ister.player.photoBackup</string>
+	</array>
+	<!-- Asked when the user switches the photo backup on. Read access is all the backup needs;
+	     "free up space" deletes through the same permission, with iOS asking once more. -->
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Ister backs up the photos and videos on this device to your own server when you turn the photo backup on.</string>
 	<!-- ClientManager.getHttpOrHttps deliberately picks plain http for localhost, IPv4 and
 	     IPv6 hosts, because a server on the LAN has no certificate. App Transport Security
 	     blocks cleartext by default, which would make every home server unreachable while

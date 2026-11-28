@@ -113,6 +113,20 @@ niet opgenomen, dan zegt de pagina dat; kijk wat later in de bibliotheek.
 De mapindeling, de platformmapnamen en de regels per platform staan in de naamconventies van de
 server. Spelen, saves en prestaties vanuit de gebruiker gezien: [Games](10-games.md).
 
+## Fotomappen
+
+Foto's zijn persoonlijk: na een scan ziet niemand de foto's in een nieuwe map totdat een beheerder
+aangeeft van wie ze zijn. *Instellingen › Fotomappen* toont elke map op het hoogste niveau van de
+fotobibliotheken met het aantal foto's — een map die nog aan niemand is gegeven, is gemarkeerd.
+Geef elke map aan **één persoon**, aan **Iedereen** (elke gebruiker die de bibliotheek mag zien),
+of weer aan **Niemand**.
+
+Een map die bij een album hoort staat ook in de lijst, maar is niet toe te wijzen: het album
+bepaalt wie hem ziet. Uploads vanaf iemands telefoon komen terecht in de map die je die persoon
+hebt gegeven, dus wijs bestaande mappen toe voordat mensen gaan back-uppen. Zelf zie je andermans
+foto's niet — beheerder zijn maakt daarin geen verschil. Vanuit de gebruiker gezien:
+[Foto's](11-photos.md).
+
 ## Podcasts
 
 Beheren welke podcasts de server bevat is een beheertaak. In een podcastbibliotheek abonneert **Podcast toevoegen** de server op een nieuwe feed, en **Abonnement opzeggen** op de pagina van een podcast verwijdert hem. Gewone gebruikers kunnen afleveringen bekijken, downloaden en afspelen, maar zien deze knoppen nooit.

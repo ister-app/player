@@ -1,3 +1,5 @@
+import 'package:player/components/photos/PhotoOfflinePage.dart';
+import 'package:player/utils/photos/PhotoOfflineStore.dart';
 import 'package:player/utils/LoggerService.dart';
 import 'dart:async';
 import 'dart:io';
@@ -76,6 +78,17 @@ class _Group {
 class _DownloadsPageState extends State<DownloadsPage> {
   bool _ready = false;
 
+  /// The photos kept offline for this server. Loaded on the side: the page
+  /// must not wait for it (its storage lookup never completes under a widget
+  /// test, like every path_provider call).
+  final ValueNotifier<List<OfflinePhoto>> _offlinePhotos = ValueNotifier(const []);
+
+  void _loadOfflinePhotos() {
+    PhotoOfflineStore.instance.list(widget.serverName).then((photos) {
+      if (mounted) _offlinePhotos.value = photos;
+    }).catchError((Object _) {});
+  }
+
   /// Shows whose next episodes are kept downloaded, by show id.
   Map<String, AutoNextFollow> _follows = const {};
 
@@ -83,6 +96,15 @@ class _DownloadsPageState extends State<DownloadsPage> {
   void initState() {
     super.initState();
     _load();
+    _loadOfflinePhotos();
+    PhotoOfflineStore.instance.revision.addListener(_loadOfflinePhotos);
+  }
+
+  @override
+  void dispose() {
+    PhotoOfflineStore.instance.revision.removeListener(_loadOfflinePhotos);
+    _offlinePhotos.dispose();
+    super.dispose();
   }
 
   Future<void> _load() async {
@@ -178,11 +200,14 @@ class _DownloadsPageState extends State<DownloadsPage> {
               listenable: Listenable.merge([
                 service.revision,
                 if (kGamesSupported) GameLibraryService.instance.revision,
+                _offlinePhotos,
               ]),
               builder: (context, _) {
                 final entries = service.entriesFor(widget.serverName);
                 final installs = _gameInstalls();
-                if (entries.isEmpty && installs.isEmpty) return _empty(context);
+                if (entries.isEmpty && installs.isEmpty && _offlinePhotos.value.isEmpty) {
+                  return _empty(context);
+                }
                 // Automatically cached music sits under one "Music cache"
                 // entry (albums, then tracks); everything else is its own group.
                 final cached = entries
@@ -200,6 +225,7 @@ class _DownloadsPageState extends State<DownloadsPage> {
                     const SizedBox(height: 8),
                     if (cached.isNotEmpty) _cacheTile(context, cached),
                     for (final g in groups) _groupTile(context, g),
+                    PhotoOfflineTile(serverName: widget.serverName, photos: _offlinePhotos.value),
                     if (installs.isNotEmpty)
                       GameInstallsSection(
                         serverName: widget.serverName,

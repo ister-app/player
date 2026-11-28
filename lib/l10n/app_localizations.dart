@@ -6056,6 +6056,660 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'It stopped before it was done. Continue where it left off?'**
   String get uploadUnfinishedHomeBodyUnnamed;
+
+  /// Photo library: tab with all photos by date
+  ///
+  /// In en, this message translates to:
+  /// **'Timeline'**
+  String get photosTabTimeline;
+
+  /// Photo library: tab with the user's albums
+  ///
+  /// In en, this message translates to:
+  /// **'Albums'**
+  String get photosTabAlbums;
+
+  /// Photo library: tab that browses the folders on disk
+  ///
+  /// In en, this message translates to:
+  /// **'Folders'**
+  String get photosTabFolders;
+
+  /// Photo library: tab with places and the map
+  ///
+  /// In en, this message translates to:
+  /// **'Places'**
+  String get photosTabPlaces;
+
+  /// Photo library: the list of favourite photos (menu item and page title)
+  ///
+  /// In en, this message translates to:
+  /// **'Favourites'**
+  String get photosFavorites;
+
+  /// Photo library: the trash (menu item and page title)
+  ///
+  /// In en, this message translates to:
+  /// **'Trash'**
+  String get photosTrash;
+
+  /// Photo library: photos in folders the admin shared with every user
+  ///
+  /// In en, this message translates to:
+  /// **'Shared with everyone'**
+  String get photosSharedLibrary;
+
+  /// Photo library: the user's own photos, as opposed to the shared ones
+  ///
+  /// In en, this message translates to:
+  /// **'My photos'**
+  String get photosMine;
+
+  /// Photo library: empty timeline, title
+  ///
+  /// In en, this message translates to:
+  /// **'No photos yet'**
+  String get photosEmptyTimeline;
+
+  /// Photo library: empty timeline, explanation
+  ///
+  /// In en, this message translates to:
+  /// **'Photos you add or back up from your phone show up here.'**
+  String get photosEmptyTimelineHint;
+
+  /// Photo list (album, folder, favourites): empty state
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here'**
+  String get photosEmptyList;
+
+  /// Photo selection bar: how many photos are selected
+  ///
+  /// In en, this message translates to:
+  /// **'{count} selected'**
+  String photosSelectedCount(int count);
+
+  /// Photo action: add the photo(s) to an album
+  ///
+  /// In en, this message translates to:
+  /// **'Add to album'**
+  String get photosAddToAlbum;
+
+  /// Photo action inside an album
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from album'**
+  String get photosRemoveFromAlbum;
+
+  /// Photo action: delete (to the trash)
+  ///
+  /// In en, this message translates to:
+  /// **'Move to trash'**
+  String get photosMoveToTrash;
+
+  /// Confirmation before trashing photos
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Move this photo to the trash?} other{Move {count} photos to the trash?}}'**
+  String photosMoveToTrashConfirm(int count);
+
+  /// Note under the trash confirmation and on the trash page
+  ///
+  /// In en, this message translates to:
+  /// **'Photos in the trash are deleted for good after {days} days.'**
+  String photosTrashRetentionNote(int days);
+
+  /// Trash: put photos back
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get photosRestore;
+
+  /// Trash: delete photos for good
+  ///
+  /// In en, this message translates to:
+  /// **'Delete permanently'**
+  String get photosDeleteForever;
+
+  /// Confirmation before deleting trashed photos for good
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Delete this photo permanently? This cannot be undone.} other{Delete {count} photos permanently? This cannot be undone.}}'**
+  String photosDeleteForeverConfirm(int count);
+
+  /// Trash: delete everything in it
+  ///
+  /// In en, this message translates to:
+  /// **'Empty trash'**
+  String get photosEmptyTrash;
+
+  /// Confirmation before emptying the trash
+  ///
+  /// In en, this message translates to:
+  /// **'Everything in the trash is deleted permanently. This cannot be undone.'**
+  String get photosEmptyTrashConfirm;
+
+  /// Trash: empty state
+  ///
+  /// In en, this message translates to:
+  /// **'The trash is empty'**
+  String get photosTrashIsEmpty;
+
+  /// Photo action: mark as favourite
+  ///
+  /// In en, this message translates to:
+  /// **'Favourite'**
+  String get photosFavorite;
+
+  /// Photo action: unmark as favourite
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from favourites'**
+  String get photosUnfavorite;
+
+  /// Photo viewer: open the details sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Info'**
+  String get photosInfo;
+
+  /// Photo viewer: save the untouched file to this device
+  ///
+  /// In en, this message translates to:
+  /// **'Save original'**
+  String get photosDownloadOriginal;
+
+  /// Snackbar after saving an original
+  ///
+  /// In en, this message translates to:
+  /// **'Saved to {path}'**
+  String photosSavedTo(String path);
+
+  /// Photo viewer: start a slideshow
+  ///
+  /// In en, this message translates to:
+  /// **'Slideshow'**
+  String get photosSlideshow;
+
+  /// Photo timeline: pick a month to scroll to
+  ///
+  /// In en, this message translates to:
+  /// **'Jump to date'**
+  String get photosJumpToDate;
+
+  /// Create an album (button, dialog title)
+  ///
+  /// In en, this message translates to:
+  /// **'New album'**
+  String get photosNewAlbum;
+
+  /// Text field label for an album's name
+  ///
+  /// In en, this message translates to:
+  /// **'Album name'**
+  String get photosAlbumName;
+
+  /// Dialog button: create the album
+  ///
+  /// In en, this message translates to:
+  /// **'Create'**
+  String get photosCreate;
+
+  /// How many photos an album, folder or place holds
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No photos} =1{1 photo} other{{count} photos}}'**
+  String photosPhotoCount(int count);
+
+  /// Albums tab: empty state title
+  ///
+  /// In en, this message translates to:
+  /// **'No albums yet'**
+  String get photosNoAlbums;
+
+  /// Albums tab: empty state explanation
+  ///
+  /// In en, this message translates to:
+  /// **'Collect photos in an album and share it with others.'**
+  String get photosNoAlbumsHint;
+
+  /// Album action and sheet title
+  ///
+  /// In en, this message translates to:
+  /// **'Share album'**
+  String get photosShareAlbum;
+
+  /// Share sheet: heading above the member list
+  ///
+  /// In en, this message translates to:
+  /// **'Shared with'**
+  String get photosAlbumMembers;
+
+  /// Share sheet: nobody else has access
+  ///
+  /// In en, this message translates to:
+  /// **'Only you can see this album.'**
+  String get photosAlbumNotShared;
+
+  /// Share sheet: pick a user to share with
+  ///
+  /// In en, this message translates to:
+  /// **'Add someone'**
+  String get photosAddMember;
+
+  /// Album role: viewer
+  ///
+  /// In en, this message translates to:
+  /// **'Can view'**
+  String get photosRoleViewer;
+
+  /// Album role: contributor
+  ///
+  /// In en, this message translates to:
+  /// **'Can add photos'**
+  String get photosRoleContributor;
+
+  /// Album role: co-manager
+  ///
+  /// In en, this message translates to:
+  /// **'Can manage'**
+  String get photosRoleManager;
+
+  /// Share sheet: remove a member
+  ///
+  /// In en, this message translates to:
+  /// **'Remove access'**
+  String get photosRemoveMember;
+
+  /// Share sheet: label of the album's owner
+  ///
+  /// In en, this message translates to:
+  /// **'Owner'**
+  String get photosAlbumOwner;
+
+  /// Album action
+  ///
+  /// In en, this message translates to:
+  /// **'Rename album'**
+  String get photosRenameAlbum;
+
+  /// Album action
+  ///
+  /// In en, this message translates to:
+  /// **'Delete album'**
+  String get photosDeleteAlbum;
+
+  /// Confirmation before deleting an album
+  ///
+  /// In en, this message translates to:
+  /// **'Photos that were uploaded into this album go to the trash. Photos that were added from a library stay where they are.'**
+  String get photosDeleteAlbumConfirm;
+
+  /// Album action for a member
+  ///
+  /// In en, this message translates to:
+  /// **'Leave album'**
+  String get photosLeaveAlbum;
+
+  /// Confirmation before leaving an album
+  ///
+  /// In en, this message translates to:
+  /// **'You will no longer see this album or its photos.'**
+  String get photosLeaveAlbumConfirm;
+
+  /// Photo action inside an album
+  ///
+  /// In en, this message translates to:
+  /// **'Use as album cover'**
+  String get photosSetAsCover;
+
+  /// Album card: who shared it with the user
+  ///
+  /// In en, this message translates to:
+  /// **'Shared by {name}'**
+  String photosSharedBy(String name);
+
+  /// Upload photos from this device (button)
+  ///
+  /// In en, this message translates to:
+  /// **'Add photos'**
+  String get photosAddPhotos;
+
+  /// Upload progress
+  ///
+  /// In en, this message translates to:
+  /// **'Uploading {done} of {total}'**
+  String photosUploadProgress(int done, int total);
+
+  /// Snackbar after an upload
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 photo added} other{{count} photos added}}'**
+  String photosUploadDone(int count);
+
+  /// Upload result: files skipped because the server already had them
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 was already there} other{{count} were already there}}'**
+  String photosUploadDuplicates(int count);
+
+  /// Upload result: failures
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 could not be uploaded} other{{count} could not be uploaded}}'**
+  String photosUploadFailed(int count);
+
+  /// Shown when the server has no photo library to upload to
+  ///
+  /// In en, this message translates to:
+  /// **'This server does not accept photo uploads.'**
+  String get photosUploadUnavailable;
+
+  /// Folders tab: empty state
+  ///
+  /// In en, this message translates to:
+  /// **'No folders'**
+  String get photosNoFolders;
+
+  /// Places tab: empty state title
+  ///
+  /// In en, this message translates to:
+  /// **'No places yet'**
+  String get photosNoPlaces;
+
+  /// Places tab: empty state explanation
+  ///
+  /// In en, this message translates to:
+  /// **'Photos taken with location turned on show up here.'**
+  String get photosNoPlacesHint;
+
+  /// Places tab: the map
+  ///
+  /// In en, this message translates to:
+  /// **'Map'**
+  String get photosMap;
+
+  /// Badge on a live photo; also the button that plays its clip
+  ///
+  /// In en, this message translates to:
+  /// **'Live'**
+  String get photosLive;
+
+  /// Photo the server could not decode
+  ///
+  /// In en, this message translates to:
+  /// **'No preview'**
+  String get photosNoPreview;
+
+  /// Photo info: shot date
+  ///
+  /// In en, this message translates to:
+  /// **'Taken'**
+  String get photosDetailTaken;
+
+  /// Photo info: file name and size
+  ///
+  /// In en, this message translates to:
+  /// **'File'**
+  String get photosDetailFile;
+
+  /// Photo info: camera and exposure
+  ///
+  /// In en, this message translates to:
+  /// **'Camera'**
+  String get photosDetailCamera;
+
+  /// Photo info: where it was taken
+  ///
+  /// In en, this message translates to:
+  /// **'Place'**
+  String get photosDetailPlace;
+
+  /// Photo info: the folder on the server
+  ///
+  /// In en, this message translates to:
+  /// **'Folder'**
+  String get photosDetailFolder;
+
+  /// Photo info: the albums it is in
+  ///
+  /// In en, this message translates to:
+  /// **'Albums'**
+  String get photosDetailAlbums;
+
+  /// Photo info: who uploaded it
+  ///
+  /// In en, this message translates to:
+  /// **'Uploaded by'**
+  String get photosDetailUploadedBy;
+
+  /// Backup of the device's camera roll (menu item, page title)
+  ///
+  /// In en, this message translates to:
+  /// **'Phone backup'**
+  String get photosBackup;
+
+  /// Backup settings: main switch
+  ///
+  /// In en, this message translates to:
+  /// **'Back up photos from this device'**
+  String get photosBackupEnable;
+
+  /// Backup settings: explanation under the main switch
+  ///
+  /// In en, this message translates to:
+  /// **'New photos and videos are copied to your own photos on this server.'**
+  String get photosBackupEnableHint;
+
+  /// Backup settings
+  ///
+  /// In en, this message translates to:
+  /// **'Only on Wi-Fi'**
+  String get photosBackupWifiOnly;
+
+  /// Backup settings
+  ///
+  /// In en, this message translates to:
+  /// **'In the background only while charging'**
+  String get photosBackupCharging;
+
+  /// Backup settings: which device albums
+  ///
+  /// In en, this message translates to:
+  /// **'Albums to back up'**
+  String get photosBackupAlbums;
+
+  /// Backup settings: back up every album on the device
+  ///
+  /// In en, this message translates to:
+  /// **'All photos'**
+  String get photosBackupAllAlbums;
+
+  /// Backup settings: start a run by hand
+  ///
+  /// In en, this message translates to:
+  /// **'Back up now'**
+  String get photosBackupNow;
+
+  /// Backup status
+  ///
+  /// In en, this message translates to:
+  /// **'Everything is backed up'**
+  String get photosBackupUpToDate;
+
+  /// Backup status while running
+  ///
+  /// In en, this message translates to:
+  /// **'Backing up {done} of {total}'**
+  String photosBackupRunning(int done, int total);
+
+  /// Backup status while scanning the camera roll
+  ///
+  /// In en, this message translates to:
+  /// **'Checking for new photos…'**
+  String get photosBackupChecking;
+
+  /// Backup status
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for Wi-Fi'**
+  String get photosBackupWaitingWifi;
+
+  /// Backup status: not yet uploaded
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 photo waiting} other{{count} photos waiting}}'**
+  String photosBackupPending(int count);
+
+  /// Backup status
+  ///
+  /// In en, this message translates to:
+  /// **'Last backup: {when}'**
+  String photosBackupLastRun(String when);
+
+  /// Backup status
+  ///
+  /// In en, this message translates to:
+  /// **'Not backed up yet'**
+  String get photosBackupNever;
+
+  /// Backup status: failures of the last run
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 failed and is retried next time} other{{count} failed and are retried next time}}'**
+  String photosBackupErrors(int count);
+
+  /// Backup settings: photo library permission missing
+  ///
+  /// In en, this message translates to:
+  /// **'Ister needs access to your photos to back them up.'**
+  String get photosBackupPermission;
+
+  /// Backup settings: button that asks for the permission
+  ///
+  /// In en, this message translates to:
+  /// **'Allow access'**
+  String get photosBackupGrant;
+
+  /// Backup settings: honest note about iOS background limits
+  ///
+  /// In en, this message translates to:
+  /// **'iOS decides when a background backup may run, usually while the phone is charging on Wi-Fi. Open the app to back up right away.'**
+  String get photosBackupIosNote;
+
+  /// Backup settings: a device backs up to one server only
+  ///
+  /// In en, this message translates to:
+  /// **'This device backs up to {server}. Turn it off there first.'**
+  String photosBackupOtherServer(String server);
+
+  /// Backup: delete backed-up photos from the device
+  ///
+  /// In en, this message translates to:
+  /// **'Free up space'**
+  String get photosFreeUpSpace;
+
+  /// Free up space: what can be removed
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 photo ({size}) is safely on the server and can be removed from this device.} other{{count} photos ({size}) are safely on the server and can be removed from this device.}}'**
+  String photosFreeUpSpaceBody(int count, String size);
+
+  /// Free up space: nothing qualifies
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to free up. Only photos the server has confirmed it holds are offered.'**
+  String get photosFreeUpSpaceNone;
+
+  /// Free up space: confirm button
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from device'**
+  String get photosFreeUpSpaceConfirm;
+
+  /// Snackbar after freeing up space
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 photo removed from this device} other{{count} photos removed from this device}}'**
+  String photosFreeUpSpaceDone(int count);
+
+  /// Admin: page that assigns photo folders to users
+  ///
+  /// In en, this message translates to:
+  /// **'Photo folders'**
+  String get photosRootsTitle;
+
+  /// Admin photo folders: explanation
+  ///
+  /// In en, this message translates to:
+  /// **'Only the owner sees the photos in a folder. Give each folder to the person it belongs to, or share it with everyone.'**
+  String get photosRootsIntro;
+
+  /// Admin photo folders: the folder is not assigned
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody'**
+  String get photosRootUnassigned;
+
+  /// Admin photo folders: shared with every user
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone'**
+  String get photosRootEveryone;
+
+  /// Admin photo folders: the folder belongs to an album
+  ///
+  /// In en, this message translates to:
+  /// **'Album: {name}'**
+  String photosRootAlbum(String name);
+
+  /// Admin photo folders: files not in any folder
+  ///
+  /// In en, this message translates to:
+  /// **'Files in the library root'**
+  String get photosRootLoose;
+
+  /// Admin photo folders: empty state
+  ///
+  /// In en, this message translates to:
+  /// **'No folders yet. Scan the photo library first.'**
+  String get photosRootsEmpty;
+
+  /// Photo action: download for offline viewing
+  ///
+  /// In en, this message translates to:
+  /// **'Keep offline'**
+  String get photosOfflineSave;
+
+  /// Snackbar after downloading photos
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 photo kept offline} other{{count} photos kept offline}}'**
+  String photosOfflineSaved(int count);
+
+  /// Downloads page: section with photos kept offline
+  ///
+  /// In en, this message translates to:
+  /// **'Offline photos'**
+  String get photosOfflineTitle;
+
+  /// Generic snackbar for a failed photo action
+  ///
+  /// In en, this message translates to:
+  /// **'That did not work. Try again.'**
+  String get photosActionFailed;
+
+  /// Server home: shelf with the newest photos
+  ///
+  /// In en, this message translates to:
+  /// **'Recent photos'**
+  String get photosRecent;
+
+  /// Admin settings tile: subtitle of the photo folders entry
+  ///
+  /// In en, this message translates to:
+  /// **'Who each photo folder belongs to'**
+  String get photosRootsSubtitle;
 }
 
 class _AppLocalizationsDelegate

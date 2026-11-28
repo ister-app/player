@@ -3,6 +3,7 @@ import Flutter
 import MediaPlayer
 import UIKit
 import UniformTypeIdentifiers
+import workmanager_apple
 
 @main
 @objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {
@@ -13,6 +14,14 @@ import UniformTypeIdentifiers
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
   ) -> Bool {
+    // The photo backup's background task (PhotoBackupService.taskName, also listed under
+    // BGTaskSchedulerPermittedIdentifiers). iOS only accepts launch handlers that are registered
+    // before this method returns. The background run gets an engine of its own, and the
+    // registrant gives it the plugins the backup uses (photo library, preferences).
+    WorkmanagerPlugin.setPluginRegistrantCallback { registry in
+      GeneratedPluginRegistrant.register(with: registry)
+    }
+    WorkmanagerPlugin.registerBGProcessingTask(withIdentifier: "app.ister.player.photoBackup")
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }
 

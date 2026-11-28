@@ -1,0 +1,3 @@
+fragment fragmentPhoto on Photo {
+    id kind takenAt width height durationMs blurHash favorite nodeUrl mediaFileId hasPreview fileName
+}

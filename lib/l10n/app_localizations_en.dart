@@ -3698,4 +3698,453 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get uploadUnfinishedHomeBodyUnnamed =>
       'It stopped before it was done. Continue where it left off?';
+
+  @override
+  String get photosTabTimeline => 'Timeline';
+
+  @override
+  String get photosTabAlbums => 'Albums';
+
+  @override
+  String get photosTabFolders => 'Folders';
+
+  @override
+  String get photosTabPlaces => 'Places';
+
+  @override
+  String get photosFavorites => 'Favourites';
+
+  @override
+  String get photosTrash => 'Trash';
+
+  @override
+  String get photosSharedLibrary => 'Shared with everyone';
+
+  @override
+  String get photosMine => 'My photos';
+
+  @override
+  String get photosEmptyTimeline => 'No photos yet';
+
+  @override
+  String get photosEmptyTimelineHint =>
+      'Photos you add or back up from your phone show up here.';
+
+  @override
+  String get photosEmptyList => 'Nothing here';
+
+  @override
+  String photosSelectedCount(int count) {
+    return '$count selected';
+  }
+
+  @override
+  String get photosAddToAlbum => 'Add to album';
+
+  @override
+  String get photosRemoveFromAlbum => 'Remove from album';
+
+  @override
+  String get photosMoveToTrash => 'Move to trash';
+
+  @override
+  String photosMoveToTrashConfirm(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Move $count photos to the trash?',
+      one: 'Move this photo to the trash?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String photosTrashRetentionNote(int days) {
+    return 'Photos in the trash are deleted for good after $days days.';
+  }
+
+  @override
+  String get photosRestore => 'Restore';
+
+  @override
+  String get photosDeleteForever => 'Delete permanently';
+
+  @override
+  String photosDeleteForeverConfirm(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Delete $count photos permanently? This cannot be undone.',
+      one: 'Delete this photo permanently? This cannot be undone.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get photosEmptyTrash => 'Empty trash';
+
+  @override
+  String get photosEmptyTrashConfirm =>
+      'Everything in the trash is deleted permanently. This cannot be undone.';
+
+  @override
+  String get photosTrashIsEmpty => 'The trash is empty';
+
+  @override
+  String get photosFavorite => 'Favourite';
+
+  @override
+  String get photosUnfavorite => 'Remove from favourites';
+
+  @override
+  String get photosInfo => 'Info';
+
+  @override
+  String get photosDownloadOriginal => 'Save original';
+
+  @override
+  String photosSavedTo(String path) {
+    return 'Saved to $path';
+  }
+
+  @override
+  String get photosSlideshow => 'Slideshow';
+
+  @override
+  String get photosJumpToDate => 'Jump to date';
+
+  @override
+  String get photosNewAlbum => 'New album';
+
+  @override
+  String get photosAlbumName => 'Album name';
+
+  @override
+  String get photosCreate => 'Create';
+
+  @override
+  String photosPhotoCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count photos',
+      one: '1 photo',
+      zero: 'No photos',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get photosNoAlbums => 'No albums yet';
+
+  @override
+  String get photosNoAlbumsHint =>
+      'Collect photos in an album and share it with others.';
+
+  @override
+  String get photosShareAlbum => 'Share album';
+
+  @override
+  String get photosAlbumMembers => 'Shared with';
+
+  @override
+  String get photosAlbumNotShared => 'Only you can see this album.';
+
+  @override
+  String get photosAddMember => 'Add someone';
+
+  @override
+  String get photosRoleViewer => 'Can view';
+
+  @override
+  String get photosRoleContributor => 'Can add photos';
+
+  @override
+  String get photosRoleManager => 'Can manage';
+
+  @override
+  String get photosRemoveMember => 'Remove access';
+
+  @override
+  String get photosAlbumOwner => 'Owner';
+
+  @override
+  String get photosRenameAlbum => 'Rename album';
+
+  @override
+  String get photosDeleteAlbum => 'Delete album';
+
+  @override
+  String get photosDeleteAlbumConfirm =>
+      'Photos that were uploaded into this album go to the trash. Photos that were added from a library stay where they are.';
+
+  @override
+  String get photosLeaveAlbum => 'Leave album';
+
+  @override
+  String get photosLeaveAlbumConfirm =>
+      'You will no longer see this album or its photos.';
+
+  @override
+  String get photosSetAsCover => 'Use as album cover';
+
+  @override
+  String photosSharedBy(String name) {
+    return 'Shared by $name';
+  }
+
+  @override
+  String get photosAddPhotos => 'Add photos';
+
+  @override
+  String photosUploadProgress(int done, int total) {
+    return 'Uploading $done of $total';
+  }
+
+  @override
+  String photosUploadDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count photos added',
+      one: '1 photo added',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String photosUploadDuplicates(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count were already there',
+      one: '1 was already there',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String photosUploadFailed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count could not be uploaded',
+      one: '1 could not be uploaded',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get photosUploadUnavailable =>
+      'This server does not accept photo uploads.';
+
+  @override
+  String get photosNoFolders => 'No folders';
+
+  @override
+  String get photosNoPlaces => 'No places yet';
+
+  @override
+  String get photosNoPlacesHint =>
+      'Photos taken with location turned on show up here.';
+
+  @override
+  String get photosMap => 'Map';
+
+  @override
+  String get photosLive => 'Live';
+
+  @override
+  String get photosNoPreview => 'No preview';
+
+  @override
+  String get photosDetailTaken => 'Taken';
+
+  @override
+  String get photosDetailFile => 'File';
+
+  @override
+  String get photosDetailCamera => 'Camera';
+
+  @override
+  String get photosDetailPlace => 'Place';
+
+  @override
+  String get photosDetailFolder => 'Folder';
+
+  @override
+  String get photosDetailAlbums => 'Albums';
+
+  @override
+  String get photosDetailUploadedBy => 'Uploaded by';
+
+  @override
+  String get photosBackup => 'Phone backup';
+
+  @override
+  String get photosBackupEnable => 'Back up photos from this device';
+
+  @override
+  String get photosBackupEnableHint =>
+      'New photos and videos are copied to your own photos on this server.';
+
+  @override
+  String get photosBackupWifiOnly => 'Only on Wi-Fi';
+
+  @override
+  String get photosBackupCharging => 'In the background only while charging';
+
+  @override
+  String get photosBackupAlbums => 'Albums to back up';
+
+  @override
+  String get photosBackupAllAlbums => 'All photos';
+
+  @override
+  String get photosBackupNow => 'Back up now';
+
+  @override
+  String get photosBackupUpToDate => 'Everything is backed up';
+
+  @override
+  String photosBackupRunning(int done, int total) {
+    return 'Backing up $done of $total';
+  }
+
+  @override
+  String get photosBackupChecking => 'Checking for new photos…';
+
+  @override
+  String get photosBackupWaitingWifi => 'Waiting for Wi-Fi';
+
+  @override
+  String photosBackupPending(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count photos waiting',
+      one: '1 photo waiting',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String photosBackupLastRun(String when) {
+    return 'Last backup: $when';
+  }
+
+  @override
+  String get photosBackupNever => 'Not backed up yet';
+
+  @override
+  String photosBackupErrors(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count failed and are retried next time',
+      one: '1 failed and is retried next time',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get photosBackupPermission =>
+      'Ister needs access to your photos to back them up.';
+
+  @override
+  String get photosBackupGrant => 'Allow access';
+
+  @override
+  String get photosBackupIosNote =>
+      'iOS decides when a background backup may run, usually while the phone is charging on Wi-Fi. Open the app to back up right away.';
+
+  @override
+  String photosBackupOtherServer(String server) {
+    return 'This device backs up to $server. Turn it off there first.';
+  }
+
+  @override
+  String get photosFreeUpSpace => 'Free up space';
+
+  @override
+  String photosFreeUpSpaceBody(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count photos ($size) are safely on the server and can be removed from this device.',
+      one:
+          '1 photo ($size) is safely on the server and can be removed from this device.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get photosFreeUpSpaceNone =>
+      'Nothing to free up. Only photos the server has confirmed it holds are offered.';
+
+  @override
+  String get photosFreeUpSpaceConfirm => 'Remove from device';
+
+  @override
+  String photosFreeUpSpaceDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count photos removed from this device',
+      one: '1 photo removed from this device',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get photosRootsTitle => 'Photo folders';
+
+  @override
+  String get photosRootsIntro =>
+      'Only the owner sees the photos in a folder. Give each folder to the person it belongs to, or share it with everyone.';
+
+  @override
+  String get photosRootUnassigned => 'Nobody';
+
+  @override
+  String get photosRootEveryone => 'Everyone';
+
+  @override
+  String photosRootAlbum(String name) {
+    return 'Album: $name';
+  }
+
+  @override
+  String get photosRootLoose => 'Files in the library root';
+
+  @override
+  String get photosRootsEmpty =>
+      'No folders yet. Scan the photo library first.';
+
+  @override
+  String get photosOfflineSave => 'Keep offline';
+
+  @override
+  String photosOfflineSaved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count photos kept offline',
+      one: '1 photo kept offline',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get photosOfflineTitle => 'Offline photos';
+
+  @override
+  String get photosActionFailed => 'That did not work. Try again.';
+
+  @override
+  String get photosRecent => 'Recent photos';
+
+  @override
+  String get photosRootsSubtitle => 'Who each photo folder belongs to';
 }

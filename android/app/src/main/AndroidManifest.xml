@@ -7,6 +7,18 @@
     <!-- Runtime permission since targetSdk 33 — without it Android silently hides
          the media playback notification of the foreground service. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <!-- Photo backup (PhotoBackupService): reading the camera roll. Asked at runtime, and only
+         when the user switches the backup on. READ_MEDIA_VISUAL_USER_SELECTED lets Android 14+
+         offer "selected photos only"; ACCESS_MEDIA_LOCATION is what keeps the GPS tags in the
+         files handed out (without it Android strips them, and a backed-up photo could never be
+         placed on the map). The storage pair covers Android 12 and older, where the media
+         permissions do not exist; writing is only needed there for "free up space". -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES"/>
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO"/>
+    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED"/>
+    <uses-permission android:name="android.permission.ACCESS_MEDIA_LOCATION"/>
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32"/>
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29"/>
 
     <!-- Android TV: the app must run without a touchscreen and declare Leanback
          support, otherwise the Play Store hides it from TV devices. Both are

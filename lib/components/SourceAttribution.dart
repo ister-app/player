@@ -38,6 +38,8 @@ class SourceAttribution extends StatelessWidget {
         return "Wikidata";
       case Enum$MetadataSource.OPEN_LIBRARY:
         return "Open Library";
+      case Enum$MetadataSource.STEAM:
+        return "Steam";
       // Not external providers to credit.
       case Enum$MetadataSource.PODCAST_FEED:
       case Enum$MetadataSource.LOCAL_FILE:

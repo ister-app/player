@@ -1,3 +1,4 @@
+import 'package:player/components/photos/PhotoSlide.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:graphql_flutter/graphql_flutter.dart';
@@ -314,6 +315,10 @@ class _ServerHomeContentPageState extends State<ServerHomeContentPage> {
                                     }
                                   },
                                 )
+                              : library.type == Enum$LibraryType.PHOTO
+                              // The user's own newest photos; not paged, so it
+                              // has no refetch handle to register.
+                              ? PhotoSlide(serverName: widget.serverName)
                               : library.type == Enum$LibraryType.COMIC
                               ? SeriesSlide(
                                   serverName: widget.serverName,

@@ -2310,6 +2310,462 @@ class _CopyWithStubImpl$Input$PlaybackSharingSettingsInput<TRes>
   }) => _res;
 }
 
+class Input$PhotoFilterInput {
+  factory Input$PhotoFilterInput({
+    Enum$PhotoScope? scope,
+    String? albumId,
+    String? folder,
+    String? directoryId,
+    bool? favorite,
+    Enum$PhotoKind? kind,
+    String? placeId,
+    String? from,
+    String? to,
+    String? fileName,
+    double? south,
+    double? west,
+    double? north,
+    double? east,
+  }) => Input$PhotoFilterInput._({
+    if (scope != null) r'scope': scope,
+    if (albumId != null) r'albumId': albumId,
+    if (folder != null) r'folder': folder,
+    if (directoryId != null) r'directoryId': directoryId,
+    if (favorite != null) r'favorite': favorite,
+    if (kind != null) r'kind': kind,
+    if (placeId != null) r'placeId': placeId,
+    if (from != null) r'from': from,
+    if (to != null) r'to': to,
+    if (fileName != null) r'fileName': fileName,
+    if (south != null) r'south': south,
+    if (west != null) r'west': west,
+    if (north != null) r'north': north,
+    if (east != null) r'east': east,
+  });
+
+  Input$PhotoFilterInput._(this._$data);
+
+  factory Input$PhotoFilterInput.fromJson(Map<String, dynamic> data) {
+    final result$data = <String, dynamic>{};
+    if (data.containsKey('scope')) {
+      final l$scope = data['scope'];
+      result$data['scope'] = l$scope == null
+          ? null
+          : fromJson$Enum$PhotoScope((l$scope as String));
+    }
+    if (data.containsKey('albumId')) {
+      final l$albumId = data['albumId'];
+      result$data['albumId'] = (l$albumId as String?);
+    }
+    if (data.containsKey('folder')) {
+      final l$folder = data['folder'];
+      result$data['folder'] = (l$folder as String?);
+    }
+    if (data.containsKey('directoryId')) {
+      final l$directoryId = data['directoryId'];
+      result$data['directoryId'] = (l$directoryId as String?);
+    }
+    if (data.containsKey('favorite')) {
+      final l$favorite = data['favorite'];
+      result$data['favorite'] = (l$favorite as bool?);
+    }
+    if (data.containsKey('kind')) {
+      final l$kind = data['kind'];
+      result$data['kind'] = l$kind == null
+          ? null
+          : fromJson$Enum$PhotoKind((l$kind as String));
+    }
+    if (data.containsKey('placeId')) {
+      final l$placeId = data['placeId'];
+      result$data['placeId'] = (l$placeId as String?);
+    }
+    if (data.containsKey('from')) {
+      final l$from = data['from'];
+      result$data['from'] = (l$from as String?);
+    }
+    if (data.containsKey('to')) {
+      final l$to = data['to'];
+      result$data['to'] = (l$to as String?);
+    }
+    if (data.containsKey('fileName')) {
+      final l$fileName = data['fileName'];
+      result$data['fileName'] = (l$fileName as String?);
+    }
+    if (data.containsKey('south')) {
+      final l$south = data['south'];
+      result$data['south'] = (l$south as num?)?.toDouble();
+    }
+    if (data.containsKey('west')) {
+      final l$west = data['west'];
+      result$data['west'] = (l$west as num?)?.toDouble();
+    }
+    if (data.containsKey('north')) {
+      final l$north = data['north'];
+      result$data['north'] = (l$north as num?)?.toDouble();
+    }
+    if (data.containsKey('east')) {
+      final l$east = data['east'];
+      result$data['east'] = (l$east as num?)?.toDouble();
+    }
+    return Input$PhotoFilterInput._(result$data);
+  }
+
+  Map<String, dynamic> _$data;
+
+  Enum$PhotoScope? get scope => (_$data['scope'] as Enum$PhotoScope?);
+
+  String? get albumId => (_$data['albumId'] as String?);
+
+  String? get folder => (_$data['folder'] as String?);
+
+  String? get directoryId => (_$data['directoryId'] as String?);
+
+  bool? get favorite => (_$data['favorite'] as bool?);
+
+  Enum$PhotoKind? get kind => (_$data['kind'] as Enum$PhotoKind?);
+
+  String? get placeId => (_$data['placeId'] as String?);
+
+  String? get from => (_$data['from'] as String?);
+
+  String? get to => (_$data['to'] as String?);
+
+  String? get fileName => (_$data['fileName'] as String?);
+
+  double? get south => (_$data['south'] as double?);
+
+  double? get west => (_$data['west'] as double?);
+
+  double? get north => (_$data['north'] as double?);
+
+  double? get east => (_$data['east'] as double?);
+
+  Map<String, dynamic> toJson() {
+    final result$data = <String, dynamic>{};
+    if (_$data.containsKey('scope')) {
+      final l$scope = scope;
+      result$data['scope'] = l$scope == null
+          ? null
+          : toJson$Enum$PhotoScope(l$scope);
+    }
+    if (_$data.containsKey('albumId')) {
+      final l$albumId = albumId;
+      result$data['albumId'] = l$albumId;
+    }
+    if (_$data.containsKey('folder')) {
+      final l$folder = folder;
+      result$data['folder'] = l$folder;
+    }
+    if (_$data.containsKey('directoryId')) {
+      final l$directoryId = directoryId;
+      result$data['directoryId'] = l$directoryId;
+    }
+    if (_$data.containsKey('favorite')) {
+      final l$favorite = favorite;
+      result$data['favorite'] = l$favorite;
+    }
+    if (_$data.containsKey('kind')) {
+      final l$kind = kind;
+      result$data['kind'] = l$kind == null
+          ? null
+          : toJson$Enum$PhotoKind(l$kind);
+    }
+    if (_$data.containsKey('placeId')) {
+      final l$placeId = placeId;
+      result$data['placeId'] = l$placeId;
+    }
+    if (_$data.containsKey('from')) {
+      final l$from = from;
+      result$data['from'] = l$from;
+    }
+    if (_$data.containsKey('to')) {
+      final l$to = to;
+      result$data['to'] = l$to;
+    }
+    if (_$data.containsKey('fileName')) {
+      final l$fileName = fileName;
+      result$data['fileName'] = l$fileName;
+    }
+    if (_$data.containsKey('south')) {
+      final l$south = south;
+      result$data['south'] = l$south;
+    }
+    if (_$data.containsKey('west')) {
+      final l$west = west;
+      result$data['west'] = l$west;
+    }
+    if (_$data.containsKey('north')) {
+      final l$north = north;
+      result$data['north'] = l$north;
+    }
+    if (_$data.containsKey('east')) {
+      final l$east = east;
+      result$data['east'] = l$east;
+    }
+    return result$data;
+  }
+
+  CopyWith$Input$PhotoFilterInput<Input$PhotoFilterInput> get copyWith =>
+      CopyWith$Input$PhotoFilterInput(this, (i) => i);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Input$PhotoFilterInput || runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$scope = scope;
+    final lOther$scope = other.scope;
+    if (_$data.containsKey('scope') != other._$data.containsKey('scope')) {
+      return false;
+    }
+    if (l$scope != lOther$scope) {
+      return false;
+    }
+    final l$albumId = albumId;
+    final lOther$albumId = other.albumId;
+    if (_$data.containsKey('albumId') != other._$data.containsKey('albumId')) {
+      return false;
+    }
+    if (l$albumId != lOther$albumId) {
+      return false;
+    }
+    final l$folder = folder;
+    final lOther$folder = other.folder;
+    if (_$data.containsKey('folder') != other._$data.containsKey('folder')) {
+      return false;
+    }
+    if (l$folder != lOther$folder) {
+      return false;
+    }
+    final l$directoryId = directoryId;
+    final lOther$directoryId = other.directoryId;
+    if (_$data.containsKey('directoryId') !=
+        other._$data.containsKey('directoryId')) {
+      return false;
+    }
+    if (l$directoryId != lOther$directoryId) {
+      return false;
+    }
+    final l$favorite = favorite;
+    final lOther$favorite = other.favorite;
+    if (_$data.containsKey('favorite') !=
+        other._$data.containsKey('favorite')) {
+      return false;
+    }
+    if (l$favorite != lOther$favorite) {
+      return false;
+    }
+    final l$kind = kind;
+    final lOther$kind = other.kind;
+    if (_$data.containsKey('kind') != other._$data.containsKey('kind')) {
+      return false;
+    }
+    if (l$kind != lOther$kind) {
+      return false;
+    }
+    final l$placeId = placeId;
+    final lOther$placeId = other.placeId;
+    if (_$data.containsKey('placeId') != other._$data.containsKey('placeId')) {
+      return false;
+    }
+    if (l$placeId != lOther$placeId) {
+      return false;
+    }
+    final l$from = from;
+    final lOther$from = other.from;
+    if (_$data.containsKey('from') != other._$data.containsKey('from')) {
+      return false;
+    }
+    if (l$from != lOther$from) {
+      return false;
+    }
+    final l$to = to;
+    final lOther$to = other.to;
+    if (_$data.containsKey('to') != other._$data.containsKey('to')) {
+      return false;
+    }
+    if (l$to != lOther$to) {
+      return false;
+    }
+    final l$fileName = fileName;
+    final lOther$fileName = other.fileName;
+    if (_$data.containsKey('fileName') !=
+        other._$data.containsKey('fileName')) {
+      return false;
+    }
+    if (l$fileName != lOther$fileName) {
+      return false;
+    }
+    final l$south = south;
+    final lOther$south = other.south;
+    if (_$data.containsKey('south') != other._$data.containsKey('south')) {
+      return false;
+    }
+    if (l$south != lOther$south) {
+      return false;
+    }
+    final l$west = west;
+    final lOther$west = other.west;
+    if (_$data.containsKey('west') != other._$data.containsKey('west')) {
+      return false;
+    }
+    if (l$west != lOther$west) {
+      return false;
+    }
+    final l$north = north;
+    final lOther$north = other.north;
+    if (_$data.containsKey('north') != other._$data.containsKey('north')) {
+      return false;
+    }
+    if (l$north != lOther$north) {
+      return false;
+    }
+    final l$east = east;
+    final lOther$east = other.east;
+    if (_$data.containsKey('east') != other._$data.containsKey('east')) {
+      return false;
+    }
+    if (l$east != lOther$east) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  int get hashCode {
+    final l$scope = scope;
+    final l$albumId = albumId;
+    final l$folder = folder;
+    final l$directoryId = directoryId;
+    final l$favorite = favorite;
+    final l$kind = kind;
+    final l$placeId = placeId;
+    final l$from = from;
+    final l$to = to;
+    final l$fileName = fileName;
+    final l$south = south;
+    final l$west = west;
+    final l$north = north;
+    final l$east = east;
+    return Object.hashAll([
+      _$data.containsKey('scope') ? l$scope : const {},
+      _$data.containsKey('albumId') ? l$albumId : const {},
+      _$data.containsKey('folder') ? l$folder : const {},
+      _$data.containsKey('directoryId') ? l$directoryId : const {},
+      _$data.containsKey('favorite') ? l$favorite : const {},
+      _$data.containsKey('kind') ? l$kind : const {},
+      _$data.containsKey('placeId') ? l$placeId : const {},
+      _$data.containsKey('from') ? l$from : const {},
+      _$data.containsKey('to') ? l$to : const {},
+      _$data.containsKey('fileName') ? l$fileName : const {},
+      _$data.containsKey('south') ? l$south : const {},
+      _$data.containsKey('west') ? l$west : const {},
+      _$data.containsKey('north') ? l$north : const {},
+      _$data.containsKey('east') ? l$east : const {},
+    ]);
+  }
+}
+
+abstract class CopyWith$Input$PhotoFilterInput<TRes> {
+  factory CopyWith$Input$PhotoFilterInput(
+    Input$PhotoFilterInput instance,
+    TRes Function(Input$PhotoFilterInput) then,
+  ) = _CopyWithImpl$Input$PhotoFilterInput;
+
+  factory CopyWith$Input$PhotoFilterInput.stub(TRes res) =
+      _CopyWithStubImpl$Input$PhotoFilterInput;
+
+  TRes call({
+    Enum$PhotoScope? scope,
+    String? albumId,
+    String? folder,
+    String? directoryId,
+    bool? favorite,
+    Enum$PhotoKind? kind,
+    String? placeId,
+    String? from,
+    String? to,
+    String? fileName,
+    double? south,
+    double? west,
+    double? north,
+    double? east,
+  });
+}
+
+class _CopyWithImpl$Input$PhotoFilterInput<TRes>
+    implements CopyWith$Input$PhotoFilterInput<TRes> {
+  _CopyWithImpl$Input$PhotoFilterInput(this._instance, this._then);
+
+  final Input$PhotoFilterInput _instance;
+
+  final TRes Function(Input$PhotoFilterInput) _then;
+
+  static const _undefined = <dynamic, dynamic>{};
+
+  TRes call({
+    Object? scope = _undefined,
+    Object? albumId = _undefined,
+    Object? folder = _undefined,
+    Object? directoryId = _undefined,
+    Object? favorite = _undefined,
+    Object? kind = _undefined,
+    Object? placeId = _undefined,
+    Object? from = _undefined,
+    Object? to = _undefined,
+    Object? fileName = _undefined,
+    Object? south = _undefined,
+    Object? west = _undefined,
+    Object? north = _undefined,
+    Object? east = _undefined,
+  }) => _then(
+    Input$PhotoFilterInput._({
+      ..._instance._$data,
+      if (scope != _undefined) 'scope': (scope as Enum$PhotoScope?),
+      if (albumId != _undefined) 'albumId': (albumId as String?),
+      if (folder != _undefined) 'folder': (folder as String?),
+      if (directoryId != _undefined) 'directoryId': (directoryId as String?),
+      if (favorite != _undefined) 'favorite': (favorite as bool?),
+      if (kind != _undefined) 'kind': (kind as Enum$PhotoKind?),
+      if (placeId != _undefined) 'placeId': (placeId as String?),
+      if (from != _undefined) 'from': (from as String?),
+      if (to != _undefined) 'to': (to as String?),
+      if (fileName != _undefined) 'fileName': (fileName as String?),
+      if (south != _undefined) 'south': (south as double?),
+      if (west != _undefined) 'west': (west as double?),
+      if (north != _undefined) 'north': (north as double?),
+      if (east != _undefined) 'east': (east as double?),
+    }),
+  );
+}
+
+class _CopyWithStubImpl$Input$PhotoFilterInput<TRes>
+    implements CopyWith$Input$PhotoFilterInput<TRes> {
+  _CopyWithStubImpl$Input$PhotoFilterInput(this._res);
+
+  TRes _res;
+
+  call({
+    Enum$PhotoScope? scope,
+    String? albumId,
+    String? folder,
+    String? directoryId,
+    bool? favorite,
+    Enum$PhotoKind? kind,
+    String? placeId,
+    String? from,
+    String? to,
+    String? fileName,
+    double? south,
+    double? west,
+    double? north,
+    double? east,
+  }) => _res;
+}
+
 enum Enum$MetadataSource {
   TMDB,
   MUSICBRAINZ,
@@ -2320,6 +2776,7 @@ enum Enum$MetadataSource {
   OPEN_LIBRARY,
   PODCAST_FEED,
   LOCAL_FILE,
+  STEAM,
   USER,
   $unknown;
 
@@ -2349,6 +2806,8 @@ String toJson$Enum$MetadataSource(Enum$MetadataSource e) {
       return r'PODCAST_FEED';
     case Enum$MetadataSource.LOCAL_FILE:
       return r'LOCAL_FILE';
+    case Enum$MetadataSource.STEAM:
+      return r'STEAM';
     case Enum$MetadataSource.USER:
       return r'USER';
     case Enum$MetadataSource.$unknown:
@@ -2376,6 +2835,8 @@ Enum$MetadataSource fromJson$Enum$MetadataSource(String value) {
       return Enum$MetadataSource.PODCAST_FEED;
     case r'LOCAL_FILE':
       return Enum$MetadataSource.LOCAL_FILE;
+    case r'STEAM':
+      return Enum$MetadataSource.STEAM;
     case r'USER':
       return Enum$MetadataSource.USER;
     default:
@@ -3287,6 +3748,7 @@ enum Enum$LibraryType {
   PODCAST,
   COMIC,
   GAME,
+  PHOTO,
   $unknown;
 
   factory Enum$LibraryType.fromJson(String value) =>
@@ -3311,6 +3773,8 @@ String toJson$Enum$LibraryType(Enum$LibraryType e) {
       return r'COMIC';
     case Enum$LibraryType.GAME:
       return r'GAME';
+    case Enum$LibraryType.PHOTO:
+      return r'PHOTO';
     case Enum$LibraryType.$unknown:
       return r'$unknown';
   }
@@ -3332,6 +3796,8 @@ Enum$LibraryType fromJson$Enum$LibraryType(String value) {
       return Enum$LibraryType.COMIC;
     case r'GAME':
       return Enum$LibraryType.GAME;
+    case r'PHOTO':
+      return Enum$LibraryType.PHOTO;
     default:
       return Enum$LibraryType.$unknown;
   }
@@ -4076,6 +4542,130 @@ Enum$GameAchievementSource fromJson$Enum$GameAchievementSource(String value) {
       return Enum$GameAchievementSource.RETROACHIEVEMENTS;
     default:
       return Enum$GameAchievementSource.$unknown;
+  }
+}
+
+enum Enum$PhotoKind {
+  IMAGE,
+  VIDEO,
+  LIVE,
+  $unknown;
+
+  factory Enum$PhotoKind.fromJson(String value) =>
+      fromJson$Enum$PhotoKind(value);
+
+  String toJson() => toJson$Enum$PhotoKind(this);
+}
+
+String toJson$Enum$PhotoKind(Enum$PhotoKind e) {
+  switch (e) {
+    case Enum$PhotoKind.IMAGE:
+      return r'IMAGE';
+    case Enum$PhotoKind.VIDEO:
+      return r'VIDEO';
+    case Enum$PhotoKind.LIVE:
+      return r'LIVE';
+    case Enum$PhotoKind.$unknown:
+      return r'$unknown';
+  }
+}
+
+Enum$PhotoKind fromJson$Enum$PhotoKind(String value) {
+  switch (value) {
+    case r'IMAGE':
+      return Enum$PhotoKind.IMAGE;
+    case r'VIDEO':
+      return Enum$PhotoKind.VIDEO;
+    case r'LIVE':
+      return Enum$PhotoKind.LIVE;
+    default:
+      return Enum$PhotoKind.$unknown;
+  }
+}
+
+enum Enum$PhotoScope {
+  MINE,
+  SHARED,
+  ALBUM,
+  ALL,
+  TRASH,
+  $unknown;
+
+  factory Enum$PhotoScope.fromJson(String value) =>
+      fromJson$Enum$PhotoScope(value);
+
+  String toJson() => toJson$Enum$PhotoScope(this);
+}
+
+String toJson$Enum$PhotoScope(Enum$PhotoScope e) {
+  switch (e) {
+    case Enum$PhotoScope.MINE:
+      return r'MINE';
+    case Enum$PhotoScope.SHARED:
+      return r'SHARED';
+    case Enum$PhotoScope.ALBUM:
+      return r'ALBUM';
+    case Enum$PhotoScope.ALL:
+      return r'ALL';
+    case Enum$PhotoScope.TRASH:
+      return r'TRASH';
+    case Enum$PhotoScope.$unknown:
+      return r'$unknown';
+  }
+}
+
+Enum$PhotoScope fromJson$Enum$PhotoScope(String value) {
+  switch (value) {
+    case r'MINE':
+      return Enum$PhotoScope.MINE;
+    case r'SHARED':
+      return Enum$PhotoScope.SHARED;
+    case r'ALBUM':
+      return Enum$PhotoScope.ALBUM;
+    case r'ALL':
+      return Enum$PhotoScope.ALL;
+    case r'TRASH':
+      return Enum$PhotoScope.TRASH;
+    default:
+      return Enum$PhotoScope.$unknown;
+  }
+}
+
+enum Enum$PhotoAlbumRole {
+  VIEWER,
+  CONTRIBUTOR,
+  MANAGER,
+  $unknown;
+
+  factory Enum$PhotoAlbumRole.fromJson(String value) =>
+      fromJson$Enum$PhotoAlbumRole(value);
+
+  String toJson() => toJson$Enum$PhotoAlbumRole(this);
+}
+
+String toJson$Enum$PhotoAlbumRole(Enum$PhotoAlbumRole e) {
+  switch (e) {
+    case Enum$PhotoAlbumRole.VIEWER:
+      return r'VIEWER';
+    case Enum$PhotoAlbumRole.CONTRIBUTOR:
+      return r'CONTRIBUTOR';
+    case Enum$PhotoAlbumRole.MANAGER:
+      return r'MANAGER';
+    case Enum$PhotoAlbumRole.$unknown:
+      return r'$unknown';
+  }
+}
+
+Enum$PhotoAlbumRole fromJson$Enum$PhotoAlbumRole(String value) {
+  switch (value) {
+    case r'VIEWER':
+      return Enum$PhotoAlbumRole.VIEWER;
+    case r'CONTRIBUTOR':
+      return Enum$PhotoAlbumRole.CONTRIBUTOR;
+    case r'MANAGER':
+      return Enum$PhotoAlbumRole.MANAGER;
+    default:
+      return Enum$PhotoAlbumRole.$unknown;
   }
 }
 

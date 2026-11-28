@@ -1,0 +1,8 @@
+fragment fragmentPhotoDetail on Photo {
+    ...fragmentPhoto
+    takenAtOffsetMinutes folder sizeBytes mimeType make model lens fNumber exposureTime iso focalLength
+    latitude longitude altitude browserDecodable trashedAt canDelete
+    place { id name state country countryCode latitude longitude }
+    uploadedBy { id name }
+    albums { id name }
+}

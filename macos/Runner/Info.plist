@@ -51,5 +51,10 @@
 	<string>MainMenu</string>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
+	<!-- The photo_manager plugin links PhotoKit on macOS too. The Mac app never reads the photo
+	     library (the backup is for phones), but App Store review wants a purpose string for
+	     every protected API a binary references. -->
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Ister does not read your photo library on this Mac.</string>
 </dict>
 </plist>
