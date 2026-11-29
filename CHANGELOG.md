@@ -1,5 +1,31 @@
 # Changelog
 
+## player v2.19.0
+
+The web player ships as an image; the Android and Linux builds are attached to this release.
+
+| Platform | Where |
+|---|---|
+| Web | `ghcr.io/ister-app/player:2.19.0` |
+| Android | `app-release.apk` below |
+| Linux | `app.ister.Player.flatpak` below |
+
+### Features
+
+- feat(photos): photo libraries with a timeline, albums, phone backup and a map ([`19f0c99`](https://github.com/ister-app/player/commit/19f0c99))
+
+### Fixes
+
+- fix(docker): nginx 1.31.9 for the nginx2root CVEs ([`ed9cde0`](https://github.com/ister-app/player/commit/ed9cde0))
+
+### Run
+
+```sh
+docker pull ghcr.io/ister-app/player:2.19.0
+```
+
+**Full changelog**: https://github.com/ister-app/player/compare/v2.18.1...v2.19.0
+
 ## player v2.18.1
 
 The web player ships as an image; the Android and Linux builds are attached to this release.
