@@ -2256,6 +2256,9 @@ class MediaPlayerHandler extends BaseAudioHandler
       // right after `playing` flips to true.
       await _awaitSeekable();
       final isBackward = position < _player.state.position;
+      // From here the watchdog watches this seek: one that never starts
+      // playing gets the stream re-opened at its target.
+      _stall.noteSeek(position);
       // Same test seam as play()/pause(): raw seeks never complete under test.
       await _player.seek(position);
       if (!kIsWeb && isBackward && hasActiveSub) {
@@ -2882,7 +2885,10 @@ class MediaPlayerHandler extends BaseAudioHandler
   int get streamOpenPositionMs => _streamOpenPositionMs;
 
   @override
-  Future<void> reopenCurrentStream() async {
+  Future<void> reopenCurrentStream() => reopenStreamAt(_streamOpenPositionMs);
+
+  @override
+  Future<void> reopenStreamAt(int positionMs) async {
     final url = _currentMediaUrl;
     if (url == null || serverName == null) return;
     // _openMedia resets the applied-preference flags, so without this the
@@ -2898,7 +2904,7 @@ class MediaPlayerHandler extends BaseAudioHandler
     await _openMedia(
       serverName: serverName!,
       mediaUrl: _restampToken(url),
-      startTimeInMilliseconds: _streamOpenPositionMs,
+      startTimeInMilliseconds: positionMs,
       mediaType: _currentMediaType,
     );
   }

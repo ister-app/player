@@ -1,24 +1,41 @@
 // Keeps playback moving when mpv does not: re-opens a stream that was opened
 // but never started (a background HLS load Android throttled), skips it after
-// bounded retries, and advances past a near-end stall that never fires
-// `completed`. Owns the "did the position move" bookkeeping the handler's
+// bounded retries, re-opens at the target of a seek that never started
+// playing, and advances past a near-end stall that never fires `completed`. Owns the "did the position move" bookkeeping the handler's
 // listeners feed it, and the auto-advance debounce shared with the completion
 // listener and the segment boundaries.
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:player/utils/LoggerService.dart';
 
 import 'PlaybackCore.dart';
 
 class StallWatchdog {
-  StallWatchdog(this.core);
+  StallWatchdog(this.core, {DateTime Function()? now})
+      : _now = now ?? DateTime.now;
 
   final PlaybackCore core;
+  // Injected by the tests; everything here measures time through it.
+  final DateTime Function() _now;
+
+  /// How long playback may sit at a seek target without starting before the
+  /// stream is re-opened there. The server starts a transcode at the segment
+  /// a player asks for, so a healthy far seek plays within seconds; this is
+  /// for the seek whose segment requests went nowhere (a dropped connection,
+  /// a server that could only encode from the beginning and was too slow).
+  static const seekStallThreshold = Duration(seconds: 20);
+
+  /// Stale position events of the stream before the seek arrive within this.
+  static const _seekSettle = Duration(milliseconds: 500);
+
+  Duration? _seekTarget;
+  DateTime? _seekAt;
 
   Timer? _timer;
   DateTime? _openedAt;
   Duration _lastObservedPosition = Duration.zero;
-  DateTime _lastPositionAdvance = DateTime.now();
+  late DateTime _lastPositionAdvance = _now();
   DateTime? _lastAutoAdvance;
   // Guards the skip-on-failed-load path so the watchdog doesn't re-open the
   // failing stream while the skip to the next item is still in flight.
@@ -38,18 +55,42 @@ class StallWatchdog {
 
   /// A stream was just opened at [startMs]: tracking starts afresh.
   void noteOpened(int startMs) {
-    _openedAt = DateTime.now();
+    _openedAt = _now();
     _loadErrorSeen = false;
     _lastObservedPosition = Duration(milliseconds: startMs);
-    _lastPositionAdvance = DateTime.now();
+    _lastPositionAdvance = _now();
+    // A fresh open is watched by the load watchdog, from its own position.
+    _seekTarget = null;
+    _seekAt = null;
   }
+
+  /// The player was just asked to seek to [target] within the open stream.
+  void noteSeek(Duration target) {
+    _seekTarget = target;
+    _seekAt = _now();
+  }
+
+  /// The seek the watchdog is still waiting on, or null.
+  @visibleForTesting
+  Duration? get pendingSeek => _seekTarget;
 
   /// Tracks real forward progress so the watchdog can tell "still playing"
   /// from "frozen near the end".
   void notePosition(Duration pos) {
     if ((pos - _lastObservedPosition).inMilliseconds.abs() > 250) {
       _lastObservedPosition = pos;
-      _lastPositionAdvance = DateTime.now();
+      _lastPositionAdvance = _now();
+    }
+    final target = _seekTarget;
+    final seekAt = _seekAt;
+    if (target != null &&
+        seekAt != null &&
+        _now().difference(seekAt) > _seekSettle &&
+        pos - target >= const Duration(seconds: 1) &&
+        pos - target < const Duration(seconds: 30)) {
+      // Playing past the target: the seek landed.
+      _seekTarget = null;
+      _seekAt = null;
     }
   }
 
@@ -65,15 +106,17 @@ class StallWatchdog {
     _openedAt = null;
     _loadErrorSeen = false;
     _retries = 0;
+    _seekTarget = null;
+    _seekAt = null;
   }
 
   /// Something advanced the queue (completion, a segment boundary, this
   /// watchdog): the others hold off for a few seconds.
-  void markAutoAdvance() => _lastAutoAdvance = DateTime.now();
+  void markAutoAdvance() => _lastAutoAdvance = _now();
   bool get recentlyAutoAdvanced {
     final last = _lastAutoAdvance;
     return last != null &&
-        DateTime.now().difference(last) < const Duration(seconds: 8);
+        _now().difference(last) < const Duration(seconds: 8);
   }
 
   Future<void> _skipFailedLoad() async {
@@ -95,13 +138,52 @@ class StallWatchdog {
   /// of the end, we advance manually.
   void start() {
     _timer?.cancel();
-    _timer = Timer.periodic(const Duration(seconds: 2), (_) {
-      // Nothing can stall when we don't intend to be playing — skip the work so
-      // the timer doesn't poke the player every 2s for the app's whole life.
-      if (!core.intendsToPlay) return;
-      _maybeRecoverStalledLoad();
-      _maybeAutoAdvanceOnStall();
-    });
+    _timer = Timer.periodic(const Duration(seconds: 2), (_) => tick());
+  }
+
+  /// One round of checks; the timer's body, callable from tests.
+  @visibleForTesting
+  void tick() {
+    // Nothing can stall when we don't intend to be playing — skip the work so
+    // the timer doesn't poke the player every 2s for the app's whole life.
+    if (!core.intendsToPlay) {
+      // Time spent paused is not time spent stuck on a seek.
+      if (_seekTarget != null) _seekAt = _now();
+      return;
+    }
+    _maybeRecoverStalledLoad();
+    _maybeRecoverStalledSeek();
+    _maybeAutoAdvanceOnStall();
+  }
+
+  /// Recovers a seek that never started playing. A seek inside the open
+  /// stream is mpv's business — until it sits buffering at the target for
+  /// [seekStallThreshold]. Then the stream is re-opened *at the target*: that
+  /// is one request for exactly the segment the viewer wants. It happens once
+  /// per seek; the re-open is a fresh load, which [_maybeRecoverStalledLoad]
+  /// watches (and eventually gives up on) from there.
+  void _maybeRecoverStalledSeek() {
+    final target = _seekTarget;
+    final seekAt = _seekAt;
+    if (target == null || seekAt == null) return;
+    if (_handlingFailedLoad) return;
+    if (_now().difference(seekAt) < seekStallThreshold) return;
+    final state = core.player.state;
+    // Playing and not buffering: it is rendering something; and a position
+    // well past the target means it did start.
+    if (state.playing && !state.buffering) return;
+    if (state.position - target > const Duration(seconds: 1)) {
+      _seekTarget = null;
+      _seekAt = null;
+      return;
+    }
+    if (core.currentMediaUrl == null || core.serverName == null) return;
+    _seekTarget = null;
+    _seekAt = null;
+    LoggerService().logger.w(
+      '[SEEKSTALL] Not playing ${seekStallThreshold.inSeconds}s after a seek to $target — re-opening there',
+    );
+    unawaited(core.reopenStreamAt(target.inMilliseconds));
   }
 
   /// Recovers a stream that was opened but never started playing — typically a
@@ -123,7 +205,7 @@ class StallWatchdog {
     final stallThreshold = _loadErrorSeen
         ? const Duration(seconds: 3)
         : const Duration(seconds: 12);
-    if (DateTime.now().difference(openedAt) < stallThreshold) {
+    if (_now().difference(openedAt) < stallThreshold) {
       return;
     }
     // A stream with known duration that isn't buffering did load — it is
@@ -173,16 +255,16 @@ class StallWatchdog {
     // on its own, not skip the track.
     if (dur - pos > const Duration(seconds: 3)) return;
 
-    final stalledFor = DateTime.now().difference(_lastPositionAdvance);
+    final stalledFor = _now().difference(_lastPositionAdvance);
     if (stalledFor < const Duration(seconds: 4)) return;
 
     // Debounce against a real `completed` event firing around the same time.
     final last = _lastAutoAdvance;
     if (last != null &&
-        DateTime.now().difference(last) < const Duration(seconds: 8)) {
+        _now().difference(last) < const Duration(seconds: 8)) {
       return;
     }
-    _lastAutoAdvance = DateTime.now();
+    _lastAutoAdvance = _now();
     LoggerService().logger.w(
       '[STALL] Near-end stall detected (remaining=${dur - pos}, stalledFor=$stalledFor) — advancing to next',
     );

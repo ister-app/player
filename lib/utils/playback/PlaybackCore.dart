@@ -114,6 +114,10 @@ abstract class PlaybackCore {
   /// the user selected.
   Future<void> reopenCurrentStream();
 
+  /// Re-opens the current stream at [positionMs] (a seek target that never
+  /// started playing), keeping the tracks the user selected.
+  Future<void> reopenStreamAt(int positionMs);
+
   /// The current item's load failed for good: skip past it (or stop).
   Future<void> skipFailedLoad();
 
