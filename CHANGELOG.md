@@ -1,5 +1,27 @@
 # Changelog
 
+## player v2.20.0
+
+The web player ships as an image; the Android and Linux builds are attached to this release.
+
+| Platform | Where |
+|---|---|
+| Web | `ghcr.io/ister-app/player:2.20.0` |
+| Android | `app-release.apk` below |
+| Linux | `app.ister.Player.flatpak` below |
+
+### Features
+
+- feat(playback): recover a seek that never starts playing, and start web playback at the resume position ([`17f884a`](https://github.com/ister-app/player/commit/17f884a))
+
+### Run
+
+```sh
+docker pull ghcr.io/ister-app/player:2.20.0
+```
+
+**Full changelog**: https://github.com/ister-app/player/compare/v2.19.0...v2.20.0
+
 ## player v2.19.0
 
 The web player ships as an image; the Android and Linux builds are attached to this release.
