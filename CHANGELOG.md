@@ -1,5 +1,31 @@
 # Changelog
 
+## player v2.21.0
+
+The web player ships as an image; the Android and Linux builds are attached to this release.
+
+| Platform | Where |
+|---|---|
+| Web | `ghcr.io/ister-app/player:2.21.0` |
+| Android | `app-release.apk` below |
+| Linux | `app.ister.Player.flatpak` below |
+
+### Features
+
+- feat(playback): let mpv scale the picture on the desktop, and drop frames at the decoder on Android only ([`436146b`](https://github.com/ister-app/player/commit/436146b))
+
+### Other
+
+- ci(windows): stand in for the unzip the runner no longer has ([`76923b3`](https://github.com/ister-app/player/commit/76923b3))
+
+### Run
+
+```sh
+docker pull ghcr.io/ister-app/player:2.21.0
+```
+
+**Full changelog**: https://github.com/ister-app/player/compare/v2.20.0...v2.21.0
+
 ## player v2.20.0
 
 The web player ships as an image; the Android and Linux builds are attached to this release.
