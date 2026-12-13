@@ -464,6 +464,8 @@ class _RemotePlayerController
         sessionEnded = true;
         _syncTicker();
         notifyListeners();
+      // The volume is not shown here; the playing device reports it back.
+      case Enum$PlaybackCommandType.SET_VOLUME:
       // Aimed at one following device, and changes nothing about the session.
       case Enum$PlaybackCommandType.STOP_FOLLOW:
       case Enum$PlaybackCommandType.$unknown:

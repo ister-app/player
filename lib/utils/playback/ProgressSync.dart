@@ -153,6 +153,7 @@ class ProgressSync {
         anchorPositionMs: anchor?.positionMs,
         anchorServerTimeMs: anchor?.serverTimeMs,
         repeatMode: core.repeatModeApi,
+        volume: await core.currentVolume(),
       );
       if (_trace) {
         LoggerService().logger.d('[PROGRESS] update ack=${result != null}');
@@ -196,6 +197,7 @@ class ProgressSync {
         anchorPositionMs: anchor?.positionMs,
         anchorServerTimeMs: anchor?.serverTimeMs,
         repeatMode: core.repeatModeApi,
+        volume: await core.currentVolume(),
       );
       if (_trace) {
         LoggerService().logger.d('[PROGRESS] heartbeat ack=${result != null}');

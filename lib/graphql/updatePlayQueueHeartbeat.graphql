@@ -4,8 +4,8 @@
 # visible playback hitch every beat. The item ids are enough to detect
 # server-side queue growth (sourceExhausted sources append while playing);
 # the caller refetches the full queue only when that happens.
-mutation updatePlayQueueHeartbeat($id: ID!, $playQueueItemId: ID!, $progressInMilliseconds: Int!, $streamSettings: StreamSettingsInput, $playState: PlayState, $deviceId: ID, $anchorPositionMs: Int, $anchorServerTimeMs: Float, $repeatMode: RepeatMode) {
-    updatePlayQueue(id: $id, playQueueItemId: $playQueueItemId, progressInMilliseconds: $progressInMilliseconds, streamSettings: $streamSettings, playState: $playState, deviceId: $deviceId, anchorPositionMs: $anchorPositionMs, anchorServerTimeMs: $anchorServerTimeMs, repeatMode: $repeatMode) {
+mutation updatePlayQueueHeartbeat($id: ID!, $playQueueItemId: ID!, $progressInMilliseconds: Int!, $streamSettings: StreamSettingsInput, $playState: PlayState, $deviceId: ID, $anchorPositionMs: Int, $anchorServerTimeMs: Float, $repeatMode: RepeatMode, $volume: Int) {
+    updatePlayQueue(id: $id, playQueueItemId: $playQueueItemId, progressInMilliseconds: $progressInMilliseconds, streamSettings: $streamSettings, playState: $playState, deviceId: $deviceId, anchorPositionMs: $anchorPositionMs, anchorServerTimeMs: $anchorServerTimeMs, repeatMode: $repeatMode, volume: $volume) {
         id
         currentItemId
         sourceExhausted

@@ -558,7 +558,8 @@ class PlayQueueService {
   /// anchor ("this position at that server-clock instant"); followers
   /// extrapolate the leader position from it locally.
   /// [repeatMode] is relayed onto the session so remote controls show the same
-  /// repeat state as this device.
+  /// repeat state as this device; [volume] (0-100) likewise, null when the
+  /// device cannot tell.
   /// The slim ~10s heartbeat variant of [updateProgress]: same mutation, but
   /// it only selects queue/item ids. Parsing the full-queue response of
   /// [updateProgress] takes ~500ms on a low-end Android TV — a visible
@@ -575,7 +576,8 @@ class PlayQueueService {
           String? deviceId,
           int? anchorPositionMs,
           double? anchorServerTimeMs,
-          Enum$RepeatMode? repeatMode}) async {
+          Enum$RepeatMode? repeatMode,
+          int? volume}) async {
     final MutationOptions options = MutationOptions(
         document: documentNodeMutationupdatePlayQueueHeartbeat,
         // Heartbeat: stays out of the normalized cache (see updateProgress).
@@ -591,6 +593,7 @@ class PlayQueueService {
           anchorPositionMs: anchorPositionMs,
           anchorServerTimeMs: anchorServerTimeMs,
           repeatMode: repeatMode,
+          volume: volume,
         ).toJson());
     final QueryResult result = await graphQLClient.mutate(options);
 
@@ -620,7 +623,8 @@ class PlayQueueService {
       String? deviceId,
       int? anchorPositionMs,
       double? anchorServerTimeMs,
-      Enum$RepeatMode? repeatMode}) async {
+      Enum$RepeatMode? repeatMode,
+      int? volume}) async {
     final MutationOptions options = MutationOptions(
         document: documentNodeMutationupdatePlayQueue,
         // This is the ~10s playback heartbeat. Its response (the full play
@@ -640,6 +644,7 @@ class PlayQueueService {
           anchorPositionMs: anchorPositionMs,
           anchorServerTimeMs: anchorServerTimeMs,
           repeatMode: repeatMode,
+          volume: volume,
         ).toJson());
     final QueryResult result = await graphQLClient.mutate(options);
 

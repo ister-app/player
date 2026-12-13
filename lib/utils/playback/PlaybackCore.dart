@@ -52,6 +52,10 @@ abstract class PlaybackCore {
   /// The repeat mode as the server API spells it.
   Enum$RepeatMode get repeatModeApi;
 
+  /// The output volume a remote control should show, 0-100; null when it
+  /// cannot be read.
+  Future<int?> currentVolume();
+
   /// Where the current item ends in its file's timeline (a slice of a
   /// multi-episode file ends at its part boundary).
   int currentItemEndMs(Fragment$fragmentEpisode? ep);

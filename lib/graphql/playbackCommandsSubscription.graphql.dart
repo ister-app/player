@@ -283,6 +283,13 @@ const documentNodeSubscriptionplaybackCommands = DocumentNode(
                   selectionSet: null,
                 ),
                 FieldNode(
+                  name: NameNode(value: 'volume'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+                FieldNode(
                   name: NameNode(value: 'timestamp'),
                   alias: null,
                   arguments: [],
@@ -313,6 +320,7 @@ class Subscription$playbackCommands$playbackCommands {
     this.playQueueItemId,
     this.targetDeviceId,
     this.repeatMode,
+    this.volume,
     required this.timestamp,
     this.$__typename = 'PlaybackCommand',
   });
@@ -326,6 +334,7 @@ class Subscription$playbackCommands$playbackCommands {
     final l$playQueueItemId = json['playQueueItemId'];
     final l$targetDeviceId = json['targetDeviceId'];
     final l$repeatMode = json['repeatMode'];
+    final l$volume = json['volume'];
     final l$timestamp = json['timestamp'];
     final l$$__typename = json['__typename'];
     return Subscription$playbackCommands$playbackCommands(
@@ -337,6 +346,7 @@ class Subscription$playbackCommands$playbackCommands {
       repeatMode: l$repeatMode == null
           ? null
           : fromJson$Enum$RepeatMode((l$repeatMode as String)),
+      volume: (l$volume as int?),
       timestamp: (l$timestamp as String),
       $__typename: (l$$__typename as String),
     );
@@ -353,6 +363,8 @@ class Subscription$playbackCommands$playbackCommands {
   final String? targetDeviceId;
 
   final Enum$RepeatMode? repeatMode;
+
+  final int? volume;
 
   final String timestamp;
 
@@ -374,6 +386,8 @@ class Subscription$playbackCommands$playbackCommands {
     _resultData['repeatMode'] = l$repeatMode == null
         ? null
         : toJson$Enum$RepeatMode(l$repeatMode);
+    final l$volume = volume;
+    _resultData['volume'] = l$volume;
     final l$timestamp = timestamp;
     _resultData['timestamp'] = l$timestamp;
     final l$$__typename = $__typename;
@@ -389,6 +403,7 @@ class Subscription$playbackCommands$playbackCommands {
     final l$playQueueItemId = playQueueItemId;
     final l$targetDeviceId = targetDeviceId;
     final l$repeatMode = repeatMode;
+    final l$volume = volume;
     final l$timestamp = timestamp;
     final l$$__typename = $__typename;
     return Object.hashAll([
@@ -398,6 +413,7 @@ class Subscription$playbackCommands$playbackCommands {
       l$playQueueItemId,
       l$targetDeviceId,
       l$repeatMode,
+      l$volume,
       l$timestamp,
       l$$__typename,
     ]);
@@ -442,6 +458,11 @@ class Subscription$playbackCommands$playbackCommands {
     if (l$repeatMode != lOther$repeatMode) {
       return false;
     }
+    final l$volume = volume;
+    final lOther$volume = other.volume;
+    if (l$volume != lOther$volume) {
+      return false;
+    }
     final l$timestamp = timestamp;
     final lOther$timestamp = other.timestamp;
     if (l$timestamp != lOther$timestamp) {
@@ -482,6 +503,7 @@ abstract class CopyWith$Subscription$playbackCommands$playbackCommands<TRes> {
     String? playQueueItemId,
     String? targetDeviceId,
     Enum$RepeatMode? repeatMode,
+    int? volume,
     String? timestamp,
     String? $__typename,
   });
@@ -507,6 +529,7 @@ class _CopyWithImpl$Subscription$playbackCommands$playbackCommands<TRes>
     Object? playQueueItemId = _undefined,
     Object? targetDeviceId = _undefined,
     Object? repeatMode = _undefined,
+    Object? volume = _undefined,
     Object? timestamp = _undefined,
     Object? $__typename = _undefined,
   }) => _then(
@@ -529,6 +552,7 @@ class _CopyWithImpl$Subscription$playbackCommands$playbackCommands<TRes>
       repeatMode: repeatMode == _undefined
           ? _instance.repeatMode
           : (repeatMode as Enum$RepeatMode?),
+      volume: volume == _undefined ? _instance.volume : (volume as int?),
       timestamp: timestamp == _undefined || timestamp == null
           ? _instance.timestamp
           : (timestamp as String),
@@ -552,6 +576,7 @@ class _CopyWithStubImpl$Subscription$playbackCommands$playbackCommands<TRes>
     String? playQueueItemId,
     String? targetDeviceId,
     Enum$RepeatMode? repeatMode,
+    int? volume,
     String? timestamp,
     String? $__typename,
   }) => _res;

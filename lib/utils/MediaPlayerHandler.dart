@@ -46,6 +46,7 @@ import 'SleepTimerService.dart';
 import 'playback/AndroidAutoBrowser.dart';
 import 'playback/MpvSetup.dart';
 import 'playback/PlaybackCore.dart';
+import 'playback/PlaybackVolume.dart';
 import 'playback/ProgressSync.dart';
 import 'playback/QueueMediaItems.dart';
 import 'playback/QueueMediaItems.dart' as playback;
@@ -2864,6 +2865,16 @@ class MediaPlayerHandler extends BaseAudioHandler
   Enum$RepeatMode get repeatModeApi => repeatModeToApi(_repeatMode);
 
   @override
+  Future<int?> currentVolume() => PlaybackVolume.read(_player);
+
+  /// Sets the output volume on behalf of a remote control and reports the
+  /// result back at once, like [setRepeatMode] does.
+  Future<void> setRemoteVolume(int volume) async {
+    await PlaybackVolume.apply(_player, volume);
+    unawaited(_sync.syncProgress(_player.state.position, force: true));
+  }
+
+  @override
   int get openGeneration => _openGeneration;
 
   @override
@@ -3367,6 +3378,11 @@ class MediaPlayerHandler extends BaseAudioHandler
       await _onRemovedByOwner(command.targetDeviceId);
       return;
     }
+    // The volume belongs to the device that plays the session, not to the ones
+    // listening along on the same command bus.
+    if (_followMode && command.command == Enum$PlaybackCommandType.SET_VOLUME) {
+      return;
+    }
     _showRemoteCommandToast(command.command);
     // In follow mode the bus is the transport: commands (including this
     // device's own echoes) must run the local paths, not be re-sent.
@@ -3401,6 +3417,9 @@ class MediaPlayerHandler extends BaseAudioHandler
       case Enum$PlaybackCommandType.SET_REPEAT:
         final mode = command.repeatMode;
         if (mode != null) await setRepeatMode(repeatModeFromApi(mode));
+      case Enum$PlaybackCommandType.SET_VOLUME:
+        final volume = command.volume;
+        if (volume != null) await setRemoteVolume(volume);
       case Enum$PlaybackCommandType.STOP:
         // The whole session ends — for the owner and every follower alike;
         // the fan-out already reached everyone, so nobody re-publishes. The
@@ -3469,6 +3488,7 @@ class MediaPlayerHandler extends BaseAudioHandler
         // teardown has usually already cleared the queue.
         message = playQueue == null ? null : loc.remoteStop;
       case Enum$PlaybackCommandType.SET_REPEAT:
+      case Enum$PlaybackCommandType.SET_VOLUME:
       case Enum$PlaybackCommandType.STOP_FOLLOW:
       case Enum$PlaybackCommandType.$unknown:
         message = null;

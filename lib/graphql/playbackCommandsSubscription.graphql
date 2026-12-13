@@ -6,6 +6,7 @@ subscription playbackCommands($playQueueId: ID!) {
         playQueueItemId
         targetDeviceId
         repeatMode
+        volume
         timestamp
     }
 }

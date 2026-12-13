@@ -22,6 +22,7 @@ class Variables$Mutation$updatePlayQueue {
     int? anchorPositionMs,
     double? anchorServerTimeMs,
     Enum$RepeatMode? repeatMode,
+    int? volume,
   }) => Variables$Mutation$updatePlayQueue._({
     r'id': id,
     r'playQueueItemId': playQueueItemId,
@@ -32,6 +33,7 @@ class Variables$Mutation$updatePlayQueue {
     if (anchorPositionMs != null) r'anchorPositionMs': anchorPositionMs,
     if (anchorServerTimeMs != null) r'anchorServerTimeMs': anchorServerTimeMs,
     if (repeatMode != null) r'repeatMode': repeatMode,
+    if (volume != null) r'volume': volume,
   });
 
   Variables$Mutation$updatePlayQueue._(this._$data);
@@ -79,6 +81,10 @@ class Variables$Mutation$updatePlayQueue {
           ? null
           : fromJson$Enum$RepeatMode((l$repeatMode as String));
     }
+    if (data.containsKey('volume')) {
+      final l$volume = data['volume'];
+      result$data['volume'] = (l$volume as int?);
+    }
     return Variables$Mutation$updatePlayQueue._(result$data);
   }
 
@@ -102,6 +108,8 @@ class Variables$Mutation$updatePlayQueue {
   double? get anchorServerTimeMs => (_$data['anchorServerTimeMs'] as double?);
 
   Enum$RepeatMode? get repeatMode => (_$data['repeatMode'] as Enum$RepeatMode?);
+
+  int? get volume => (_$data['volume'] as int?);
 
   Map<String, dynamic> toJson() {
     final result$data = <String, dynamic>{};
@@ -138,6 +146,10 @@ class Variables$Mutation$updatePlayQueue {
       result$data['repeatMode'] = l$repeatMode == null
           ? null
           : toJson$Enum$RepeatMode(l$repeatMode);
+    }
+    if (_$data.containsKey('volume')) {
+      final l$volume = volume;
+      result$data['volume'] = l$volume;
     }
     return result$data;
   }
@@ -225,6 +237,14 @@ class Variables$Mutation$updatePlayQueue {
     if (l$repeatMode != lOther$repeatMode) {
       return false;
     }
+    final l$volume = volume;
+    final lOther$volume = other.volume;
+    if (_$data.containsKey('volume') != other._$data.containsKey('volume')) {
+      return false;
+    }
+    if (l$volume != lOther$volume) {
+      return false;
+    }
     return true;
   }
 
@@ -239,6 +259,7 @@ class Variables$Mutation$updatePlayQueue {
     final l$anchorPositionMs = anchorPositionMs;
     final l$anchorServerTimeMs = anchorServerTimeMs;
     final l$repeatMode = repeatMode;
+    final l$volume = volume;
     return Object.hashAll([
       l$id,
       l$playQueueItemId,
@@ -251,6 +272,7 @@ class Variables$Mutation$updatePlayQueue {
           ? l$anchorServerTimeMs
           : const {},
       _$data.containsKey('repeatMode') ? l$repeatMode : const {},
+      _$data.containsKey('volume') ? l$volume : const {},
     ]);
   }
 }
@@ -274,6 +296,7 @@ abstract class CopyWith$Variables$Mutation$updatePlayQueue<TRes> {
     int? anchorPositionMs,
     double? anchorServerTimeMs,
     Enum$RepeatMode? repeatMode,
+    int? volume,
   });
 }
 
@@ -297,6 +320,7 @@ class _CopyWithImpl$Variables$Mutation$updatePlayQueue<TRes>
     Object? anchorPositionMs = _undefined,
     Object? anchorServerTimeMs = _undefined,
     Object? repeatMode = _undefined,
+    Object? volume = _undefined,
   }) => _then(
     Variables$Mutation$updatePlayQueue._({
       ..._instance._$data,
@@ -316,6 +340,7 @@ class _CopyWithImpl$Variables$Mutation$updatePlayQueue<TRes>
         'anchorServerTimeMs': (anchorServerTimeMs as double?),
       if (repeatMode != _undefined)
         'repeatMode': (repeatMode as Enum$RepeatMode?),
+      if (volume != _undefined) 'volume': (volume as int?),
     }),
   );
 }
@@ -336,6 +361,7 @@ class _CopyWithStubImpl$Variables$Mutation$updatePlayQueue<TRes>
     int? anchorPositionMs,
     double? anchorServerTimeMs,
     Enum$RepeatMode? repeatMode,
+    int? volume,
   }) => _res;
 }
 
@@ -539,6 +565,12 @@ const documentNodeMutationupdatePlayQueue = DocumentNode(
           defaultValue: DefaultValueNode(value: null),
           directives: [],
         ),
+        VariableDefinitionNode(
+          variable: VariableNode(name: NameNode(value: 'volume')),
+          type: NamedTypeNode(name: NameNode(value: 'Int'), isNonNull: false),
+          defaultValue: DefaultValueNode(value: null),
+          directives: [],
+        ),
       ],
       directives: [],
       selectionSet: SelectionSetNode(
@@ -586,6 +618,10 @@ const documentNodeMutationupdatePlayQueue = DocumentNode(
               ArgumentNode(
                 name: NameNode(value: 'repeatMode'),
                 value: VariableNode(name: NameNode(value: 'repeatMode')),
+              ),
+              ArgumentNode(
+                name: NameNode(value: 'volume'),
+                value: VariableNode(name: NameNode(value: 'volume')),
               ),
             ],
             directives: [],

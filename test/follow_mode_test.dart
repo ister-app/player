@@ -15,10 +15,34 @@ import 'package:player/graphql/playbackCommandsSubscription.graphql.dart';
 import 'package:player/graphql/schema.graphql.dart';
 import 'package:player/utils/ClientManager.dart';
 import 'package:player/utils/MediaPlayerHandler.dart';
+import 'package:player/utils/SystemLevels.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
 
 const _server = 'test-server';
+
+/// A phone or TV: the device volume is what a remote control moves.
+class _DeviceVolume extends SystemLevels {
+  double volume = 0.5;
+
+  @override
+  bool get isSupported => true;
+
+  @override
+  Future<double> getVolume() async => volume;
+
+  @override
+  Future<void> setVolume(double value) async => volume = value;
+
+  @override
+  Future<double> getBrightness() async => 0.5;
+
+  @override
+  Future<void> setBrightness(double value) async {}
+
+  @override
+  Future<void> resetBrightness() async {}
+}
 
 Fragment$fragmentMediaFiles _mediaFile(String id) => Fragment$fragmentMediaFiles(
       id: id,
@@ -476,6 +500,63 @@ void main() {
       timestamp: '2026-08-08T12:00:01Z',
     ));
     expect(handler.closePlaybackRequest.value, closeRequests + 1);
+  });
+
+  test('an incoming SET_VOLUME sets the device volume and reports it back',
+      () async {
+    final original = SystemLevels.instance;
+    final levels = _DeviceVolume();
+    SystemLevels.testInstance = levels;
+    addTearDown(() => SystemLevels.testInstance = original);
+    final reported = <Object?>[];
+    final inner = _fakeGraphQL(queue: _queue(), operations: []);
+    useClient(MockClient((request) async {
+      final body = json.decode(request.body) as Map<String, dynamic>;
+      if ((body['query'] as String? ?? '').contains('updatePlayQueue')) {
+        reported.add((body['variables'] as Map<String, dynamic>)['volume']);
+      }
+      return inner.post(request.url,
+          headers: request.headers, body: request.body);
+    }));
+    // A stream has to be open: without one there is no session to report on.
+    await handler.startFromServerQueue(
+        ClientManager.getClientForUrl(_server).value, _queue(), _server);
+    await pumpEventQueue();
+    reported.clear();
+
+    await handler.debugHandleRemoteCommand(
+        Subscription$playbackCommands$playbackCommands(
+      playQueueId: 'pq-follow',
+      command: Enum$PlaybackCommandType.SET_VOLUME,
+      volume: 35,
+      timestamp: '2026-12-13T12:00:00Z',
+    ));
+    await pumpEventQueue();
+
+    expect(levels.volume, closeTo(0.35, 0.001));
+    // Not on the next ~10s beat: a remote control shows the result at once.
+    expect(reported, [35]);
+  });
+
+  test('a device that listens along keeps its own volume', () async {
+    final original = SystemLevels.instance;
+    final levels = _DeviceVolume();
+    SystemLevels.testInstance = levels;
+    addTearDown(() => SystemLevels.testInstance = original);
+    useClient(_fakeGraphQL(queue: _queue(), operations: []));
+    await handler.startFollowingQueue(_server, 'pq-follow');
+
+    // The command is for the device that plays the session; every follower
+    // sees it on the same bus.
+    await handler.debugHandleRemoteCommand(
+        Subscription$playbackCommands$playbackCommands(
+      playQueueId: 'pq-follow',
+      command: Enum$PlaybackCommandType.SET_VOLUME,
+      volume: 5,
+      timestamp: '2026-12-13T12:00:00Z',
+    ));
+
+    expect(levels.volume, 0.5);
   });
 
   test('an inaccessible current item stays silent but keeps the index',
