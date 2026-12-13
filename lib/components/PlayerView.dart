@@ -88,6 +88,13 @@ abstract class PlayerViewController extends ChangeNotifier {
   bool get repeatOne => false;
   void cycleRepeatMode() {}
 
+  /// The player's own output volume, 0-100, when this surface has one to
+  /// offer: local playback on a desktop or in a browser. Null elsewhere — a
+  /// phone or TV has hardware keys for the device volume, and that is the
+  /// volume a remote control moves there.
+  ValueListenable<double>? get volume => null;
+  void setVolume(double value) {}
+
   /// Sleep timer is device-local, so only the local player offers it — a
   /// remote controller can't put someone else's device to sleep.
   bool get supportsSleepTimer => false;
@@ -699,9 +706,31 @@ class _PlayerViewState extends State<PlayerView>
     final hasMenuEntries = controller.supportsStop ||
         controller.artistRoute != null ||
         controller.albumRoute != null;
+    final volume = controller.volume;
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-      child: Row(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (volume != null)
+            _VolumeRow(
+                volume: volume,
+                onChanged: controller.setVolume,
+                accent: _accent),
+          _buildBottomBarButtons(context, loc, controller, listenTogether,
+              hasMenuEntries),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildBottomBarButtons(
+      BuildContext context,
+      AppLocalizations loc,
+      PlayerViewController controller,
+      VoidCallback? listenTogether,
+      bool hasMenuEntries) {
+    return Row(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
           // Scrolls to the queue lists below — the bar's stand-in for the old
@@ -740,7 +769,6 @@ class _PlayerViewState extends State<PlayerView>
           else
             const SizedBox(width: 48),
         ],
-      ),
     );
   }
 
@@ -1437,6 +1465,83 @@ class _SleepTimerButton extends StatelessWidget {
                     ),
                 ],
               ),
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
+
+/// Speaker button (mute/unmute) with a volume slider beside it. A remote
+/// control can turn the player's volume down, and without this nothing on a
+/// desktop or in a browser could turn it back up outside a video.
+class _VolumeRow extends StatefulWidget {
+  const _VolumeRow(
+      {required this.volume, required this.onChanged, required this.accent});
+
+  final ValueListenable<double> volume;
+  final ValueChanged<double> onChanged;
+  final ValueListenable<Color> accent;
+
+  @override
+  State<_VolumeRow> createState() => _VolumeRowState();
+}
+
+class _VolumeRowState extends State<_VolumeRow> {
+  double _lastNonZero = 100;
+
+  @override
+  Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
+    return ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: 320),
+      child: ValueListenableBuilder<Color>(
+        valueListenable: widget.accent,
+        builder: (context, color, _) => ValueListenableBuilder<double>(
+          valueListenable: widget.volume,
+          builder: (context, raw, _) {
+            final volume = raw.clamp(0.0, 100.0);
+            final muted = volume <= 0;
+            if (!muted) _lastNonZero = volume;
+            return Row(
+              children: [
+                IconButton(
+                  key: const ValueKey('player-volume-mute'),
+                  icon: Icon(
+                    muted
+                        ? Icons.volume_off
+                        : volume < 50
+                            ? Icons.volume_down
+                            : Icons.volume_up,
+                    color: Colors.white54,
+                  ),
+                  iconSize: 22,
+                  tooltip: muted ? loc.unmute : loc.mute,
+                  onPressed: () =>
+                      widget.onChanged(muted ? _lastNonZero : 0),
+                ),
+                Expanded(
+                  child: SliderTheme(
+                    data: SliderThemeData(
+                      trackHeight: 3,
+                      activeTrackColor: color,
+                      inactiveTrackColor: Colors.white.withValues(alpha: 0.2),
+                      thumbColor: color,
+                      overlayShape: SliderComponentShape.noOverlay,
+                      thumbShape:
+                          const RoundSliderThumbShape(enabledThumbRadius: 6),
+                    ),
+                    child: Slider(
+                      key: const ValueKey('player-volume-slider'),
+                      value: volume,
+                      max: 100,
+                      onChanged: widget.onChanged,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 12),
+              ],
             );
           },
         ),

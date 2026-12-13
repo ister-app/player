@@ -9,6 +9,7 @@ import 'package:media_kit/media_kit.dart';
 import 'package:media_kit_video/media_kit_video.dart';
 import 'package:player/dto/IsterMediaItem.dart';
 import 'package:player/dto/IsterMediaService.dart';
+import 'package:player/utils/SystemLevels.dart';
 import 'package:player/utils/AppMessenger.dart';
 import 'package:player/dto/MediaItemId.dart';
 import 'package:flutter/foundation.dart';
@@ -124,6 +125,14 @@ class MediaPlayerHandler extends BaseAudioHandler
       // Raw stream, not _onPlayingChanged: that one is also called with a
       // literal `true` right after an open, inside the not-loaded window.
       _player.stream.playing.listen((_) => _observeStreamReady());
+      // A volume change made here (the slider in the video controls or the
+      // music player) should reach a remote control at once, not with the
+      // next heartbeat. Where the reported volume is the device's own
+      // (SystemLevels), the player's volume is not what a remote sees.
+      _player.stream.volume
+          .distinct()
+          .skip(1)
+          .listen((_) => noteLocalVolumeChange());
       // Drop the loading skeleton exactly when new metadata is delivered to the
       // UI stream — same event the music player's StreamBuilder rebuilds on — so
       // the previous track's cover/title can't flash in between.
@@ -2866,6 +2875,19 @@ class MediaPlayerHandler extends BaseAudioHandler
 
   @override
   Future<int?> currentVolume() => PlaybackVolume.read(_player);
+
+  Timer? _volumeReportDebounce;
+
+  /// The player's own volume moved (a slider here, or the keys in a video):
+  /// report it once the dragging settles. Public for the tests, which cannot
+  /// move the real player's volume.
+  void noteLocalVolumeChange() {
+    if (SystemLevels.instance.isSupported) return;
+    _volumeReportDebounce?.cancel();
+    _volumeReportDebounce = Timer(const Duration(milliseconds: 400), () {
+      unawaited(_sync.syncProgress(_player.state.position, force: true));
+    });
+  }
 
   /// Sets the output volume on behalf of a remote control and reports the
   /// result back at once, like [setRepeatMode] does.

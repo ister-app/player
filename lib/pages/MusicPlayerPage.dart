@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:audio_service/audio_service.dart';
 import 'package:auto_route/auto_route.dart';
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:player/components/PlayPauseButton.dart';
 import 'package:player/components/PlayerView.dart';
@@ -18,6 +19,7 @@ import 'package:player/components/QueueEndSuggestionsRow.dart';
 import 'package:player/components/QueueEndedBanner.dart';
 import 'package:player/utils/MediaPlayerHandler.dart';
 import 'package:player/utils/QueueEnd.dart';
+import 'package:player/utils/SystemLevels.dart';
 
 /// Full-screen player for local playback: a [PlayerView] driven by
 /// [MediaPlayerHandler], pushed as a transparent overlay route.
@@ -107,6 +109,7 @@ class _LocalPlayerController extends QueuePlayerViewController<MediaItem> {
         _buffer = b;
         positionTicker.notify();
       }),
+      handler.player.stream.volume.listen((v) => _volume.value = v),
     ]);
     handler.mediaLoading.addListener(notifyListeners);
     handler.queueEnded.addListener(notifyListeners);
@@ -114,6 +117,18 @@ class _LocalPlayerController extends QueuePlayerViewController<MediaItem> {
 
   final List<StreamSubscription> _subscriptions = [];
   bool _disposed = false;
+  late final ValueNotifier<double> _volume =
+      ValueNotifier(MediaPlayerHandler.instance.player.state.volume);
+
+  // Where the OS volume is ours to move (phone, TV) the hardware keys do it;
+  // elsewhere the player's own volume is the one a remote control turns down.
+  @override
+  ValueListenable<double>? get volume =>
+      SystemLevels.instance.isSupported ? null : _volume;
+
+  @override
+  void setVolume(double value) =>
+      unawaited(_handler.player.setVolume(value.clamp(0.0, 100.0)));
   Duration _position = Duration.zero;
   Duration _duration = Duration.zero;
   Duration _buffer = Duration.zero;
@@ -132,6 +147,7 @@ class _LocalPlayerController extends QueuePlayerViewController<MediaItem> {
     }
     _handler.mediaLoading.removeListener(notifyListeners);
     _handler.queueEnded.removeListener(notifyListeners);
+    _volume.dispose();
     super.dispose();
   }
 

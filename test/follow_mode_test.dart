@@ -538,6 +538,37 @@ void main() {
     expect(reported, [35]);
   });
 
+  test('a volume change made on a desktop is reported without waiting for '
+      'the heartbeat', () async {
+    // The default SystemLevels: no device volume here, so the player's own
+    // volume is what a remote control sees.
+    expect(SystemLevels.instance.isSupported, isFalse);
+    final reported = <Object?>[];
+    final inner = _fakeGraphQL(queue: _queue(), operations: []);
+    useClient(MockClient((request) async {
+      final body = json.decode(request.body) as Map<String, dynamic>;
+      if ((body['query'] as String? ?? '').contains('updatePlayQueue')) {
+        reported.add((body['variables'] as Map<String, dynamic>)['volume']);
+      }
+      return inner.post(request.url,
+          headers: request.headers, body: request.body);
+    }));
+    await handler.startFromServerQueue(
+        ClientManager.getClientForUrl(_server).value, _queue(), _server);
+    await pumpEventQueue();
+    reported.clear();
+
+    // What a drag on the slider in the music player produces: a burst of
+    // volume events. (The real player's volume cannot be moved in a test.)
+    handler.noteLocalVolumeChange();
+    handler.noteLocalVolumeChange();
+    await Future<void>.delayed(const Duration(milliseconds: 700));
+    await pumpEventQueue();
+
+    expect(reported, [handler.player.state.volume.round()],
+        reason: 'one report once the dragging settled');
+  });
+
   test('a device that listens along keeps its own volume', () async {
     final original = SystemLevels.instance;
     final levels = _DeviceVolume();
