@@ -595,6 +595,24 @@ jobs:
           name: linux-build
           path: build/linux/x64/release/bundle
 
+      # The SDK ships in the container image, so it sits in a read-only overlay
+      # layer. flatpak-builder updates it before building, an update renames
+      # directories, and on some runner hosts overlayfs refuses that across
+      # layers ("Invalid cross-device link", then a segfault in flatpak-builder)
+      # — three reruns in a row on 2026-12-13. Copying the installation puts
+      # every file in the container's own writable layer, where a rename is
+      # just a rename. `cp -a` keeps the ostree hard links.
+      - name: Move the bundled flatpak installation into the writable layer
+        run: |
+          set -eu
+          dir=/var/lib/flatpak
+          [ -d "$dir" ] || { echo "no $dir in this image; nothing to move"; exit 0; }
+          du -sh "$dir"
+          cp -a "$dir" "$dir.copy"
+          rm -rf "$dir"
+          mv "$dir.copy" "$dir"
+          flatpak list --runtime --columns=ref | head -20
+
       - name: Build Flatpak
         uses: flatpak/flatpak-github-actions/flatpak-builder@v6
         with:
