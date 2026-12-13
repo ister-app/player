@@ -566,8 +566,52 @@ class MediaPlayerHandler extends BaseAudioHandler
   IsterMediaTypes _currentMediaType = IsterMediaTypes.episode;
   @override
   Fragment$fragmentPlayQueue$playQueueItems? currentPlayQueueItem;
+  Fragment$fragmentPlayQueue? _playQueue;
+  // The client the current queue's session lives on, and whether this device
+  // owns that session — both as they were when the queue was adopted. By the
+  // time a queue is replaced the handler's own fields already describe the
+  // new one (another server, follow mode).
+  GraphQLClient? _playQueueClient;
+  bool _playQueueOwned = false;
+
   @override
-  Fragment$fragmentPlayQueue? playQueue;
+  Fragment$fragmentPlayQueue? get playQueue => _playQueue;
+
+  /// Adopting a *different* queue ends the session of the one it replaces.
+  /// Nothing else does: the heartbeat simply moves on to the new queue, and
+  /// the server only expires the old session a minute after its last update —
+  /// for that minute "now playing", remote controls and listening-along
+  /// devices saw this device playing two things at once. Clearing the queue
+  /// (stop, handoff) ends nothing here: a handoff's whole point is that the
+  /// session lives on elsewhere, and a stop publishes its own STOP.
+  @override
+  set playQueue(Fragment$fragmentPlayQueue? value) {
+    final previous = _playQueue;
+    _playQueue = value;
+    if (value == null || value.id == previous?.id) return;
+    final previousClient = _playQueueClient;
+    final previousOwned = _playQueueOwned;
+    _playQueueClient = graphQLClient;
+    // Owned only once this device actually plays it: a queue merely restored
+    // at start-up (paused, no heartbeat) may be live on the user's phone, and
+    // replacing it here must not stop that. play() claims it later.
+    _playQueueOwned = _intendsToPlay && _ownsSessionOf(value);
+    if (previous == null || !previousOwned || previousClient == null) return;
+    // The STOP comes back on the queue's own command channel; this device
+    // must not act on it (it would tear down the playback that just started).
+    if (_commandQueueId == previous.id) _stopCommandSubscription();
+    unawaited(_playQueueService
+        .sendPlaybackCommand(
+            previousClient, previous.id, Enum$PlaybackCommandType.STOP)
+        .then<void>((_) {}, onError: (Object e) {
+      // The old session still expires by itself, only later.
+      LoggerService().logger.w('Ending the replaced session failed: $e');
+    }));
+  }
+
+  bool _ownsSessionOf(Fragment$fragmentPlayQueue queue) =>
+      !_followMode && graphQLClient != null && !LocalPlayQueue.isLocal(queue.id);
+
   @override
   String? serverName;
   @override
@@ -1987,9 +2031,14 @@ class MediaPlayerHandler extends BaseAudioHandler
     republishSession();
     // Resuming after stop() (or a paused restore) must restart the heartbeat
     // and the remote-command subscription those paths left down.
-    if (playQueue != null) {
+    final resumed = playQueue;
+    if (resumed != null) {
       _sync.startHeartbeat();
       ensureCommandSubscription();
+      // From here on the session is this device's to end (see the playQueue
+      // setter); a restored queue was not, until now.
+      _playQueueClient ??= graphQLClient;
+      _playQueueOwned = _ownsSessionOf(resumed);
     }
     // Under flutter test there is no real mpv event loop and player calls
     // never complete — same seam as _openMedia / _silenceForQueueSwitch.
