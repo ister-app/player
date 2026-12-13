@@ -26,6 +26,21 @@ static gboolean is_gamescope_session() {
          g_strcmp0(g_getenv("ISTER_TV_MODE"), "1") == 0;
 }
 
+// Started by the login autostart entry (`--background`, see
+// lib/utils/background/BackgroundPreferences.dart): the app lives behind its
+// tray icon and the window stays hidden until Dart asks for it.
+static gboolean wants_background_start(MyApplication* self) {
+  return self->dart_entrypoint_arguments != nullptr &&
+         g_strv_contains(
+             static_cast<const gchar* const*>(self->dart_entrypoint_arguments),
+             "--background");
+}
+
+// Called when the first Flutter frame is rendered.
+static void first_frame_cb(MyApplication* self, FlView* view) {
+  gtk_widget_show(gtk_widget_get_toplevel(GTK_WIDGET(view)));
+}
+
 // Implements GApplication::activate.
 static void my_application_activate(GApplication* application) {
   MyApplication* self = MY_APPLICATION(application);
@@ -70,7 +85,6 @@ static void my_application_activate(GApplication* application) {
     gtk_window_set_decorated(window, FALSE);
     gtk_window_fullscreen(window);
   }
-  gtk_widget_show(GTK_WIDGET(window));
 
   g_autoptr(FlDartProject) project = fl_dart_project_new();
   fl_dart_project_set_dart_entrypoint_arguments(project, self->dart_entrypoint_arguments);
@@ -78,6 +92,18 @@ static void my_application_activate(GApplication* application) {
   FlView* view = fl_view_new(project);
   gtk_widget_show(GTK_WIDGET(view));
   gtk_container_add(GTK_CONTAINER(window), GTK_WIDGET(view));
+
+  // The window appears with the first frame, not before: a second launch
+  // that only wakes the running instance (the single-instance lock in
+  // main.dart) exits before it draws anything, and so never flashes an empty
+  // window. A background start skips even that — Dart shows the window later,
+  // or right away when background mode turns out to be off. Either way the
+  // view has to be realized, or the engine never starts rendering.
+  if (!wants_background_start(self)) {
+    g_signal_connect_swapped(view, "first-frame", G_CALLBACK(first_frame_cb),
+                             self);
+  }
+  gtk_widget_realize(GTK_WIDGET(view));
 
   fl_register_plugins(FL_PLUGIN_REGISTRY(view));
 

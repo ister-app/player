@@ -4147,4 +4147,57 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get photosRootsSubtitle => 'Who each photo folder belongs to';
+
+  @override
+  String get backgroundSettings => 'Background & startup';
+
+  @override
+  String get backgroundSettingsSubtitle =>
+      'Keep this computer available as a playback device';
+
+  @override
+  String get backgroundIntro =>
+      'With Ister in the background this computer stays in the device list, so you can start playback here from your phone or another computer. These settings apply to this computer only.';
+
+  @override
+  String get backgroundKeepRunning => 'Keep running in the background';
+
+  @override
+  String get backgroundKeepRunningDescription =>
+      'Closing the window hides Ister behind its tray icon instead of quitting';
+
+  @override
+  String get backgroundAutostart => 'Start when the computer starts';
+
+  @override
+  String get backgroundAutostartDescription =>
+      'Starts in the background, without opening a window';
+
+  @override
+  String get backgroundAutostartUnsupported =>
+      'Not available on this version of the operating system';
+
+  @override
+  String get backgroundAutostartFailed =>
+      'The system did not let Ister start automatically.';
+
+  @override
+  String get backgroundNoTrayHint =>
+      'This desktop does not show tray icons. To bring the window back, start Ister again from the app launcher.';
+
+  @override
+  String get backgroundQuit => 'Quit Ister';
+
+  @override
+  String get backgroundQuitDescription =>
+      'Stops playback and closes the app completely';
+
+  @override
+  String get trayOpen => 'Open Ister';
+
+  @override
+  String get trayPlayPause => 'Play / pause';
+
+  @override
+  String get trayQuit => 'Quit';
 }

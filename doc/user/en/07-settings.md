@@ -45,6 +45,17 @@ Stop playback after a while or after a number of items. With the **automatic sle
 
 ![The sleep timer page](../images/en/settings-sleep-timer.png)
 
+### Background & startup
+
+*Linux, Windows and macOS.* Keep Ister running after you close its window, so this computer stays in the list under [Devices](#devices) and you can start something on it from your phone or another computer.
+
+- **Keep running in the background** — closing the window hides Ister behind an icon in the system tray (the menu bar on macOS) instead of quitting. The icon's menu opens the window again, plays or pauses, and quits. Music keeps playing; a video is paused when its window goes away, and a film started from another device brings the window back.
+- **Start when the computer starts** — starts Ister in the background when you log in, without opening a window.
+
+To really close the app use **Quit** in the tray menu, **Quit Ister** on this page, or `Ctrl+Q`.
+
+Some desktops show no tray icons — GNOME needs the *AppIndicator* extension for them. Ister still runs in the background there: start it again from your app launcher to get the window back.
+
 ## Sharing & devices
 
 ### Sharing & privacy

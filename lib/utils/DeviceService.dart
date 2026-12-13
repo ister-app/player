@@ -106,6 +106,10 @@ class DeviceService {
     }
   }
 
+  /// Whether [ensureRegistered] got through for [serverName] in this run — it
+  /// swallows its failures, and the background start-up has to retry them.
+  bool isRegistered(String serverName) => _registered.contains(serverName);
+
   /// Stops pinging and forgets the registration for [serverName] (e.g. after the user
   /// removed this device); the next [ensureRegistered] re-registers.
   void stopFor(String serverName) {

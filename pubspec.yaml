@@ -74,6 +74,9 @@ dependencies:
   latlong2: ^0.10.1
   photo_manager: ^3.12.0
   workmanager: ^0.10.10
+  nativeapi: ^0.6.3 # window hide/show, tray icon, single instance, launch at login (lib/utils/background)
+  nativeapi_flutter: ^0.6.3
+  dbus: ^0.8.1
 dependency_overrides:
   audio_service:
     git:
@@ -147,6 +150,7 @@ flutter:
   assets:
     - assets/fonts/DroidSansFallback.ttf
     - assets/background.png
+    - assets/tray_icon.png
     - assets/iso-639-3.tab
     - assets/language-names.json
   fonts:

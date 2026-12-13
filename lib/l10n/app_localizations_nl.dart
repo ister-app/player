@@ -4161,4 +4161,57 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get photosRootsSubtitle => 'Van wie elke fotomap is';
+
+  @override
+  String get backgroundSettings => 'Achtergrond en opstarten';
+
+  @override
+  String get backgroundSettingsSubtitle =>
+      'Houd deze computer beschikbaar als afspeelapparaat';
+
+  @override
+  String get backgroundIntro =>
+      'Met Ister in de achtergrond blijft deze computer in de apparatenlijst staan, zodat je hier iets kunt starten vanaf je telefoon of een andere computer. Deze instellingen gelden alleen voor deze computer.';
+
+  @override
+  String get backgroundKeepRunning => 'In de achtergrond blijven draaien';
+
+  @override
+  String get backgroundKeepRunningDescription =>
+      'Het venster sluiten verbergt Ister achter het systeemvakpictogram in plaats van af te sluiten';
+
+  @override
+  String get backgroundAutostart => 'Starten bij het opstarten van de computer';
+
+  @override
+  String get backgroundAutostartDescription =>
+      'Start in de achtergrond, zonder een venster te openen';
+
+  @override
+  String get backgroundAutostartUnsupported =>
+      'Niet beschikbaar op deze versie van het besturingssysteem';
+
+  @override
+  String get backgroundAutostartFailed =>
+      'Het systeem stond niet toe dat Ister automatisch start.';
+
+  @override
+  String get backgroundNoTrayHint =>
+      'Dit bureaublad toont geen systeemvakpictogrammen. Start Ister opnieuw vanuit het programmaoverzicht om het venster terug te halen.';
+
+  @override
+  String get backgroundQuit => 'Ister afsluiten';
+
+  @override
+  String get backgroundQuitDescription =>
+      'Stopt het afspelen en sluit de app helemaal af';
+
+  @override
+  String get trayOpen => 'Ister openen';
+
+  @override
+  String get trayPlayPause => 'Afspelen / pauzeren';
+
+  @override
+  String get trayQuit => 'Afsluiten';
 }

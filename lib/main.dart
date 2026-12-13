@@ -1,9 +1,10 @@
 import 'dart:async';
-import 'dart:io' show Platform;
+import 'dart:io' show Platform, exit;
 import 'package:audio_service/audio_service.dart';
 import 'package:flutter/scheduler.dart' show SchedulerBinding;
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoPageTransitionsBuilder;
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'utils/url_strategy_stub.dart'
     if (dart.library.html) 'utils/url_strategy_web.dart';
@@ -30,6 +31,8 @@ import 'package:player/utils/TvDirectionalFocusPolicy.dart';
 import 'package:player/utils/TvInputCommands.dart';
 
 import 'l10n/app_localizations.dart';
+import 'utils/background/BackgroundModeService.dart';
+import 'utils/background/BackgroundPreferences.dart';
 import 'utils/download/DownloadForegroundService.dart';
 import 'utils/download/DownloadWakelock.dart';
 import 'utils/download/DownloadService.dart';
@@ -38,13 +41,25 @@ import 'utils/photos/PhotoBackupService.dart';
 import 'utils/games/GamePlatformSupport.dart';
 import 'utils/download/MusicCacheService.dart';
 
-Future<void> main() async {
+Future<void> main([List<String> args = const []]) async {
   configureUrlStrategy();
   if (kIsWeb) {
     const isRunningWithWasm = bool.fromEnvironment('dart.tool.dart2wasm');
     LoggerService().logger.d('Is running in wasm: $isRunningWithWasm');
   }
   WidgetsFlutterBinding.ensureInitialized();
+  // One instance per desktop session, decided before anything opens a file
+  // (the GraphQL cache boxes do not survive two writers): with the window
+  // hidden to the tray, launching the app again is how the user gets it back,
+  // and that launch must wake the running one instead of starting a second.
+  // Not in debug builds — a `flutter run` next to the installed app, and the
+  // integration tests, each want their own process.
+  if (kBackgroundModeSupported &&
+      !kDebugMode &&
+      Platform.environment['ISTER_ALLOW_MULTIPLE'] != '1' &&
+      !BackgroundModeService.instance.acquireSingleInstance(args)) {
+    exit(0);
+  }
   // Mirror every log line into the rolling on-disk log (exported from the
   // settings page) and route uncaught errors through it, before the awaited
   // init below so boot failures are captured too.
@@ -148,6 +163,27 @@ Future<void> main() async {
   );
 
   await hideMprisUntilPlayback();
+
+  // Close-to-tray, the tray icon and (with `--background`) a start without a
+  // window; also announces this device to every server so it is a "play on"
+  // target without a page having been opened.
+  if (kBackgroundModeSupported) {
+    await BackgroundModeService.instance.ensureStarted(args);
+    // With the close button hiding the window, Ctrl+Q is the keyboard's way
+    // to really quit. macOS has ⌘Q from its own menu, which terminates.
+    if (!Platform.isMacOS) {
+      HardwareKeyboard.instance.addHandler((event) {
+        if (event is! KeyDownEvent ||
+            event.logicalKey != LogicalKeyboardKey.keyQ ||
+            !HardwareKeyboard.instance.isControlPressed ||
+            !BackgroundModeService.instance.keepRunning.value) {
+          return false;
+        }
+        unawaited(BackgroundModeService.instance.quit());
+        return true;
+      });
+    }
+  }
 
   // Resume queued downloads and make completed ones playable (no-op on web).
   unawaited(DownloadForegroundService.install());

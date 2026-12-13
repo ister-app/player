@@ -10,14 +10,14 @@
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 
-import 'dart:async' as _i53;
+import 'dart:async' as _i54;
 
-import 'package:auto_route/auto_route.dart' as _i49;
-import 'package:collection/collection.dart' as _i65;
-import 'package:flutter/foundation.dart' as _i51;
-import 'package:material_ui/material_ui.dart' as _i50;
-import 'package:player/components/upload/GameUploadTarget.dart' as _i55;
-import 'package:player/graphql/schema.graphql.dart' as _i64;
+import 'package:auto_route/auto_route.dart' as _i50;
+import 'package:collection/collection.dart' as _i66;
+import 'package:flutter/foundation.dart' as _i52;
+import 'package:material_ui/material_ui.dart' as _i51;
+import 'package:player/components/upload/GameUploadTarget.dart' as _i56;
+import 'package:player/graphql/schema.graphql.dart' as _i65;
 import 'package:player/pages/AddServerPage.dart' as _i1;
 import 'package:player/pages/AdminLibrariesPage.dart' as _i2;
 import 'package:player/pages/AdminUploadPage.dart' as _i3;
@@ -25,65 +25,66 @@ import 'package:player/pages/AdminUserAccessPage.dart' as _i4;
 import 'package:player/pages/AdminUsersPage.dart' as _i5;
 import 'package:player/pages/AlbumPage.dart' as _i6;
 import 'package:player/pages/ArtworkPickerPage.dart' as _i7;
-import 'package:player/pages/BookPage.dart' as _i8;
-import 'package:player/pages/CastListPage.dart' as _i9;
-import 'package:player/pages/ComicReaderPage.dart' as _i10;
-import 'package:player/pages/DownloadSettingsPage.dart' as _i11;
-import 'package:player/pages/DownloadsPage.dart' as _i12;
-import 'package:player/pages/GamePage.dart' as _i13;
-import 'package:player/pages/GameSettingsPage.dart' as _i14;
-import 'package:player/pages/GameUploadCandidatesPage.dart' as _i15;
-import 'package:player/pages/HomePage.dart' as _i16;
-import 'package:player/pages/LocalVideoPage.dart' as _i17;
-import 'package:player/pages/MediaListPage.dart' as _i18;
-import 'package:player/pages/MoviePage.dart' as _i19;
-import 'package:player/pages/MusicPlayerPage.dart' as _i20;
-import 'package:player/pages/OfflineReaderPage.dart' as _i21;
-import 'package:player/pages/PersonPage.dart' as _i22;
-import 'package:player/pages/PlaylistListPage.dart' as _i23;
-import 'package:player/pages/PlaylistPage.dart' as _i24;
-import 'package:player/pages/PodcastPage.dart' as _i25;
-import 'package:player/pages/ReaderPage.dart' as _i26;
-import 'package:player/pages/RelatedShowsPage.dart' as _i27;
-import 'package:player/pages/RemoteControlPage.dart' as _i28;
-import 'package:player/pages/SearchPage.dart' as _i29;
-import 'package:player/pages/SeriesPage.dart' as _i30;
-import 'package:player/pages/ServerDownloadsPages.dart' as _i31;
-import 'package:player/pages/ServerHomeContentPage.dart' as _i32;
-import 'package:player/pages/ServerHomeOverviewPage.dart' as _i33;
-import 'package:player/pages/ServerHomePage.dart' as _i34;
-import 'package:player/pages/ServerNodePage.dart' as _i35;
-import 'package:player/pages/ServerNowPlayingPage.dart' as _i36;
-import 'package:player/pages/ServerSettingsAboutPage.dart' as _i37;
-import 'package:player/pages/ServerSettingsClusterPage.dart' as _i38;
-import 'package:player/pages/ServerSettingsDevicesPage.dart' as _i39;
-import 'package:player/pages/ServerSettingsLanguagePage.dart' as _i40;
-import 'package:player/pages/ServerSettingsPage.dart' as _i41;
-import 'package:player/pages/ServerSettingsPlaybackPage.dart' as _i42;
-import 'package:player/pages/ServerSettingsSharingPage.dart' as _i43;
-import 'package:player/pages/ShowEpisodePage.dart' as _i44;
-import 'package:player/pages/ShowHomePage.dart' as _i45;
-import 'package:player/pages/ShowOverviewContentPage.dart' as _i46;
-import 'package:player/pages/ShowOverviewPage.dart' as _i47;
-import 'package:player/pages/SleepTimerSettingsPage.dart' as _i48;
-import 'package:player/utils/activity/ActivityPresenceService.dart' as _i62;
-import 'package:player/utils/artwork/ArtworkAdminApi.dart' as _i61;
-import 'package:player/utils/games/steam/SteamLibraryLocator.dart' as _i63;
-import 'package:player/utils/upload/GameFoundProbe.dart' as _i56;
-import 'package:player/utils/upload/games/GameLibraryIndex.dart' as _i58;
-import 'package:player/utils/upload/games/GameSourceMaterialiser.dart' as _i60;
-import 'package:player/utils/upload/games/GameUploadBatch.dart' as _i59;
-import 'package:player/utils/upload/UploadApi.dart' as _i52;
-import 'package:player/utils/upload/UploadModels.dart' as _i57;
-import 'package:player/utils/upload/UploadSource.dart' as _i54;
+import 'package:player/pages/BackgroundSettingsPage.dart' as _i8;
+import 'package:player/pages/BookPage.dart' as _i9;
+import 'package:player/pages/CastListPage.dart' as _i10;
+import 'package:player/pages/ComicReaderPage.dart' as _i11;
+import 'package:player/pages/DownloadSettingsPage.dart' as _i12;
+import 'package:player/pages/DownloadsPage.dart' as _i13;
+import 'package:player/pages/GamePage.dart' as _i14;
+import 'package:player/pages/GameSettingsPage.dart' as _i15;
+import 'package:player/pages/GameUploadCandidatesPage.dart' as _i16;
+import 'package:player/pages/HomePage.dart' as _i17;
+import 'package:player/pages/LocalVideoPage.dart' as _i18;
+import 'package:player/pages/MediaListPage.dart' as _i19;
+import 'package:player/pages/MoviePage.dart' as _i20;
+import 'package:player/pages/MusicPlayerPage.dart' as _i21;
+import 'package:player/pages/OfflineReaderPage.dart' as _i22;
+import 'package:player/pages/PersonPage.dart' as _i23;
+import 'package:player/pages/PlaylistListPage.dart' as _i24;
+import 'package:player/pages/PlaylistPage.dart' as _i25;
+import 'package:player/pages/PodcastPage.dart' as _i26;
+import 'package:player/pages/ReaderPage.dart' as _i27;
+import 'package:player/pages/RelatedShowsPage.dart' as _i28;
+import 'package:player/pages/RemoteControlPage.dart' as _i29;
+import 'package:player/pages/SearchPage.dart' as _i30;
+import 'package:player/pages/SeriesPage.dart' as _i31;
+import 'package:player/pages/ServerDownloadsPages.dart' as _i32;
+import 'package:player/pages/ServerHomeContentPage.dart' as _i33;
+import 'package:player/pages/ServerHomeOverviewPage.dart' as _i34;
+import 'package:player/pages/ServerHomePage.dart' as _i35;
+import 'package:player/pages/ServerNodePage.dart' as _i36;
+import 'package:player/pages/ServerNowPlayingPage.dart' as _i37;
+import 'package:player/pages/ServerSettingsAboutPage.dart' as _i38;
+import 'package:player/pages/ServerSettingsClusterPage.dart' as _i39;
+import 'package:player/pages/ServerSettingsDevicesPage.dart' as _i40;
+import 'package:player/pages/ServerSettingsLanguagePage.dart' as _i41;
+import 'package:player/pages/ServerSettingsPage.dart' as _i42;
+import 'package:player/pages/ServerSettingsPlaybackPage.dart' as _i43;
+import 'package:player/pages/ServerSettingsSharingPage.dart' as _i44;
+import 'package:player/pages/ShowEpisodePage.dart' as _i45;
+import 'package:player/pages/ShowHomePage.dart' as _i46;
+import 'package:player/pages/ShowOverviewContentPage.dart' as _i47;
+import 'package:player/pages/ShowOverviewPage.dart' as _i48;
+import 'package:player/pages/SleepTimerSettingsPage.dart' as _i49;
+import 'package:player/utils/activity/ActivityPresenceService.dart' as _i63;
+import 'package:player/utils/artwork/ArtworkAdminApi.dart' as _i62;
+import 'package:player/utils/games/steam/SteamLibraryLocator.dart' as _i64;
+import 'package:player/utils/upload/GameFoundProbe.dart' as _i57;
+import 'package:player/utils/upload/games/GameLibraryIndex.dart' as _i59;
+import 'package:player/utils/upload/games/GameSourceMaterialiser.dart' as _i61;
+import 'package:player/utils/upload/games/GameUploadBatch.dart' as _i60;
+import 'package:player/utils/upload/UploadApi.dart' as _i53;
+import 'package:player/utils/upload/UploadModels.dart' as _i58;
+import 'package:player/utils/upload/UploadSource.dart' as _i55;
 
 /// generated route for
 /// [_i1.AddServerPage]
-class AddServerRoute extends _i49.PageRouteInfo<AddServerRouteArgs> {
+class AddServerRoute extends _i50.PageRouteInfo<AddServerRouteArgs> {
   AddServerRoute({
-    _i50.Key? key,
+    _i51.Key? key,
     bool firstRun = false,
-    List<_i49.PageRouteInfo>? children,
+    List<_i50.PageRouteInfo>? children,
   }) : super(
          AddServerRoute.name,
          args: AddServerRouteArgs(key: key, firstRun: firstRun),
@@ -92,7 +93,7 @@ class AddServerRoute extends _i49.PageRouteInfo<AddServerRouteArgs> {
 
   static const String name = 'AddServerRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<AddServerRouteArgs>(
@@ -106,7 +107,7 @@ class AddServerRoute extends _i49.PageRouteInfo<AddServerRouteArgs> {
 class AddServerRouteArgs {
   const AddServerRouteArgs({this.key, this.firstRun = false});
 
-  final _i50.Key? key;
+  final _i51.Key? key;
 
   final bool firstRun;
 
@@ -128,8 +129,8 @@ class AddServerRouteArgs {
 
 /// generated route for
 /// [_i2.AdminLibrariesPage]
-class AdminLibrariesRoute extends _i49.PageRouteInfo<AdminLibrariesRouteArgs> {
-  AdminLibrariesRoute({_i50.Key? key, List<_i49.PageRouteInfo>? children})
+class AdminLibrariesRoute extends _i50.PageRouteInfo<AdminLibrariesRouteArgs> {
+  AdminLibrariesRoute({_i51.Key? key, List<_i50.PageRouteInfo>? children})
     : super(
         AdminLibrariesRoute.name,
         args: AdminLibrariesRouteArgs(key: key),
@@ -138,7 +139,7 @@ class AdminLibrariesRoute extends _i49.PageRouteInfo<AdminLibrariesRouteArgs> {
 
   static const String name = 'AdminLibrariesRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       final pathParams = data.inheritedPathParams;
@@ -156,7 +157,7 @@ class AdminLibrariesRoute extends _i49.PageRouteInfo<AdminLibrariesRouteArgs> {
 class AdminLibrariesRouteArgs {
   const AdminLibrariesRouteArgs({this.key});
 
-  final _i50.Key? key;
+  final _i51.Key? key;
 
   @override
   String toString() {
@@ -176,26 +177,26 @@ class AdminLibrariesRouteArgs {
 
 /// generated route for
 /// [_i3.AdminUploadPage]
-class AdminUploadRoute extends _i49.PageRouteInfo<AdminUploadRouteArgs> {
+class AdminUploadRoute extends _i50.PageRouteInfo<AdminUploadRouteArgs> {
   AdminUploadRoute({
-    _i51.Key? key,
+    _i52.Key? key,
     bool resume = false,
-    _i52.UploadApi? api,
-    _i53.Future<_i54.UploadSourceFolder?> Function()? pickFolder,
-    _i53.Future<List<_i55.GamePlatformOption>> Function()? loadPlatforms,
-    _i56.GameLookup? findGame,
+    _i53.UploadApi? api,
+    _i54.Future<_i55.UploadSourceFolder?> Function()? pickFolder,
+    _i54.Future<List<_i56.GamePlatformOption>> Function()? loadPlatforms,
+    _i57.GameLookup? findGame,
     Duration gameProbeInterval = const Duration(seconds: 5),
     Duration gameProbePatience = const Duration(minutes: 2),
-    _i53.Future<_i15.GameUploadSelection?> Function(
-      _i57.UploadDirectory,
-      List<_i55.GamePlatformOption>,
+    _i54.Future<_i16.GameUploadSelection?> Function(
+      _i58.UploadDirectory,
+      List<_i56.GamePlatformOption>,
     )?
     pickCandidates,
-    _i58.GameLibraryIndexLoader? indexLoader,
-    _i59.GameUploadRunnerFactory? runnerFactory,
-    _i60.GameSourceMaterialiser? materialiser,
-    _i53.Future<_i54.UploadSourceFolder?> Function(String)? reopenFolder,
-    List<_i49.PageRouteInfo>? children,
+    _i59.GameLibraryIndexLoader? indexLoader,
+    _i60.GameUploadRunnerFactory? runnerFactory,
+    _i61.GameSourceMaterialiser? materialiser,
+    _i54.Future<_i55.UploadSourceFolder?> Function(String)? reopenFolder,
+    List<_i50.PageRouteInfo>? children,
   }) : super(
          AdminUploadRoute.name,
          args: AdminUploadRouteArgs(
@@ -219,7 +220,7 @@ class AdminUploadRoute extends _i49.PageRouteInfo<AdminUploadRouteArgs> {
 
   static const String name = 'AdminUploadRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       final pathParams = data.inheritedPathParams;
@@ -265,35 +266,35 @@ class AdminUploadRouteArgs {
     this.reopenFolder,
   });
 
-  final _i51.Key? key;
+  final _i52.Key? key;
 
   final bool resume;
 
-  final _i52.UploadApi? api;
+  final _i53.UploadApi? api;
 
-  final _i53.Future<_i54.UploadSourceFolder?> Function()? pickFolder;
+  final _i54.Future<_i55.UploadSourceFolder?> Function()? pickFolder;
 
-  final _i53.Future<List<_i55.GamePlatformOption>> Function()? loadPlatforms;
+  final _i54.Future<List<_i56.GamePlatformOption>> Function()? loadPlatforms;
 
-  final _i56.GameLookup? findGame;
+  final _i57.GameLookup? findGame;
 
   final Duration gameProbeInterval;
 
   final Duration gameProbePatience;
 
-  final _i53.Future<_i15.GameUploadSelection?> Function(
-    _i57.UploadDirectory,
-    List<_i55.GamePlatformOption>,
+  final _i54.Future<_i16.GameUploadSelection?> Function(
+    _i58.UploadDirectory,
+    List<_i56.GamePlatformOption>,
   )?
   pickCandidates;
 
-  final _i58.GameLibraryIndexLoader? indexLoader;
+  final _i59.GameLibraryIndexLoader? indexLoader;
 
-  final _i59.GameUploadRunnerFactory? runnerFactory;
+  final _i60.GameUploadRunnerFactory? runnerFactory;
 
-  final _i60.GameSourceMaterialiser? materialiser;
+  final _i61.GameSourceMaterialiser? materialiser;
 
-  final _i53.Future<_i54.UploadSourceFolder?> Function(String)? reopenFolder;
+  final _i54.Future<_i55.UploadSourceFolder?> Function(String)? reopenFolder;
 
   @override
   String toString() {
@@ -331,12 +332,12 @@ class AdminUploadRouteArgs {
 /// generated route for
 /// [_i4.AdminUserAccessPage]
 class AdminUserAccessRoute
-    extends _i49.PageRouteInfo<AdminUserAccessRouteArgs> {
+    extends _i50.PageRouteInfo<AdminUserAccessRouteArgs> {
   AdminUserAccessRoute({
-    _i50.Key? key,
+    _i51.Key? key,
     required String userId,
     String? userName,
-    List<_i49.PageRouteInfo>? children,
+    List<_i50.PageRouteInfo>? children,
   }) : super(
          AdminUserAccessRoute.name,
          args: AdminUserAccessRouteArgs(
@@ -351,7 +352,7 @@ class AdminUserAccessRoute
 
   static const String name = 'AdminUserAccessRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       final pathParams = data.inheritedPathParams;
@@ -379,7 +380,7 @@ class AdminUserAccessRouteArgs {
     this.userName,
   });
 
-  final _i50.Key? key;
+  final _i51.Key? key;
 
   final String userId;
 
@@ -405,8 +406,8 @@ class AdminUserAccessRouteArgs {
 
 /// generated route for
 /// [_i5.AdminUsersPage]
-class AdminUsersRoute extends _i49.PageRouteInfo<AdminUsersRouteArgs> {
-  AdminUsersRoute({_i50.Key? key, List<_i49.PageRouteInfo>? children})
+class AdminUsersRoute extends _i50.PageRouteInfo<AdminUsersRouteArgs> {
+  AdminUsersRoute({_i51.Key? key, List<_i50.PageRouteInfo>? children})
     : super(
         AdminUsersRoute.name,
         args: AdminUsersRouteArgs(key: key),
@@ -415,7 +416,7 @@ class AdminUsersRoute extends _i49.PageRouteInfo<AdminUsersRouteArgs> {
 
   static const String name = 'AdminUsersRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       final pathParams = data.inheritedPathParams;
@@ -433,7 +434,7 @@ class AdminUsersRoute extends _i49.PageRouteInfo<AdminUsersRouteArgs> {
 class AdminUsersRouteArgs {
   const AdminUsersRouteArgs({this.key});
 
-  final _i50.Key? key;
+  final _i51.Key? key;
 
   @override
   String toString() {
@@ -453,13 +454,13 @@ class AdminUsersRouteArgs {
 
 /// generated route for
 /// [_i6.AlbumPage]
-class AlbumRoute extends _i49.PageRouteInfo<AlbumRouteArgs> {
+class AlbumRoute extends _i50.PageRouteInfo<AlbumRouteArgs> {
   AlbumRoute({
-    _i50.Key? key,
+    _i51.Key? key,
     required String albumId,
     String? playQueueId,
     String? trackId,
-    List<_i49.PageRouteInfo>? children,
+    List<_i50.PageRouteInfo>? children,
   }) : super(
          AlbumRoute.name,
          args: AlbumRouteArgs(
@@ -475,7 +476,7 @@ class AlbumRoute extends _i49.PageRouteInfo<AlbumRouteArgs> {
 
   static const String name = 'AlbumRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       final pathParams = data.inheritedPathParams;
@@ -506,7 +507,7 @@ class AlbumRouteArgs {
     this.trackId,
   });
 
-  final _i50.Key? key;
+  final _i51.Key? key;
 
   final String albumId;
 
@@ -536,9 +537,9 @@ class AlbumRouteArgs {
 
 /// generated route for
 /// [_i7.ArtworkPickerPage]
-class ArtworkPickerRoute extends _i49.PageRouteInfo<ArtworkPickerRouteArgs> {
+class ArtworkPickerRoute extends _i50.PageRouteInfo<ArtworkPickerRouteArgs> {
   ArtworkPickerRoute({
-    _i50.Key? key,
+    _i51.Key? key,
     required String kind,
     required String id,
     String? title,
@@ -546,9 +547,9 @@ class ArtworkPickerRoute extends _i49.PageRouteInfo<ArtworkPickerRouteArgs> {
     String? frameMediaFileId,
     int? frameDurationMs,
     int? frameStartMs,
-    _i61.ArtworkAdminApi? api,
-    _i53.Future<_i61.PickedArtwork?> Function()? pickImage,
-    List<_i49.PageRouteInfo>? children,
+    _i62.ArtworkAdminApi? api,
+    _i54.Future<_i62.PickedArtwork?> Function()? pickImage,
+    List<_i50.PageRouteInfo>? children,
   }) : super(
          ArtworkPickerRoute.name,
          args: ArtworkPickerRouteArgs(
@@ -576,7 +577,7 @@ class ArtworkPickerRoute extends _i49.PageRouteInfo<ArtworkPickerRouteArgs> {
 
   static const String name = 'ArtworkPickerRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       final pathParams = data.inheritedPathParams;
@@ -623,7 +624,7 @@ class ArtworkPickerRouteArgs {
     this.pickImage,
   });
 
-  final _i50.Key? key;
+  final _i51.Key? key;
 
   final String kind;
 
@@ -639,9 +640,9 @@ class ArtworkPickerRouteArgs {
 
   final int? frameStartMs;
 
-  final _i61.ArtworkAdminApi? api;
+  final _i62.ArtworkAdminApi? api;
 
-  final _i53.Future<_i61.PickedArtwork?> Function()? pickImage;
+  final _i54.Future<_i62.PickedArtwork?> Function()? pickImage;
 
   @override
   String toString() {
@@ -677,13 +678,29 @@ class ArtworkPickerRouteArgs {
 }
 
 /// generated route for
-/// [_i8.BookPage]
-class BookRoute extends _i49.PageRouteInfo<BookRouteArgs> {
+/// [_i8.BackgroundSettingsPage]
+class BackgroundSettingsRoute extends _i50.PageRouteInfo<void> {
+  const BackgroundSettingsRoute({List<_i50.PageRouteInfo>? children})
+    : super(BackgroundSettingsRoute.name, initialChildren: children);
+
+  static const String name = 'BackgroundSettingsRoute';
+
+  static _i50.PageInfo page = _i50.PageInfo(
+    name,
+    builder: (data) {
+      return const _i8.BackgroundSettingsPage();
+    },
+  );
+}
+
+/// generated route for
+/// [_i9.BookPage]
+class BookRoute extends _i50.PageRouteInfo<BookRouteArgs> {
   BookRoute({
-    _i50.Key? key,
+    _i51.Key? key,
     required String bookId,
     String? playQueueId,
-    List<_i49.PageRouteInfo>? children,
+    List<_i50.PageRouteInfo>? children,
   }) : super(
          BookRoute.name,
          args: BookRouteArgs(
@@ -698,7 +715,7 @@ class BookRoute extends _i49.PageRouteInfo<BookRouteArgs> {
 
   static const String name = 'BookRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       final pathParams = data.inheritedPathParams;
@@ -709,7 +726,7 @@ class BookRoute extends _i49.PageRouteInfo<BookRouteArgs> {
           playQueueId: queryParams.optString('playQueueId'),
         ),
       );
-      return _i8.BookPage(
+      return _i9.BookPage(
         key: args.key,
         serverName: pathParams.getString('serverName'),
         bookId: args.bookId,
@@ -722,7 +739,7 @@ class BookRoute extends _i49.PageRouteInfo<BookRouteArgs> {
 class BookRouteArgs {
   const BookRouteArgs({this.key, required this.bookId, this.playQueueId});
 
-  final _i50.Key? key;
+  final _i51.Key? key;
 
   final String bookId;
 
@@ -747,14 +764,14 @@ class BookRouteArgs {
 }
 
 /// generated route for
-/// [_i9.CastListPage]
-class CastListRoute extends _i49.PageRouteInfo<CastListRouteArgs> {
+/// [_i10.CastListPage]
+class CastListRoute extends _i50.PageRouteInfo<CastListRouteArgs> {
   CastListRoute({
-    _i50.Key? key,
+    _i51.Key? key,
     String? showId,
     String? movieId,
     String? episodeId,
-    List<_i49.PageRouteInfo>? children,
+    List<_i50.PageRouteInfo>? children,
   }) : super(
          CastListRoute.name,
          args: CastListRouteArgs(
@@ -773,7 +790,7 @@ class CastListRoute extends _i49.PageRouteInfo<CastListRouteArgs> {
 
   static const String name = 'CastListRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       final pathParams = data.inheritedPathParams;
@@ -785,7 +802,7 @@ class CastListRoute extends _i49.PageRouteInfo<CastListRouteArgs> {
           episodeId: queryParams.optString('episodeId'),
         ),
       );
-      return _i9.CastListPage(
+      return _i10.CastListPage(
         key: args.key,
         serverName: pathParams.getString('serverName'),
         showId: args.showId,
@@ -804,7 +821,7 @@ class CastListRouteArgs {
     this.episodeId,
   });
 
-  final _i50.Key? key;
+  final _i51.Key? key;
 
   final String? showId;
 
@@ -833,10 +850,10 @@ class CastListRouteArgs {
 }
 
 /// generated route for
-/// [_i10.ComicReaderPage]
-class ComicReaderRoute extends _i49.PageRouteInfo<ComicReaderRouteArgs> {
+/// [_i11.ComicReaderPage]
+class ComicReaderRoute extends _i50.PageRouteInfo<ComicReaderRouteArgs> {
   ComicReaderRoute({
-    _i51.Key? key,
+    _i52.Key? key,
     required String bookId,
     required String mediaFileId,
     String? nodeUrl,
@@ -844,8 +861,8 @@ class ComicReaderRoute extends _i49.PageRouteInfo<ComicReaderRouteArgs> {
     String? seriesId,
     int? page,
     bool publishPresence = true,
-    _i62.ActivityPresenceService? presence,
-    List<_i49.PageRouteInfo>? children,
+    _i63.ActivityPresenceService? presence,
+    List<_i50.PageRouteInfo>? children,
   }) : super(
          ComicReaderRoute.name,
          args: ComicReaderRouteArgs(
@@ -871,7 +888,7 @@ class ComicReaderRoute extends _i49.PageRouteInfo<ComicReaderRouteArgs> {
 
   static const String name = 'ComicReaderRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       final pathParams = data.inheritedPathParams;
@@ -886,7 +903,7 @@ class ComicReaderRoute extends _i49.PageRouteInfo<ComicReaderRouteArgs> {
           page: queryParams.optInt('page'),
         ),
       );
-      return _i10.ComicReaderPage(
+      return _i11.ComicReaderPage(
         key: args.key,
         serverName: pathParams.getString('serverName'),
         bookId: args.bookId,
@@ -915,7 +932,7 @@ class ComicReaderRouteArgs {
     this.presence,
   });
 
-  final _i51.Key? key;
+  final _i52.Key? key;
 
   final String bookId;
 
@@ -931,7 +948,7 @@ class ComicReaderRouteArgs {
 
   final bool publishPresence;
 
-  final _i62.ActivityPresenceService? presence;
+  final _i63.ActivityPresenceService? presence;
 
   @override
   String toString() {
@@ -967,14 +984,14 @@ class ComicReaderRouteArgs {
 }
 
 /// generated route for
-/// [_i11.DownloadSettingsPage]
+/// [_i12.DownloadSettingsPage]
 class DownloadSettingsRoute
-    extends _i49.PageRouteInfo<DownloadSettingsRouteArgs> {
+    extends _i50.PageRouteInfo<DownloadSettingsRouteArgs> {
   DownloadSettingsRoute({
-    _i50.Key? key,
+    _i51.Key? key,
     required String serverName,
     bool inShell = false,
-    List<_i49.PageRouteInfo>? children,
+    List<_i50.PageRouteInfo>? children,
   }) : super(
          DownloadSettingsRoute.name,
          args: DownloadSettingsRouteArgs(
@@ -988,7 +1005,7 @@ class DownloadSettingsRoute
 
   static const String name = 'DownloadSettingsRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       final pathParams = data.inheritedPathParams;
@@ -997,7 +1014,7 @@ class DownloadSettingsRoute
           serverName: pathParams.getString('serverName'),
         ),
       );
-      return _i11.DownloadSettingsPage(
+      return _i12.DownloadSettingsPage(
         key: args.key,
         serverName: args.serverName,
         inShell: args.inShell,
@@ -1013,7 +1030,7 @@ class DownloadSettingsRouteArgs {
     this.inShell = false,
   });
 
-  final _i50.Key? key;
+  final _i51.Key? key;
 
   final String serverName;
 
@@ -1038,13 +1055,13 @@ class DownloadSettingsRouteArgs {
 }
 
 /// generated route for
-/// [_i12.DownloadsPage]
-class DownloadsRoute extends _i49.PageRouteInfo<DownloadsRouteArgs> {
+/// [_i13.DownloadsPage]
+class DownloadsRoute extends _i50.PageRouteInfo<DownloadsRouteArgs> {
   DownloadsRoute({
-    _i50.Key? key,
+    _i51.Key? key,
     required String serverName,
     bool inShell = false,
-    List<_i49.PageRouteInfo>? children,
+    List<_i50.PageRouteInfo>? children,
   }) : super(
          DownloadsRoute.name,
          args: DownloadsRouteArgs(
@@ -1058,7 +1075,7 @@ class DownloadsRoute extends _i49.PageRouteInfo<DownloadsRouteArgs> {
 
   static const String name = 'DownloadsRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       final pathParams = data.inheritedPathParams;
@@ -1066,7 +1083,7 @@ class DownloadsRoute extends _i49.PageRouteInfo<DownloadsRouteArgs> {
         orElse: () =>
             DownloadsRouteArgs(serverName: pathParams.getString('serverName')),
       );
-      return _i12.DownloadsPage(
+      return _i13.DownloadsPage(
         key: args.key,
         serverName: args.serverName,
         inShell: args.inShell,
@@ -1082,7 +1099,7 @@ class DownloadsRouteArgs {
     this.inShell = false,
   });
 
-  final _i50.Key? key;
+  final _i51.Key? key;
 
   final String serverName;
 
@@ -1107,12 +1124,12 @@ class DownloadsRouteArgs {
 }
 
 /// generated route for
-/// [_i13.GamePage]
-class GameRoute extends _i49.PageRouteInfo<GameRouteArgs> {
+/// [_i14.GamePage]
+class GameRoute extends _i50.PageRouteInfo<GameRouteArgs> {
   GameRoute({
-    _i50.Key? key,
+    _i51.Key? key,
     required String gameId,
-    List<_i49.PageRouteInfo>? children,
+    List<_i50.PageRouteInfo>? children,
   }) : super(
          GameRoute.name,
          args: GameRouteArgs(key: key, gameId: gameId),
@@ -1122,14 +1139,14 @@ class GameRoute extends _i49.PageRouteInfo<GameRouteArgs> {
 
   static const String name = 'GameRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       final pathParams = data.inheritedPathParams;
       final args = data.argsAs<GameRouteArgs>(
         orElse: () => GameRouteArgs(gameId: pathParams.getString('gameId')),
       );
-      return _i13.GamePage(
+      return _i14.GamePage(
         key: args.key,
         serverName: pathParams.getString('serverName'),
         gameId: args.gameId,
@@ -1141,7 +1158,7 @@ class GameRoute extends _i49.PageRouteInfo<GameRouteArgs> {
 class GameRouteArgs {
   const GameRouteArgs({this.key, required this.gameId});
 
-  final _i50.Key? key;
+  final _i51.Key? key;
 
   final String gameId;
 
@@ -1162,13 +1179,13 @@ class GameRouteArgs {
 }
 
 /// generated route for
-/// [_i14.GameSettingsPage]
-class GameSettingsRoute extends _i49.PageRouteInfo<GameSettingsRouteArgs> {
+/// [_i15.GameSettingsPage]
+class GameSettingsRoute extends _i50.PageRouteInfo<GameSettingsRouteArgs> {
   GameSettingsRoute({
-    _i50.Key? key,
-    _i53.Future<List<_i63.SteamLibrary>> Function()? steamLibraries,
-    _i53.Future<String?> Function()? pickDirectory,
-    List<_i49.PageRouteInfo>? children,
+    _i51.Key? key,
+    _i54.Future<List<_i64.SteamLibrary>> Function()? steamLibraries,
+    _i54.Future<String?> Function()? pickDirectory,
+    List<_i50.PageRouteInfo>? children,
   }) : super(
          GameSettingsRoute.name,
          args: GameSettingsRouteArgs(
@@ -1181,14 +1198,14 @@ class GameSettingsRoute extends _i49.PageRouteInfo<GameSettingsRouteArgs> {
 
   static const String name = 'GameSettingsRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       final pathParams = data.inheritedPathParams;
       final args = data.argsAs<GameSettingsRouteArgs>(
         orElse: () => GameSettingsRouteArgs(),
       );
-      return _i14.GameSettingsPage(
+      return _i15.GameSettingsPage(
         key: args.key,
         serverName: pathParams.getString('serverName'),
         steamLibraries: args.steamLibraries,
@@ -1205,11 +1222,11 @@ class GameSettingsRouteArgs {
     this.pickDirectory,
   });
 
-  final _i50.Key? key;
+  final _i51.Key? key;
 
-  final _i53.Future<List<_i63.SteamLibrary>> Function()? steamLibraries;
+  final _i54.Future<List<_i64.SteamLibrary>> Function()? steamLibraries;
 
-  final _i53.Future<String?> Function()? pickDirectory;
+  final _i54.Future<String?> Function()? pickDirectory;
 
   @override
   String toString() {
@@ -1228,18 +1245,18 @@ class GameSettingsRouteArgs {
 }
 
 /// generated route for
-/// [_i15.GameUploadCandidatesPage]
+/// [_i16.GameUploadCandidatesPage]
 class GameUploadCandidatesRoute
-    extends _i49.PageRouteInfo<GameUploadCandidatesRouteArgs> {
+    extends _i50.PageRouteInfo<GameUploadCandidatesRouteArgs> {
   GameUploadCandidatesRoute({
-    _i50.Key? key,
-    required _i57.UploadDirectory directory,
-    required List<_i55.GamePlatformOption> platforms,
-    _i64.Enum$GamePlatform? platform,
-    _i15.GameCandidateScan? scan,
-    _i58.GameLibraryIndexLoader? indexLoader,
-    _i53.Future<_i54.UploadSourceFolder?> Function()? pickFolder,
-    List<_i49.PageRouteInfo>? children,
+    _i51.Key? key,
+    required _i58.UploadDirectory directory,
+    required List<_i56.GamePlatformOption> platforms,
+    _i65.Enum$GamePlatform? platform,
+    _i16.GameCandidateScan? scan,
+    _i59.GameLibraryIndexLoader? indexLoader,
+    _i54.Future<_i55.UploadSourceFolder?> Function()? pickFolder,
+    List<_i50.PageRouteInfo>? children,
   }) : super(
          GameUploadCandidatesRoute.name,
          args: GameUploadCandidatesRouteArgs(
@@ -1256,12 +1273,12 @@ class GameUploadCandidatesRoute
 
   static const String name = 'GameUploadCandidatesRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       final pathParams = data.inheritedPathParams;
       final args = data.argsAs<GameUploadCandidatesRouteArgs>();
-      return _i15.GameUploadCandidatesPage(
+      return _i16.GameUploadCandidatesPage(
         key: args.key,
         serverName: pathParams.getString('serverName'),
         directory: args.directory,
@@ -1286,19 +1303,19 @@ class GameUploadCandidatesRouteArgs {
     this.pickFolder,
   });
 
-  final _i50.Key? key;
+  final _i51.Key? key;
 
-  final _i57.UploadDirectory directory;
+  final _i58.UploadDirectory directory;
 
-  final List<_i55.GamePlatformOption> platforms;
+  final List<_i56.GamePlatformOption> platforms;
 
-  final _i64.Enum$GamePlatform? platform;
+  final _i65.Enum$GamePlatform? platform;
 
-  final _i15.GameCandidateScan? scan;
+  final _i16.GameCandidateScan? scan;
 
-  final _i58.GameLibraryIndexLoader? indexLoader;
+  final _i59.GameLibraryIndexLoader? indexLoader;
 
-  final _i53.Future<_i54.UploadSourceFolder?> Function()? pickFolder;
+  final _i54.Future<_i55.UploadSourceFolder?> Function()? pickFolder;
 
   @override
   String toString() {
@@ -1311,7 +1328,7 @@ class GameUploadCandidatesRouteArgs {
     if (other is! GameUploadCandidatesRouteArgs) return false;
     return key == other.key &&
         directory == other.directory &&
-        const _i65.ListEquality<_i55.GamePlatformOption>().equals(
+        const _i66.ListEquality<_i56.GamePlatformOption>().equals(
           platforms,
           other.platforms,
         ) &&
@@ -1324,35 +1341,35 @@ class GameUploadCandidatesRouteArgs {
   int get hashCode =>
       key.hashCode ^
       directory.hashCode ^
-      const _i65.ListEquality<_i55.GamePlatformOption>().hash(platforms) ^
+      const _i66.ListEquality<_i56.GamePlatformOption>().hash(platforms) ^
       platform.hashCode ^
       scan.hashCode ^
       indexLoader.hashCode;
 }
 
 /// generated route for
-/// [_i16.HomePage]
-class HomeRoute extends _i49.PageRouteInfo<void> {
-  const HomeRoute({List<_i49.PageRouteInfo>? children})
+/// [_i17.HomePage]
+class HomeRoute extends _i50.PageRouteInfo<void> {
+  const HomeRoute({List<_i50.PageRouteInfo>? children})
     : super(HomeRoute.name, initialChildren: children);
 
   static const String name = 'HomeRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
-      return const _i16.HomePage();
+      return const _i17.HomePage();
     },
   );
 }
 
 /// generated route for
-/// [_i17.LocalVideoPage]
-class LocalVideoRoute extends _i49.PageRouteInfo<LocalVideoRouteArgs> {
+/// [_i18.LocalVideoPage]
+class LocalVideoRoute extends _i50.PageRouteInfo<LocalVideoRouteArgs> {
   LocalVideoRoute({
-    _i50.Key? key,
+    _i51.Key? key,
     required String serverName,
-    List<_i49.PageRouteInfo>? children,
+    List<_i50.PageRouteInfo>? children,
   }) : super(
          LocalVideoRoute.name,
          args: LocalVideoRouteArgs(key: key, serverName: serverName),
@@ -1362,7 +1379,7 @@ class LocalVideoRoute extends _i49.PageRouteInfo<LocalVideoRouteArgs> {
 
   static const String name = 'LocalVideoRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       final pathParams = data.inheritedPathParams;
@@ -1370,7 +1387,7 @@ class LocalVideoRoute extends _i49.PageRouteInfo<LocalVideoRouteArgs> {
         orElse: () =>
             LocalVideoRouteArgs(serverName: pathParams.getString('serverName')),
       );
-      return _i17.LocalVideoPage(key: args.key, serverName: args.serverName);
+      return _i18.LocalVideoPage(key: args.key, serverName: args.serverName);
     },
   );
 }
@@ -1378,7 +1395,7 @@ class LocalVideoRoute extends _i49.PageRouteInfo<LocalVideoRouteArgs> {
 class LocalVideoRouteArgs {
   const LocalVideoRouteArgs({this.key, required this.serverName});
 
-  final _i50.Key? key;
+  final _i51.Key? key;
 
   final String serverName;
 
@@ -1399,14 +1416,14 @@ class LocalVideoRouteArgs {
 }
 
 /// generated route for
-/// [_i18.MediaListPage]
-class MediaListRoute extends _i49.PageRouteInfo<MediaListRouteArgs> {
+/// [_i19.MediaListPage]
+class MediaListRoute extends _i50.PageRouteInfo<MediaListRouteArgs> {
   MediaListRoute({
-    _i50.Key? key,
+    _i51.Key? key,
     String? kindName,
     String? libraryId,
     String? libraryTypeName,
-    List<_i49.PageRouteInfo>? children,
+    List<_i50.PageRouteInfo>? children,
   }) : super(
          MediaListRoute.name,
          args: MediaListRouteArgs(
@@ -1425,7 +1442,7 @@ class MediaListRoute extends _i49.PageRouteInfo<MediaListRouteArgs> {
 
   static const String name = 'MediaListRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       final pathParams = data.inheritedPathParams;
@@ -1437,7 +1454,7 @@ class MediaListRoute extends _i49.PageRouteInfo<MediaListRouteArgs> {
           libraryTypeName: queryParams.optString('libraryType'),
         ),
       );
-      return _i18.MediaListPage(
+      return _i19.MediaListPage(
         key: args.key,
         serverName: pathParams.getString('serverName'),
         kindName: args.kindName,
@@ -1456,7 +1473,7 @@ class MediaListRouteArgs {
     this.libraryTypeName,
   });
 
-  final _i50.Key? key;
+  final _i51.Key? key;
 
   final String? kindName;
 
@@ -1488,13 +1505,13 @@ class MediaListRouteArgs {
 }
 
 /// generated route for
-/// [_i19.MoviePage]
-class MovieRoute extends _i49.PageRouteInfo<MovieRouteArgs> {
+/// [_i20.MoviePage]
+class MovieRoute extends _i50.PageRouteInfo<MovieRouteArgs> {
   MovieRoute({
-    _i50.Key? key,
+    _i51.Key? key,
     required String movieId,
     String? playQueueId,
-    List<_i49.PageRouteInfo>? children,
+    List<_i50.PageRouteInfo>? children,
   }) : super(
          MovieRoute.name,
          args: MovieRouteArgs(
@@ -1509,7 +1526,7 @@ class MovieRoute extends _i49.PageRouteInfo<MovieRouteArgs> {
 
   static const String name = 'MovieRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       final pathParams = data.inheritedPathParams;
@@ -1520,7 +1537,7 @@ class MovieRoute extends _i49.PageRouteInfo<MovieRouteArgs> {
           playQueueId: queryParams.optString('playQueueId'),
         ),
       );
-      return _i19.MoviePage(
+      return _i20.MoviePage(
         key: args.key,
         serverName: pathParams.getString('serverName'),
         movieId: args.movieId,
@@ -1533,7 +1550,7 @@ class MovieRoute extends _i49.PageRouteInfo<MovieRouteArgs> {
 class MovieRouteArgs {
   const MovieRouteArgs({this.key, required this.movieId, this.playQueueId});
 
-  final _i50.Key? key;
+  final _i51.Key? key;
 
   final String movieId;
 
@@ -1558,33 +1575,33 @@ class MovieRouteArgs {
 }
 
 /// generated route for
-/// [_i20.MusicPlayerPage]
-class MusicPlayerRoute extends _i49.PageRouteInfo<void> {
-  const MusicPlayerRoute({List<_i49.PageRouteInfo>? children})
+/// [_i21.MusicPlayerPage]
+class MusicPlayerRoute extends _i50.PageRouteInfo<void> {
+  const MusicPlayerRoute({List<_i50.PageRouteInfo>? children})
     : super(MusicPlayerRoute.name, initialChildren: children);
 
   static const String name = 'MusicPlayerRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
-      return const _i20.MusicPlayerPage();
+      return const _i21.MusicPlayerPage();
     },
   );
 }
 
 /// generated route for
-/// [_i21.OfflineComicReaderPage]
+/// [_i22.OfflineComicReaderPage]
 class OfflineComicReaderRoute
-    extends _i49.PageRouteInfo<OfflineComicReaderRouteArgs> {
+    extends _i50.PageRouteInfo<OfflineComicReaderRouteArgs> {
   OfflineComicReaderRoute({
-    _i50.Key? key,
+    _i51.Key? key,
     required String serverName,
     required String bookId,
     required String mediaFileId,
     String? nodeUrl,
     String? title,
-    List<_i49.PageRouteInfo>? children,
+    List<_i50.PageRouteInfo>? children,
   }) : super(
          OfflineComicReaderRoute.name,
          args: OfflineComicReaderRouteArgs(
@@ -1606,7 +1623,7 @@ class OfflineComicReaderRoute
 
   static const String name = 'OfflineComicReaderRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       final pathParams = data.inheritedPathParams;
@@ -1620,7 +1637,7 @@ class OfflineComicReaderRoute
           title: queryParams.optString('title'),
         ),
       );
-      return _i21.OfflineComicReaderPage(
+      return _i22.OfflineComicReaderPage(
         key: args.key,
         serverName: args.serverName,
         bookId: args.bookId,
@@ -1642,7 +1659,7 @@ class OfflineComicReaderRouteArgs {
     this.title,
   });
 
-  final _i50.Key? key;
+  final _i51.Key? key;
 
   final String serverName;
 
@@ -1682,16 +1699,16 @@ class OfflineComicReaderRouteArgs {
 }
 
 /// generated route for
-/// [_i21.OfflineReaderPage]
-class OfflineReaderRoute extends _i49.PageRouteInfo<OfflineReaderRouteArgs> {
+/// [_i22.OfflineReaderPage]
+class OfflineReaderRoute extends _i50.PageRouteInfo<OfflineReaderRouteArgs> {
   OfflineReaderRoute({
-    _i50.Key? key,
+    _i51.Key? key,
     required String serverName,
     required String bookId,
     required String mediaFileId,
     String? nodeUrl,
     String? title,
-    List<_i49.PageRouteInfo>? children,
+    List<_i50.PageRouteInfo>? children,
   }) : super(
          OfflineReaderRoute.name,
          args: OfflineReaderRouteArgs(
@@ -1713,7 +1730,7 @@ class OfflineReaderRoute extends _i49.PageRouteInfo<OfflineReaderRouteArgs> {
 
   static const String name = 'OfflineReaderRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       final pathParams = data.inheritedPathParams;
@@ -1727,7 +1744,7 @@ class OfflineReaderRoute extends _i49.PageRouteInfo<OfflineReaderRouteArgs> {
           title: queryParams.optString('title'),
         ),
       );
-      return _i21.OfflineReaderPage(
+      return _i22.OfflineReaderPage(
         key: args.key,
         serverName: args.serverName,
         bookId: args.bookId,
@@ -1749,7 +1766,7 @@ class OfflineReaderRouteArgs {
     this.title,
   });
 
-  final _i50.Key? key;
+  final _i51.Key? key;
 
   final String serverName;
 
@@ -1789,12 +1806,12 @@ class OfflineReaderRouteArgs {
 }
 
 /// generated route for
-/// [_i22.PersonPage]
-class PersonRoute extends _i49.PageRouteInfo<PersonRouteArgs> {
+/// [_i23.PersonPage]
+class PersonRoute extends _i50.PageRouteInfo<PersonRouteArgs> {
   PersonRoute({
-    _i50.Key? key,
+    _i51.Key? key,
     required String personId,
-    List<_i49.PageRouteInfo>? children,
+    List<_i50.PageRouteInfo>? children,
   }) : super(
          PersonRoute.name,
          args: PersonRouteArgs(key: key, personId: personId),
@@ -1804,7 +1821,7 @@ class PersonRoute extends _i49.PageRouteInfo<PersonRouteArgs> {
 
   static const String name = 'PersonRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       final pathParams = data.inheritedPathParams;
@@ -1812,7 +1829,7 @@ class PersonRoute extends _i49.PageRouteInfo<PersonRouteArgs> {
         orElse: () =>
             PersonRouteArgs(personId: pathParams.getString('personId')),
       );
-      return _i22.PersonPage(
+      return _i23.PersonPage(
         key: args.key,
         serverName: pathParams.getString('serverName'),
         personId: args.personId,
@@ -1824,7 +1841,7 @@ class PersonRoute extends _i49.PageRouteInfo<PersonRouteArgs> {
 class PersonRouteArgs {
   const PersonRouteArgs({this.key, required this.personId});
 
-  final _i50.Key? key;
+  final _i51.Key? key;
 
   final String personId;
 
@@ -1845,13 +1862,13 @@ class PersonRouteArgs {
 }
 
 /// generated route for
-/// [_i23.PlaylistListPage]
-class PlaylistListRoute extends _i49.PageRouteInfo<PlaylistListRouteArgs> {
+/// [_i24.PlaylistListPage]
+class PlaylistListRoute extends _i50.PageRouteInfo<PlaylistListRouteArgs> {
   PlaylistListRoute({
-    _i50.Key? key,
+    _i51.Key? key,
     String? libraryId,
     String? libraryTypeName,
-    List<_i49.PageRouteInfo>? children,
+    List<_i50.PageRouteInfo>? children,
   }) : super(
          PlaylistListRoute.name,
          args: PlaylistListRouteArgs(
@@ -1868,7 +1885,7 @@ class PlaylistListRoute extends _i49.PageRouteInfo<PlaylistListRouteArgs> {
 
   static const String name = 'PlaylistListRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       final pathParams = data.inheritedPathParams;
@@ -1879,7 +1896,7 @@ class PlaylistListRoute extends _i49.PageRouteInfo<PlaylistListRouteArgs> {
           libraryTypeName: queryParams.optString('libraryType'),
         ),
       );
-      return _i23.PlaylistListPage(
+      return _i24.PlaylistListPage(
         key: args.key,
         serverName: pathParams.getString('serverName'),
         libraryId: args.libraryId,
@@ -1892,7 +1909,7 @@ class PlaylistListRoute extends _i49.PageRouteInfo<PlaylistListRouteArgs> {
 class PlaylistListRouteArgs {
   const PlaylistListRouteArgs({this.key, this.libraryId, this.libraryTypeName});
 
-  final _i50.Key? key;
+  final _i51.Key? key;
 
   final String? libraryId;
 
@@ -1918,12 +1935,12 @@ class PlaylistListRouteArgs {
 }
 
 /// generated route for
-/// [_i24.PlaylistPage]
-class PlaylistRoute extends _i49.PageRouteInfo<PlaylistRouteArgs> {
+/// [_i25.PlaylistPage]
+class PlaylistRoute extends _i50.PageRouteInfo<PlaylistRouteArgs> {
   PlaylistRoute({
-    _i50.Key? key,
+    _i51.Key? key,
     required String playlistId,
-    List<_i49.PageRouteInfo>? children,
+    List<_i50.PageRouteInfo>? children,
   }) : super(
          PlaylistRoute.name,
          args: PlaylistRouteArgs(key: key, playlistId: playlistId),
@@ -1933,7 +1950,7 @@ class PlaylistRoute extends _i49.PageRouteInfo<PlaylistRouteArgs> {
 
   static const String name = 'PlaylistRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       final pathParams = data.inheritedPathParams;
@@ -1941,7 +1958,7 @@ class PlaylistRoute extends _i49.PageRouteInfo<PlaylistRouteArgs> {
         orElse: () =>
             PlaylistRouteArgs(playlistId: pathParams.getString('playlistId')),
       );
-      return _i24.PlaylistPage(
+      return _i25.PlaylistPage(
         key: args.key,
         serverName: pathParams.getString('serverName'),
         playlistId: args.playlistId,
@@ -1953,7 +1970,7 @@ class PlaylistRoute extends _i49.PageRouteInfo<PlaylistRouteArgs> {
 class PlaylistRouteArgs {
   const PlaylistRouteArgs({this.key, required this.playlistId});
 
-  final _i50.Key? key;
+  final _i51.Key? key;
 
   final String playlistId;
 
@@ -1974,13 +1991,13 @@ class PlaylistRouteArgs {
 }
 
 /// generated route for
-/// [_i25.PodcastPage]
-class PodcastRoute extends _i49.PageRouteInfo<PodcastRouteArgs> {
+/// [_i26.PodcastPage]
+class PodcastRoute extends _i50.PageRouteInfo<PodcastRouteArgs> {
   PodcastRoute({
-    _i50.Key? key,
+    _i51.Key? key,
     required String podcastId,
     String? playQueueId,
-    List<_i49.PageRouteInfo>? children,
+    List<_i50.PageRouteInfo>? children,
   }) : super(
          PodcastRoute.name,
          args: PodcastRouteArgs(
@@ -1995,7 +2012,7 @@ class PodcastRoute extends _i49.PageRouteInfo<PodcastRouteArgs> {
 
   static const String name = 'PodcastRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       final pathParams = data.inheritedPathParams;
@@ -2006,7 +2023,7 @@ class PodcastRoute extends _i49.PageRouteInfo<PodcastRouteArgs> {
           playQueueId: queryParams.optString('playQueueId'),
         ),
       );
-      return _i25.PodcastPage(
+      return _i26.PodcastPage(
         key: args.key,
         serverName: pathParams.getString('serverName'),
         podcastId: args.podcastId,
@@ -2019,7 +2036,7 @@ class PodcastRoute extends _i49.PageRouteInfo<PodcastRouteArgs> {
 class PodcastRouteArgs {
   const PodcastRouteArgs({this.key, required this.podcastId, this.playQueueId});
 
-  final _i50.Key? key;
+  final _i51.Key? key;
 
   final String podcastId;
 
@@ -2044,10 +2061,10 @@ class PodcastRouteArgs {
 }
 
 /// generated route for
-/// [_i26.ReaderPage]
-class ReaderRoute extends _i49.PageRouteInfo<ReaderRouteArgs> {
+/// [_i27.ReaderPage]
+class ReaderRoute extends _i50.PageRouteInfo<ReaderRouteArgs> {
   ReaderRoute({
-    _i51.Key? key,
+    _i52.Key? key,
     required String bookId,
     required String mediaFileId,
     String? nodeUrl,
@@ -2055,8 +2072,8 @@ class ReaderRoute extends _i49.PageRouteInfo<ReaderRouteArgs> {
     int? chapter,
     bool readAloud = false,
     bool publishPresence = true,
-    _i62.ActivityPresenceService? presence,
-    List<_i49.PageRouteInfo>? children,
+    _i63.ActivityPresenceService? presence,
+    List<_i50.PageRouteInfo>? children,
   }) : super(
          ReaderRoute.name,
          args: ReaderRouteArgs(
@@ -2082,7 +2099,7 @@ class ReaderRoute extends _i49.PageRouteInfo<ReaderRouteArgs> {
 
   static const String name = 'ReaderRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       final pathParams = data.inheritedPathParams;
@@ -2097,7 +2114,7 @@ class ReaderRoute extends _i49.PageRouteInfo<ReaderRouteArgs> {
           readAloud: queryParams.getBool('readAloud', false),
         ),
       );
-      return _i26.ReaderPage(
+      return _i27.ReaderPage(
         key: args.key,
         serverName: pathParams.getString('serverName'),
         bookId: args.bookId,
@@ -2126,7 +2143,7 @@ class ReaderRouteArgs {
     this.presence,
   });
 
-  final _i51.Key? key;
+  final _i52.Key? key;
 
   final String bookId;
 
@@ -2142,7 +2159,7 @@ class ReaderRouteArgs {
 
   final bool publishPresence;
 
-  final _i62.ActivityPresenceService? presence;
+  final _i63.ActivityPresenceService? presence;
 
   @override
   String toString() {
@@ -2178,12 +2195,12 @@ class ReaderRouteArgs {
 }
 
 /// generated route for
-/// [_i27.RelatedShowsPage]
-class RelatedShowsRoute extends _i49.PageRouteInfo<RelatedShowsRouteArgs> {
+/// [_i28.RelatedShowsPage]
+class RelatedShowsRoute extends _i50.PageRouteInfo<RelatedShowsRouteArgs> {
   RelatedShowsRoute({
-    _i50.Key? key,
+    _i51.Key? key,
     String? showId,
-    List<_i49.PageRouteInfo>? children,
+    List<_i50.PageRouteInfo>? children,
   }) : super(
          RelatedShowsRoute.name,
          args: RelatedShowsRouteArgs(key: key, showId: showId),
@@ -2193,7 +2210,7 @@ class RelatedShowsRoute extends _i49.PageRouteInfo<RelatedShowsRouteArgs> {
 
   static const String name = 'RelatedShowsRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       final pathParams = data.inheritedPathParams;
@@ -2202,7 +2219,7 @@ class RelatedShowsRoute extends _i49.PageRouteInfo<RelatedShowsRouteArgs> {
         orElse: () =>
             RelatedShowsRouteArgs(showId: queryParams.optString('showId')),
       );
-      return _i27.RelatedShowsPage(
+      return _i28.RelatedShowsPage(
         key: args.key,
         serverName: pathParams.getString('serverName'),
         showId: args.showId,
@@ -2214,7 +2231,7 @@ class RelatedShowsRoute extends _i49.PageRouteInfo<RelatedShowsRouteArgs> {
 class RelatedShowsRouteArgs {
   const RelatedShowsRouteArgs({this.key, this.showId});
 
-  final _i50.Key? key;
+  final _i51.Key? key;
 
   final String? showId;
 
@@ -2235,13 +2252,13 @@ class RelatedShowsRouteArgs {
 }
 
 /// generated route for
-/// [_i28.RemoteControlPage]
-class RemoteControlRoute extends _i49.PageRouteInfo<RemoteControlRouteArgs> {
+/// [_i29.RemoteControlPage]
+class RemoteControlRoute extends _i50.PageRouteInfo<RemoteControlRouteArgs> {
   RemoteControlRoute({
-    _i50.Key? key,
+    _i51.Key? key,
     required String serverName,
     required String playQueueId,
-    List<_i49.PageRouteInfo>? children,
+    List<_i50.PageRouteInfo>? children,
   }) : super(
          RemoteControlRoute.name,
          args: RemoteControlRouteArgs(
@@ -2255,7 +2272,7 @@ class RemoteControlRoute extends _i49.PageRouteInfo<RemoteControlRouteArgs> {
 
   static const String name = 'RemoteControlRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       final pathParams = data.inheritedPathParams;
@@ -2265,7 +2282,7 @@ class RemoteControlRoute extends _i49.PageRouteInfo<RemoteControlRouteArgs> {
           playQueueId: pathParams.getString('playQueueId'),
         ),
       );
-      return _i28.RemoteControlPage(
+      return _i29.RemoteControlPage(
         key: args.key,
         serverName: args.serverName,
         playQueueId: args.playQueueId,
@@ -2281,7 +2298,7 @@ class RemoteControlRouteArgs {
     required this.playQueueId,
   });
 
-  final _i50.Key? key;
+  final _i51.Key? key;
 
   final String serverName;
 
@@ -2306,13 +2323,13 @@ class RemoteControlRouteArgs {
 }
 
 /// generated route for
-/// [_i29.SearchPage]
-class SearchRoute extends _i49.PageRouteInfo<SearchRouteArgs> {
+/// [_i30.SearchPage]
+class SearchRoute extends _i50.PageRouteInfo<SearchRouteArgs> {
   SearchRoute({
-    _i50.Key? key,
+    _i51.Key? key,
     String? libraryId,
     String? query,
-    List<_i49.PageRouteInfo>? children,
+    List<_i50.PageRouteInfo>? children,
   }) : super(
          SearchRoute.name,
          args: SearchRouteArgs(key: key, libraryId: libraryId, query: query),
@@ -2322,7 +2339,7 @@ class SearchRoute extends _i49.PageRouteInfo<SearchRouteArgs> {
 
   static const String name = 'SearchRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       final pathParams = data.inheritedPathParams;
@@ -2333,7 +2350,7 @@ class SearchRoute extends _i49.PageRouteInfo<SearchRouteArgs> {
           query: queryParams.optString('q'),
         ),
       );
-      return _i29.SearchPage(
+      return _i30.SearchPage(
         key: args.key,
         serverName: pathParams.getString('serverName'),
         libraryId: args.libraryId,
@@ -2346,7 +2363,7 @@ class SearchRoute extends _i49.PageRouteInfo<SearchRouteArgs> {
 class SearchRouteArgs {
   const SearchRouteArgs({this.key, this.libraryId, this.query});
 
-  final _i50.Key? key;
+  final _i51.Key? key;
 
   final String? libraryId;
 
@@ -2371,12 +2388,12 @@ class SearchRouteArgs {
 }
 
 /// generated route for
-/// [_i30.SeriesPage]
-class SeriesRoute extends _i49.PageRouteInfo<SeriesRouteArgs> {
+/// [_i31.SeriesPage]
+class SeriesRoute extends _i50.PageRouteInfo<SeriesRouteArgs> {
   SeriesRoute({
-    _i50.Key? key,
+    _i51.Key? key,
     required String seriesId,
-    List<_i49.PageRouteInfo>? children,
+    List<_i50.PageRouteInfo>? children,
   }) : super(
          SeriesRoute.name,
          args: SeriesRouteArgs(key: key, seriesId: seriesId),
@@ -2386,7 +2403,7 @@ class SeriesRoute extends _i49.PageRouteInfo<SeriesRouteArgs> {
 
   static const String name = 'SeriesRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       final pathParams = data.inheritedPathParams;
@@ -2394,7 +2411,7 @@ class SeriesRoute extends _i49.PageRouteInfo<SeriesRouteArgs> {
         orElse: () =>
             SeriesRouteArgs(seriesId: pathParams.getString('seriesId')),
       );
-      return _i30.SeriesPage(
+      return _i31.SeriesPage(
         key: args.key,
         serverName: pathParams.getString('serverName'),
         seriesId: args.seriesId,
@@ -2406,7 +2423,7 @@ class SeriesRoute extends _i49.PageRouteInfo<SeriesRouteArgs> {
 class SeriesRouteArgs {
   const SeriesRouteArgs({this.key, required this.seriesId});
 
-  final _i50.Key? key;
+  final _i51.Key? key;
 
   final String seriesId;
 
@@ -2427,12 +2444,12 @@ class SeriesRouteArgs {
 }
 
 /// generated route for
-/// [_i31.ServerDownloadSettingsPage]
+/// [_i32.ServerDownloadSettingsPage]
 class ServerDownloadSettingsRoute
-    extends _i49.PageRouteInfo<ServerDownloadSettingsRouteArgs> {
+    extends _i50.PageRouteInfo<ServerDownloadSettingsRouteArgs> {
   ServerDownloadSettingsRoute({
-    _i50.Key? key,
-    List<_i49.PageRouteInfo>? children,
+    _i51.Key? key,
+    List<_i50.PageRouteInfo>? children,
   }) : super(
          ServerDownloadSettingsRoute.name,
          args: ServerDownloadSettingsRouteArgs(key: key),
@@ -2441,14 +2458,14 @@ class ServerDownloadSettingsRoute
 
   static const String name = 'ServerDownloadSettingsRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       final pathParams = data.inheritedPathParams;
       final args = data.argsAs<ServerDownloadSettingsRouteArgs>(
         orElse: () => ServerDownloadSettingsRouteArgs(),
       );
-      return _i31.ServerDownloadSettingsPage(
+      return _i32.ServerDownloadSettingsPage(
         key: args.key,
         serverName: pathParams.getString('serverName'),
       );
@@ -2459,7 +2476,7 @@ class ServerDownloadSettingsRoute
 class ServerDownloadSettingsRouteArgs {
   const ServerDownloadSettingsRouteArgs({this.key});
 
-  final _i50.Key? key;
+  final _i51.Key? key;
 
   @override
   String toString() {
@@ -2478,10 +2495,10 @@ class ServerDownloadSettingsRouteArgs {
 }
 
 /// generated route for
-/// [_i31.ServerDownloadsPage]
+/// [_i32.ServerDownloadsPage]
 class ServerDownloadsRoute
-    extends _i49.PageRouteInfo<ServerDownloadsRouteArgs> {
-  ServerDownloadsRoute({_i50.Key? key, List<_i49.PageRouteInfo>? children})
+    extends _i50.PageRouteInfo<ServerDownloadsRouteArgs> {
+  ServerDownloadsRoute({_i51.Key? key, List<_i50.PageRouteInfo>? children})
     : super(
         ServerDownloadsRoute.name,
         args: ServerDownloadsRouteArgs(key: key),
@@ -2490,14 +2507,14 @@ class ServerDownloadsRoute
 
   static const String name = 'ServerDownloadsRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       final pathParams = data.inheritedPathParams;
       final args = data.argsAs<ServerDownloadsRouteArgs>(
         orElse: () => ServerDownloadsRouteArgs(),
       );
-      return _i31.ServerDownloadsPage(
+      return _i32.ServerDownloadsPage(
         key: args.key,
         serverName: pathParams.getString('serverName'),
       );
@@ -2508,7 +2525,7 @@ class ServerDownloadsRoute
 class ServerDownloadsRouteArgs {
   const ServerDownloadsRouteArgs({this.key});
 
-  final _i50.Key? key;
+  final _i51.Key? key;
 
   @override
   String toString() {
@@ -2527,10 +2544,10 @@ class ServerDownloadsRouteArgs {
 }
 
 /// generated route for
-/// [_i32.ServerHomeContentPage]
+/// [_i33.ServerHomeContentPage]
 class ServerHomeContentRoute
-    extends _i49.PageRouteInfo<ServerHomeContentRouteArgs> {
-  ServerHomeContentRoute({_i50.Key? key, List<_i49.PageRouteInfo>? children})
+    extends _i50.PageRouteInfo<ServerHomeContentRouteArgs> {
+  ServerHomeContentRoute({_i51.Key? key, List<_i50.PageRouteInfo>? children})
     : super(
         ServerHomeContentRoute.name,
         args: ServerHomeContentRouteArgs(key: key),
@@ -2539,14 +2556,14 @@ class ServerHomeContentRoute
 
   static const String name = 'ServerHomeContentRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       final pathParams = data.inheritedPathParams;
       final args = data.argsAs<ServerHomeContentRouteArgs>(
         orElse: () => ServerHomeContentRouteArgs(),
       );
-      return _i32.ServerHomeContentPage(
+      return _i33.ServerHomeContentPage(
         key: args.key,
         serverName: pathParams.getString('serverName'),
       );
@@ -2557,7 +2574,7 @@ class ServerHomeContentRoute
 class ServerHomeContentRouteArgs {
   const ServerHomeContentRouteArgs({this.key});
 
-  final _i50.Key? key;
+  final _i51.Key? key;
 
   @override
   String toString() {
@@ -2576,10 +2593,10 @@ class ServerHomeContentRouteArgs {
 }
 
 /// generated route for
-/// [_i33.ServerHomeOverviewPage]
+/// [_i34.ServerHomeOverviewPage]
 class ServerHomeOverviewRoute
-    extends _i49.PageRouteInfo<ServerHomeOverviewRouteArgs> {
-  ServerHomeOverviewRoute({_i50.Key? key, List<_i49.PageRouteInfo>? children})
+    extends _i50.PageRouteInfo<ServerHomeOverviewRouteArgs> {
+  ServerHomeOverviewRoute({_i51.Key? key, List<_i50.PageRouteInfo>? children})
     : super(
         ServerHomeOverviewRoute.name,
         args: ServerHomeOverviewRouteArgs(key: key),
@@ -2588,14 +2605,14 @@ class ServerHomeOverviewRoute
 
   static const String name = 'ServerHomeOverviewRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       final pathParams = data.inheritedPathParams;
       final args = data.argsAs<ServerHomeOverviewRouteArgs>(
         orElse: () => ServerHomeOverviewRouteArgs(),
       );
-      return _i33.ServerHomeOverviewPage(
+      return _i34.ServerHomeOverviewPage(
         key: args.key,
         serverName: pathParams.getString('serverName'),
       );
@@ -2606,7 +2623,7 @@ class ServerHomeOverviewRoute
 class ServerHomeOverviewRouteArgs {
   const ServerHomeOverviewRouteArgs({this.key});
 
-  final _i50.Key? key;
+  final _i51.Key? key;
 
   @override
   String toString() {
@@ -2625,12 +2642,12 @@ class ServerHomeOverviewRouteArgs {
 }
 
 /// generated route for
-/// [_i34.ServerHomePage]
-class ServerHomeRoute extends _i49.PageRouteInfo<ServerHomeRouteArgs> {
+/// [_i35.ServerHomePage]
+class ServerHomeRoute extends _i50.PageRouteInfo<ServerHomeRouteArgs> {
   ServerHomeRoute({
-    _i50.Key? key,
+    _i51.Key? key,
     required String serverName,
-    List<_i49.PageRouteInfo>? children,
+    List<_i50.PageRouteInfo>? children,
   }) : super(
          ServerHomeRoute.name,
          args: ServerHomeRouteArgs(key: key, serverName: serverName),
@@ -2640,7 +2657,7 @@ class ServerHomeRoute extends _i49.PageRouteInfo<ServerHomeRouteArgs> {
 
   static const String name = 'ServerHomeRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       final pathParams = data.inheritedPathParams;
@@ -2648,7 +2665,7 @@ class ServerHomeRoute extends _i49.PageRouteInfo<ServerHomeRouteArgs> {
         orElse: () =>
             ServerHomeRouteArgs(serverName: pathParams.getString('serverName')),
       );
-      return _i34.ServerHomePage(key: args.key, serverName: args.serverName);
+      return _i35.ServerHomePage(key: args.key, serverName: args.serverName);
     },
   );
 }
@@ -2656,7 +2673,7 @@ class ServerHomeRoute extends _i49.PageRouteInfo<ServerHomeRouteArgs> {
 class ServerHomeRouteArgs {
   const ServerHomeRouteArgs({this.key, required this.serverName});
 
-  final _i50.Key? key;
+  final _i51.Key? key;
 
   final String serverName;
 
@@ -2677,10 +2694,10 @@ class ServerHomeRouteArgs {
 }
 
 /// generated route for
-/// [_i31.ServerLocalVideoPage]
+/// [_i32.ServerLocalVideoPage]
 class ServerLocalVideoRoute
-    extends _i49.PageRouteInfo<ServerLocalVideoRouteArgs> {
-  ServerLocalVideoRoute({_i50.Key? key, List<_i49.PageRouteInfo>? children})
+    extends _i50.PageRouteInfo<ServerLocalVideoRouteArgs> {
+  ServerLocalVideoRoute({_i51.Key? key, List<_i50.PageRouteInfo>? children})
     : super(
         ServerLocalVideoRoute.name,
         args: ServerLocalVideoRouteArgs(key: key),
@@ -2689,14 +2706,14 @@ class ServerLocalVideoRoute
 
   static const String name = 'ServerLocalVideoRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       final pathParams = data.inheritedPathParams;
       final args = data.argsAs<ServerLocalVideoRouteArgs>(
         orElse: () => ServerLocalVideoRouteArgs(),
       );
-      return _i31.ServerLocalVideoPage(
+      return _i32.ServerLocalVideoPage(
         key: args.key,
         serverName: pathParams.getString('serverName'),
       );
@@ -2707,7 +2724,7 @@ class ServerLocalVideoRoute
 class ServerLocalVideoRouteArgs {
   const ServerLocalVideoRouteArgs({this.key});
 
-  final _i50.Key? key;
+  final _i51.Key? key;
 
   @override
   String toString() {
@@ -2726,12 +2743,12 @@ class ServerLocalVideoRouteArgs {
 }
 
 /// generated route for
-/// [_i35.ServerNodePage]
-class ServerNodeRoute extends _i49.PageRouteInfo<ServerNodeRouteArgs> {
+/// [_i36.ServerNodePage]
+class ServerNodeRoute extends _i50.PageRouteInfo<ServerNodeRouteArgs> {
   ServerNodeRoute({
-    _i50.Key? key,
+    _i51.Key? key,
     required String nodeName,
-    List<_i49.PageRouteInfo>? children,
+    List<_i50.PageRouteInfo>? children,
   }) : super(
          ServerNodeRoute.name,
          args: ServerNodeRouteArgs(key: key, nodeName: nodeName),
@@ -2741,7 +2758,7 @@ class ServerNodeRoute extends _i49.PageRouteInfo<ServerNodeRouteArgs> {
 
   static const String name = 'ServerNodeRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       final pathParams = data.inheritedPathParams;
@@ -2749,7 +2766,7 @@ class ServerNodeRoute extends _i49.PageRouteInfo<ServerNodeRouteArgs> {
         orElse: () =>
             ServerNodeRouteArgs(nodeName: pathParams.getString('nodeName')),
       );
-      return _i35.ServerNodePage(
+      return _i36.ServerNodePage(
         key: args.key,
         serverName: pathParams.getString('serverName'),
         nodeName: args.nodeName,
@@ -2761,7 +2778,7 @@ class ServerNodeRoute extends _i49.PageRouteInfo<ServerNodeRouteArgs> {
 class ServerNodeRouteArgs {
   const ServerNodeRouteArgs({this.key, required this.nodeName});
 
-  final _i50.Key? key;
+  final _i51.Key? key;
 
   final String nodeName;
 
@@ -2782,10 +2799,10 @@ class ServerNodeRouteArgs {
 }
 
 /// generated route for
-/// [_i36.ServerNowPlayingPage]
+/// [_i37.ServerNowPlayingPage]
 class ServerNowPlayingRoute
-    extends _i49.PageRouteInfo<ServerNowPlayingRouteArgs> {
-  ServerNowPlayingRoute({_i50.Key? key, List<_i49.PageRouteInfo>? children})
+    extends _i50.PageRouteInfo<ServerNowPlayingRouteArgs> {
+  ServerNowPlayingRoute({_i51.Key? key, List<_i50.PageRouteInfo>? children})
     : super(
         ServerNowPlayingRoute.name,
         args: ServerNowPlayingRouteArgs(key: key),
@@ -2794,14 +2811,14 @@ class ServerNowPlayingRoute
 
   static const String name = 'ServerNowPlayingRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       final pathParams = data.inheritedPathParams;
       final args = data.argsAs<ServerNowPlayingRouteArgs>(
         orElse: () => ServerNowPlayingRouteArgs(),
       );
-      return _i36.ServerNowPlayingPage(
+      return _i37.ServerNowPlayingPage(
         key: args.key,
         serverName: pathParams.getString('serverName'),
       );
@@ -2812,7 +2829,7 @@ class ServerNowPlayingRoute
 class ServerNowPlayingRouteArgs {
   const ServerNowPlayingRouteArgs({this.key});
 
-  final _i50.Key? key;
+  final _i51.Key? key;
 
   @override
   String toString() {
@@ -2831,10 +2848,10 @@ class ServerNowPlayingRouteArgs {
 }
 
 /// generated route for
-/// [_i37.ServerSettingsAboutPage]
+/// [_i38.ServerSettingsAboutPage]
 class ServerSettingsAboutRoute
-    extends _i49.PageRouteInfo<ServerSettingsAboutRouteArgs> {
-  ServerSettingsAboutRoute({_i50.Key? key, List<_i49.PageRouteInfo>? children})
+    extends _i50.PageRouteInfo<ServerSettingsAboutRouteArgs> {
+  ServerSettingsAboutRoute({_i51.Key? key, List<_i50.PageRouteInfo>? children})
     : super(
         ServerSettingsAboutRoute.name,
         args: ServerSettingsAboutRouteArgs(key: key),
@@ -2843,14 +2860,14 @@ class ServerSettingsAboutRoute
 
   static const String name = 'ServerSettingsAboutRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       final pathParams = data.inheritedPathParams;
       final args = data.argsAs<ServerSettingsAboutRouteArgs>(
         orElse: () => ServerSettingsAboutRouteArgs(),
       );
-      return _i37.ServerSettingsAboutPage(
+      return _i38.ServerSettingsAboutPage(
         key: args.key,
         serverName: pathParams.getString('serverName'),
       );
@@ -2861,7 +2878,7 @@ class ServerSettingsAboutRoute
 class ServerSettingsAboutRouteArgs {
   const ServerSettingsAboutRouteArgs({this.key});
 
-  final _i50.Key? key;
+  final _i51.Key? key;
 
   @override
   String toString() {
@@ -2880,12 +2897,12 @@ class ServerSettingsAboutRouteArgs {
 }
 
 /// generated route for
-/// [_i38.ServerSettingsClusterPage]
+/// [_i39.ServerSettingsClusterPage]
 class ServerSettingsClusterRoute
-    extends _i49.PageRouteInfo<ServerSettingsClusterRouteArgs> {
+    extends _i50.PageRouteInfo<ServerSettingsClusterRouteArgs> {
   ServerSettingsClusterRoute({
-    _i50.Key? key,
-    List<_i49.PageRouteInfo>? children,
+    _i51.Key? key,
+    List<_i50.PageRouteInfo>? children,
   }) : super(
          ServerSettingsClusterRoute.name,
          args: ServerSettingsClusterRouteArgs(key: key),
@@ -2894,14 +2911,14 @@ class ServerSettingsClusterRoute
 
   static const String name = 'ServerSettingsClusterRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       final pathParams = data.inheritedPathParams;
       final args = data.argsAs<ServerSettingsClusterRouteArgs>(
         orElse: () => ServerSettingsClusterRouteArgs(),
       );
-      return _i38.ServerSettingsClusterPage(
+      return _i39.ServerSettingsClusterPage(
         key: args.key,
         serverName: pathParams.getString('serverName'),
       );
@@ -2912,7 +2929,7 @@ class ServerSettingsClusterRoute
 class ServerSettingsClusterRouteArgs {
   const ServerSettingsClusterRouteArgs({this.key});
 
-  final _i50.Key? key;
+  final _i51.Key? key;
 
   @override
   String toString() {
@@ -2931,12 +2948,12 @@ class ServerSettingsClusterRouteArgs {
 }
 
 /// generated route for
-/// [_i39.ServerSettingsDevicesPage]
+/// [_i40.ServerSettingsDevicesPage]
 class ServerSettingsDevicesRoute
-    extends _i49.PageRouteInfo<ServerSettingsDevicesRouteArgs> {
+    extends _i50.PageRouteInfo<ServerSettingsDevicesRouteArgs> {
   ServerSettingsDevicesRoute({
-    _i50.Key? key,
-    List<_i49.PageRouteInfo>? children,
+    _i51.Key? key,
+    List<_i50.PageRouteInfo>? children,
   }) : super(
          ServerSettingsDevicesRoute.name,
          args: ServerSettingsDevicesRouteArgs(key: key),
@@ -2945,14 +2962,14 @@ class ServerSettingsDevicesRoute
 
   static const String name = 'ServerSettingsDevicesRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       final pathParams = data.inheritedPathParams;
       final args = data.argsAs<ServerSettingsDevicesRouteArgs>(
         orElse: () => ServerSettingsDevicesRouteArgs(),
       );
-      return _i39.ServerSettingsDevicesPage(
+      return _i40.ServerSettingsDevicesPage(
         key: args.key,
         serverName: pathParams.getString('serverName'),
       );
@@ -2963,7 +2980,7 @@ class ServerSettingsDevicesRoute
 class ServerSettingsDevicesRouteArgs {
   const ServerSettingsDevicesRouteArgs({this.key});
 
-  final _i50.Key? key;
+  final _i51.Key? key;
 
   @override
   String toString() {
@@ -2982,12 +2999,12 @@ class ServerSettingsDevicesRouteArgs {
 }
 
 /// generated route for
-/// [_i40.ServerSettingsLanguagePage]
+/// [_i41.ServerSettingsLanguagePage]
 class ServerSettingsLanguageRoute
-    extends _i49.PageRouteInfo<ServerSettingsLanguageRouteArgs> {
+    extends _i50.PageRouteInfo<ServerSettingsLanguageRouteArgs> {
   ServerSettingsLanguageRoute({
-    _i50.Key? key,
-    List<_i49.PageRouteInfo>? children,
+    _i51.Key? key,
+    List<_i50.PageRouteInfo>? children,
   }) : super(
          ServerSettingsLanguageRoute.name,
          args: ServerSettingsLanguageRouteArgs(key: key),
@@ -2996,14 +3013,14 @@ class ServerSettingsLanguageRoute
 
   static const String name = 'ServerSettingsLanguageRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       final pathParams = data.inheritedPathParams;
       final args = data.argsAs<ServerSettingsLanguageRouteArgs>(
         orElse: () => ServerSettingsLanguageRouteArgs(),
       );
-      return _i40.ServerSettingsLanguagePage(
+      return _i41.ServerSettingsLanguagePage(
         key: args.key,
         serverName: pathParams.getString('serverName'),
       );
@@ -3014,7 +3031,7 @@ class ServerSettingsLanguageRoute
 class ServerSettingsLanguageRouteArgs {
   const ServerSettingsLanguageRouteArgs({this.key});
 
-  final _i50.Key? key;
+  final _i51.Key? key;
 
   @override
   String toString() {
@@ -3033,9 +3050,9 @@ class ServerSettingsLanguageRouteArgs {
 }
 
 /// generated route for
-/// [_i41.ServerSettingsPage]
-class ServerSettingsRoute extends _i49.PageRouteInfo<ServerSettingsRouteArgs> {
-  ServerSettingsRoute({_i51.Key? key, List<_i49.PageRouteInfo>? children})
+/// [_i42.ServerSettingsPage]
+class ServerSettingsRoute extends _i50.PageRouteInfo<ServerSettingsRouteArgs> {
+  ServerSettingsRoute({_i52.Key? key, List<_i50.PageRouteInfo>? children})
     : super(
         ServerSettingsRoute.name,
         args: ServerSettingsRouteArgs(key: key),
@@ -3044,14 +3061,14 @@ class ServerSettingsRoute extends _i49.PageRouteInfo<ServerSettingsRouteArgs> {
 
   static const String name = 'ServerSettingsRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       final pathParams = data.inheritedPathParams;
       final args = data.argsAs<ServerSettingsRouteArgs>(
         orElse: () => ServerSettingsRouteArgs(),
       );
-      return _i41.ServerSettingsPage(
+      return _i42.ServerSettingsPage(
         key: args.key,
         serverName: pathParams.getString('serverName'),
       );
@@ -3062,7 +3079,7 @@ class ServerSettingsRoute extends _i49.PageRouteInfo<ServerSettingsRouteArgs> {
 class ServerSettingsRouteArgs {
   const ServerSettingsRouteArgs({this.key});
 
-  final _i51.Key? key;
+  final _i52.Key? key;
 
   @override
   String toString() {
@@ -3081,12 +3098,12 @@ class ServerSettingsRouteArgs {
 }
 
 /// generated route for
-/// [_i42.ServerSettingsPlaybackPage]
+/// [_i43.ServerSettingsPlaybackPage]
 class ServerSettingsPlaybackRoute
-    extends _i49.PageRouteInfo<ServerSettingsPlaybackRouteArgs> {
+    extends _i50.PageRouteInfo<ServerSettingsPlaybackRouteArgs> {
   ServerSettingsPlaybackRoute({
-    _i51.Key? key,
-    List<_i49.PageRouteInfo>? children,
+    _i52.Key? key,
+    List<_i50.PageRouteInfo>? children,
   }) : super(
          ServerSettingsPlaybackRoute.name,
          args: ServerSettingsPlaybackRouteArgs(key: key),
@@ -3095,14 +3112,14 @@ class ServerSettingsPlaybackRoute
 
   static const String name = 'ServerSettingsPlaybackRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       final pathParams = data.inheritedPathParams;
       final args = data.argsAs<ServerSettingsPlaybackRouteArgs>(
         orElse: () => ServerSettingsPlaybackRouteArgs(),
       );
-      return _i42.ServerSettingsPlaybackPage(
+      return _i43.ServerSettingsPlaybackPage(
         key: args.key,
         serverName: pathParams.getString('serverName'),
       );
@@ -3113,7 +3130,7 @@ class ServerSettingsPlaybackRoute
 class ServerSettingsPlaybackRouteArgs {
   const ServerSettingsPlaybackRouteArgs({this.key});
 
-  final _i51.Key? key;
+  final _i52.Key? key;
 
   @override
   String toString() {
@@ -3132,12 +3149,12 @@ class ServerSettingsPlaybackRouteArgs {
 }
 
 /// generated route for
-/// [_i43.ServerSettingsSharingPage]
+/// [_i44.ServerSettingsSharingPage]
 class ServerSettingsSharingRoute
-    extends _i49.PageRouteInfo<ServerSettingsSharingRouteArgs> {
+    extends _i50.PageRouteInfo<ServerSettingsSharingRouteArgs> {
   ServerSettingsSharingRoute({
-    _i50.Key? key,
-    List<_i49.PageRouteInfo>? children,
+    _i51.Key? key,
+    List<_i50.PageRouteInfo>? children,
   }) : super(
          ServerSettingsSharingRoute.name,
          args: ServerSettingsSharingRouteArgs(key: key),
@@ -3146,14 +3163,14 @@ class ServerSettingsSharingRoute
 
   static const String name = 'ServerSettingsSharingRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       final pathParams = data.inheritedPathParams;
       final args = data.argsAs<ServerSettingsSharingRouteArgs>(
         orElse: () => ServerSettingsSharingRouteArgs(),
       );
-      return _i43.ServerSettingsSharingPage(
+      return _i44.ServerSettingsSharingPage(
         key: args.key,
         serverName: pathParams.getString('serverName'),
       );
@@ -3164,7 +3181,7 @@ class ServerSettingsSharingRoute
 class ServerSettingsSharingRouteArgs {
   const ServerSettingsSharingRouteArgs({this.key});
 
-  final _i50.Key? key;
+  final _i51.Key? key;
 
   @override
   String toString() {
@@ -3183,14 +3200,14 @@ class ServerSettingsSharingRouteArgs {
 }
 
 /// generated route for
-/// [_i44.ShowEpisodePage]
-class ShowEpisodeRoute extends _i49.PageRouteInfo<ShowEpisodeRouteArgs> {
+/// [_i45.ShowEpisodePage]
+class ShowEpisodeRoute extends _i50.PageRouteInfo<ShowEpisodeRouteArgs> {
   ShowEpisodeRoute({
-    _i50.Key? key,
+    _i51.Key? key,
     required String showId,
     required String episodeId,
     String? playQueueId,
-    List<_i49.PageRouteInfo>? children,
+    List<_i50.PageRouteInfo>? children,
   }) : super(
          ShowEpisodeRoute.name,
          args: ShowEpisodeRouteArgs(
@@ -3206,7 +3223,7 @@ class ShowEpisodeRoute extends _i49.PageRouteInfo<ShowEpisodeRouteArgs> {
 
   static const String name = 'ShowEpisodeRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       final pathParams = data.inheritedPathParams;
@@ -3218,7 +3235,7 @@ class ShowEpisodeRoute extends _i49.PageRouteInfo<ShowEpisodeRouteArgs> {
           playQueueId: queryParams.optString('playQueueId'),
         ),
       );
-      return _i44.ShowEpisodePage(
+      return _i45.ShowEpisodePage(
         key: args.key,
         serverName: pathParams.getString('serverName'),
         showId: args.showId,
@@ -3237,7 +3254,7 @@ class ShowEpisodeRouteArgs {
     this.playQueueId,
   });
 
-  final _i50.Key? key;
+  final _i51.Key? key;
 
   final String showId;
 
@@ -3269,16 +3286,16 @@ class ShowEpisodeRouteArgs {
 }
 
 /// generated route for
-/// [_i45.ShowHomePage]
-class ShowHomeRoute extends _i49.PageRouteInfo<ShowHomeRouteArgs> {
+/// [_i46.ShowHomePage]
+class ShowHomeRoute extends _i50.PageRouteInfo<ShowHomeRouteArgs> {
   ShowHomeRoute({
-    _i50.Key? key,
+    _i51.Key? key,
     String? libraryId,
     String? view,
     String? kind,
     String? layout,
     String? filter,
-    List<_i49.PageRouteInfo>? children,
+    List<_i50.PageRouteInfo>? children,
   }) : super(
          ShowHomeRoute.name,
          args: ShowHomeRouteArgs(
@@ -3301,7 +3318,7 @@ class ShowHomeRoute extends _i49.PageRouteInfo<ShowHomeRouteArgs> {
 
   static const String name = 'ShowHomeRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       final pathParams = data.inheritedPathParams;
@@ -3315,7 +3332,7 @@ class ShowHomeRoute extends _i49.PageRouteInfo<ShowHomeRouteArgs> {
           filter: queryParams.optString('filter'),
         ),
       );
-      return _i45.ShowHomePage(
+      return _i46.ShowHomePage(
         key: args.key,
         serverName: pathParams.getString('serverName'),
         libraryId: args.libraryId,
@@ -3338,7 +3355,7 @@ class ShowHomeRouteArgs {
     this.filter,
   });
 
-  final _i50.Key? key;
+  final _i51.Key? key;
 
   final String? libraryId;
 
@@ -3378,13 +3395,13 @@ class ShowHomeRouteArgs {
 }
 
 /// generated route for
-/// [_i46.ShowOverviewContentPage]
+/// [_i47.ShowOverviewContentPage]
 class ShowOverviewContentRoute
-    extends _i49.PageRouteInfo<ShowOverviewContentRouteArgs> {
+    extends _i50.PageRouteInfo<ShowOverviewContentRouteArgs> {
   ShowOverviewContentRoute({
-    _i50.Key? key,
+    _i51.Key? key,
     required String showId,
-    List<_i49.PageRouteInfo>? children,
+    List<_i50.PageRouteInfo>? children,
   }) : super(
          ShowOverviewContentRoute.name,
          args: ShowOverviewContentRouteArgs(key: key, showId: showId),
@@ -3394,7 +3411,7 @@ class ShowOverviewContentRoute
 
   static const String name = 'ShowOverviewContentRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       final pathParams = data.inheritedPathParams;
@@ -3403,7 +3420,7 @@ class ShowOverviewContentRoute
           showId: pathParams.getString('showId'),
         ),
       );
-      return _i46.ShowOverviewContentPage(
+      return _i47.ShowOverviewContentPage(
         key: args.key,
         serverName: pathParams.getString('serverName'),
         showId: args.showId,
@@ -3415,7 +3432,7 @@ class ShowOverviewContentRoute
 class ShowOverviewContentRouteArgs {
   const ShowOverviewContentRouteArgs({this.key, required this.showId});
 
-  final _i50.Key? key;
+  final _i51.Key? key;
 
   final String showId;
 
@@ -3436,12 +3453,12 @@ class ShowOverviewContentRouteArgs {
 }
 
 /// generated route for
-/// [_i47.ShowOverviewPage]
-class ShowOverviewRoute extends _i49.PageRouteInfo<ShowOverviewRouteArgs> {
+/// [_i48.ShowOverviewPage]
+class ShowOverviewRoute extends _i50.PageRouteInfo<ShowOverviewRouteArgs> {
   ShowOverviewRoute({
-    _i50.Key? key,
+    _i51.Key? key,
     required String showId,
-    List<_i49.PageRouteInfo>? children,
+    List<_i50.PageRouteInfo>? children,
   }) : super(
          ShowOverviewRoute.name,
          args: ShowOverviewRouteArgs(key: key, showId: showId),
@@ -3451,7 +3468,7 @@ class ShowOverviewRoute extends _i49.PageRouteInfo<ShowOverviewRouteArgs> {
 
   static const String name = 'ShowOverviewRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
       final pathParams = data.inheritedPathParams;
@@ -3459,7 +3476,7 @@ class ShowOverviewRoute extends _i49.PageRouteInfo<ShowOverviewRouteArgs> {
         orElse: () =>
             ShowOverviewRouteArgs(showId: pathParams.getString('showId')),
       );
-      return _i47.ShowOverviewPage(
+      return _i48.ShowOverviewPage(
         key: args.key,
         serverName: pathParams.getString('serverName'),
         showId: args.showId,
@@ -3471,7 +3488,7 @@ class ShowOverviewRoute extends _i49.PageRouteInfo<ShowOverviewRouteArgs> {
 class ShowOverviewRouteArgs {
   const ShowOverviewRouteArgs({this.key, required this.showId});
 
-  final _i50.Key? key;
+  final _i51.Key? key;
 
   final String showId;
 
@@ -3492,17 +3509,17 @@ class ShowOverviewRouteArgs {
 }
 
 /// generated route for
-/// [_i48.SleepTimerSettingsPage]
-class SleepTimerSettingsRoute extends _i49.PageRouteInfo<void> {
-  const SleepTimerSettingsRoute({List<_i49.PageRouteInfo>? children})
+/// [_i49.SleepTimerSettingsPage]
+class SleepTimerSettingsRoute extends _i50.PageRouteInfo<void> {
+  const SleepTimerSettingsRoute({List<_i50.PageRouteInfo>? children})
     : super(SleepTimerSettingsRoute.name, initialChildren: children);
 
   static const String name = 'SleepTimerSettingsRoute';
 
-  static _i49.PageInfo page = _i49.PageInfo(
+  static _i50.PageInfo page = _i50.PageInfo(
     name,
     builder: (data) {
-      return const _i48.SleepTimerSettingsPage();
+      return const _i49.SleepTimerSettingsPage();
     },
   );
 }

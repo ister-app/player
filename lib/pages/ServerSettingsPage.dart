@@ -11,6 +11,7 @@ import '../components/SaveLogTile.dart';
 import '../components/SettingsSection.dart';
 import '../components/TvModeTile.dart';
 import '../utils/AppVersion.dart';
+import '../utils/background/BackgroundPreferences.dart';
 import '../utils/games/GamePlatformSupport.dart';
 import '../utils/upload/UploadSource.dart';
 import '../l10n/app_localizations.dart';
@@ -102,6 +103,17 @@ class ServerSettingsPage extends StatelessWidget {
                       AutoRouter.of(context)
                           .push(const SleepTimerSettingsRoute()),
                 ),
+                // Desktop only: a phone keeps its app alive by other means.
+                if (kBackgroundModeSupported)
+                  ListTile(
+                    key: const ValueKey('settings-tile-background'),
+                    leading: const Icon(Icons.minimize_outlined),
+                    title: Text(loc.backgroundSettings),
+                    subtitle: Text(loc.backgroundSettingsSubtitle),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => AutoRouter.of(context)
+                        .push(const BackgroundSettingsRoute()),
+                  ),
                 // On mobile and Android TV the input model is fixed by the
                 // hardware; only desktop can meaningfully switch to the
                 // controller-driven 10-foot UI.

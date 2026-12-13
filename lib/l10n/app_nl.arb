@@ -1218,5 +1218,20 @@
   "photosOfflineTitle": "Offline foto's",
   "photosActionFailed": "Dat is niet gelukt. Probeer het opnieuw.",
   "photosRecent": "Recente foto's",
-  "photosRootsSubtitle": "Van wie elke fotomap is"
+  "photosRootsSubtitle": "Van wie elke fotomap is",
+  "backgroundSettings": "Achtergrond en opstarten",
+  "backgroundSettingsSubtitle": "Houd deze computer beschikbaar als afspeelapparaat",
+  "backgroundIntro": "Met Ister in de achtergrond blijft deze computer in de apparatenlijst staan, zodat je hier iets kunt starten vanaf je telefoon of een andere computer. Deze instellingen gelden alleen voor deze computer.",
+  "backgroundKeepRunning": "In de achtergrond blijven draaien",
+  "backgroundKeepRunningDescription": "Het venster sluiten verbergt Ister achter het systeemvakpictogram in plaats van af te sluiten",
+  "backgroundAutostart": "Starten bij het opstarten van de computer",
+  "backgroundAutostartDescription": "Start in de achtergrond, zonder een venster te openen",
+  "backgroundAutostartUnsupported": "Niet beschikbaar op deze versie van het besturingssysteem",
+  "backgroundAutostartFailed": "Het systeem stond niet toe dat Ister automatisch start.",
+  "backgroundNoTrayHint": "Dit bureaublad toont geen systeemvakpictogrammen. Start Ister opnieuw vanuit het programmaoverzicht om het venster terug te halen.",
+  "backgroundQuit": "Ister afsluiten",
+  "backgroundQuitDescription": "Stopt het afspelen en sluit de app helemaal af",
+  "trayOpen": "Ister openen",
+  "trayPlayPause": "Afspelen / pauzeren",
+  "trayQuit": "Afsluiten"
 }

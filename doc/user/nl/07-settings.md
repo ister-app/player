@@ -45,6 +45,17 @@ Stop het afspelen na een tijd of na een aantal items. Staat de **automatische sl
 
 ![De pagina met de slaaptimer](../images/nl/settings-sleep-timer.png)
 
+### Achtergrond en opstarten
+
+*Linux, Windows en macOS.* Laat Ister doordraaien nadat je het venster sluit, zodat deze computer in de lijst onder [Apparaten](#apparaten) blijft staan en je er vanaf je telefoon of een andere computer iets op kunt starten.
+
+- **In de achtergrond blijven draaien** — het venster sluiten verbergt Ister achter een pictogram in het systeemvak (de menubalk op macOS) in plaats van af te sluiten. Via het menu van dat pictogram open je het venster weer, speel je af of pauzeer je, en sluit je af. Muziek speelt door; een video pauzeert als het venster verdwijnt, en een film die je vanaf een ander apparaat start haalt het venster terug.
+- **Starten bij het opstarten van de computer** — start Ister in de achtergrond wanneer je inlogt, zonder een venster te openen.
+
+Echt afsluiten doe je met **Afsluiten** in het menu van het pictogram, met **Ister afsluiten** op deze pagina, of met `Ctrl+Q`.
+
+Sommige bureaubladen tonen geen systeemvakpictogrammen — GNOME heeft daarvoor de extensie *AppIndicator* nodig. Ister draait daar wel gewoon door in de achtergrond: start het opnieuw vanuit het programmaoverzicht om het venster terug te halen.
+
 ## Delen & apparaten
 
 ### Delen & privacy

@@ -6707,6 +6707,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Who each photo folder belongs to'**
   String get photosRootsSubtitle;
+
+  /// Settings tile and page title: keep the app running in the tray, start at login
+  ///
+  /// In en, this message translates to:
+  /// **'Background & startup'**
+  String get backgroundSettings;
+
+  /// Settings tile subtitle for the background settings
+  ///
+  /// In en, this message translates to:
+  /// **'Keep this computer available as a playback device'**
+  String get backgroundSettingsSubtitle;
+
+  /// Intro text on the background settings page
+  ///
+  /// In en, this message translates to:
+  /// **'With Ister in the background this computer stays in the device list, so you can start playback here from your phone or another computer. These settings apply to this computer only.'**
+  String get backgroundIntro;
+
+  /// Switch: closing the window hides the app to the tray instead of quitting
+  ///
+  /// In en, this message translates to:
+  /// **'Keep running in the background'**
+  String get backgroundKeepRunning;
+
+  /// Description of the keep-running switch
+  ///
+  /// In en, this message translates to:
+  /// **'Closing the window hides Ister behind its tray icon instead of quitting'**
+  String get backgroundKeepRunningDescription;
+
+  /// Switch: launch the app at login
+  ///
+  /// In en, this message translates to:
+  /// **'Start when the computer starts'**
+  String get backgroundAutostart;
+
+  /// Description of the start-at-login switch
+  ///
+  /// In en, this message translates to:
+  /// **'Starts in the background, without opening a window'**
+  String get backgroundAutostartDescription;
+
+  /// Shown instead of the description when start-at-login cannot be offered
+  ///
+  /// In en, this message translates to:
+  /// **'Not available on this version of the operating system'**
+  String get backgroundAutostartUnsupported;
+
+  /// Snackbar when registering start-at-login was refused
+  ///
+  /// In en, this message translates to:
+  /// **'The system did not let Ister start automatically.'**
+  String get backgroundAutostartFailed;
+
+  /// Hint on desktops without a system tray (e.g. GNOME without an extension)
+  ///
+  /// In en, this message translates to:
+  /// **'This desktop does not show tray icons. To bring the window back, start Ister again from the app launcher.'**
+  String get backgroundNoTrayHint;
+
+  /// Button: really quit the app instead of hiding it
+  ///
+  /// In en, this message translates to:
+  /// **'Quit Ister'**
+  String get backgroundQuit;
+
+  /// Description of the quit button
+  ///
+  /// In en, this message translates to:
+  /// **'Stops playback and closes the app completely'**
+  String get backgroundQuitDescription;
+
+  /// Tray icon menu: show the app window
+  ///
+  /// In en, this message translates to:
+  /// **'Open Ister'**
+  String get trayOpen;
+
+  /// Tray icon menu: toggle playback
+  ///
+  /// In en, this message translates to:
+  /// **'Play / pause'**
+  String get trayPlayPause;
+
+  /// Tray icon menu: quit the app
+  ///
+  /// In en, this message translates to:
+  /// **'Quit'**
+  String get trayQuit;
 }
 
 class _AppLocalizationsDelegate
