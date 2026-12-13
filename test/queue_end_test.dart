@@ -359,7 +359,11 @@ void main() {
       () async {
     final root = await Directory.systemTemp.createTemp('queue-end');
     addTearDown(() => root.delete(recursive: true));
-    final progress = OfflineProgressStore(DownloadStore(rootOverride: root));
+    final store = DownloadStore(rootOverride: root);
+    // The final flush is not awaited by the handler; its write to disk must
+    // be through before the directory goes, or the rename lands in nothing.
+    addTearDown(store.flush);
+    final progress = OfflineProgressStore(store);
     OfflineProgressStore.useForTest(progress);
     addTearDown(OfflineProgressStore.resetForTest);
     final operations = useQueue(_queue(items: [_trackItem('item-1', 1)]));
