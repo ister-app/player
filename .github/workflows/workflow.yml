@@ -161,6 +161,35 @@ jobs:
       PUB_CACHE: ${{ github.workspace }}\.pub-cache
     steps:
       - uses: actions/checkout@v7
+      # flutter-action unpacks the SDK with `unzip` when its cache misses (every
+      # Flutter bump), and windows-latest stopped having one: the 3.50.3 bump
+      # died in its setup.sh with "unzip: command not found". Windows' own tar
+      # (bsdtar) reads zip files, so a small stand-in covers the one call the
+      # action makes; where a real unzip exists this step does nothing.
+      - name: Make unzip available
+        shell: bash
+        run: |
+          command -v unzip >/dev/null && exit 0
+          tools="$RUNNER_TEMP/unzip-bin"
+          mkdir -p "$tools"
+          cat > "$tools/unzip" <<'SHIM'
+          #!/usr/bin/env bash
+          # unzip [-q] [-o] <archive> -d <dir>, by way of Windows' own bsdtar.
+          set -euo pipefail
+          archive=""
+          dest="."
+          while [ $# -gt 0 ]; do
+            case "$1" in
+              -d) dest="$2"; shift 2 ;;
+              -*) shift ;;
+              *) archive="$1"; shift ;;
+            esac
+          done
+          mkdir -p "$dest"
+          exec /c/Windows/System32/tar.exe -xf "$(cygpath -w "$archive")" -C "$(cygpath -w "$dest")"
+          SHIM
+          chmod +x "$tools/unzip"
+          cygpath -w "$tools" >> "$GITHUB_PATH"
       - uses: subosito/flutter-action@v2
         with:
           channel: stable

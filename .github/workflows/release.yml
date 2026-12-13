@@ -248,6 +248,32 @@ jobs:
           version: ${{ needs.gate.outputs.version }}
           build: ${{ needs.gate.outputs.build }}
 
+      # See the same step in workflow.yml: flutter-action needs `unzip` on a
+      # cache miss and windows-latest no longer has one.
+      - name: Make unzip available
+        shell: bash
+        run: |
+          command -v unzip >/dev/null && exit 0
+          tools="$RUNNER_TEMP/unzip-bin"
+          mkdir -p "$tools"
+          cat > "$tools/unzip" <<'SHIM'
+          #!/usr/bin/env bash
+          # unzip [-q] [-o] <archive> -d <dir>, by way of Windows' own bsdtar.
+          set -euo pipefail
+          archive=""
+          dest="."
+          while [ $# -gt 0 ]; do
+            case "$1" in
+              -d) dest="$2"; shift 2 ;;
+              -*) shift ;;
+              *) archive="$1"; shift ;;
+            esac
+          done
+          mkdir -p "$dest"
+          exec /c/Windows/System32/tar.exe -xf "$(cygpath -w "$archive")" -C "$(cygpath -w "$dest")"
+          SHIM
+          chmod +x "$tools/unzip"
+          cygpath -w "$tools" >> "$GITHUB_PATH"
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
