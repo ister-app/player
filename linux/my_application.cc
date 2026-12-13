@@ -99,7 +99,14 @@ static void my_application_activate(GApplication* application) {
   // window. A background start skips even that — Dart shows the window later,
   // or right away when background mode turns out to be off. Either way the
   // view has to be realized, or the engine never starts rendering.
-  if (!wants_background_start(self)) {
+  //
+  // Not under gamescope: it has no second launches and no background mode,
+  // and a fullscreen window mapped *after* its first frame stayed black
+  // there until the resolution changed — nothing asks an idle Flutter view
+  // for another frame, and gamescope does not resize a window it maps.
+  if (gamescope) {
+    gtk_widget_show(GTK_WIDGET(window));
+  } else if (!wants_background_start(self)) {
     g_signal_connect_swapped(view, "first-frame", G_CALLBACK(first_frame_cb),
                              self);
   }

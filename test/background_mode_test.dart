@@ -118,6 +118,7 @@ void main() {
   late _FakePlayback playback;
   late _FakeAutostartBackend backend;
   late List<String> presenceStarts;
+  var repaints = 0;
   late HeadlessPresence presence;
 
   BackgroundModeService build() => BackgroundModeService(
@@ -126,6 +127,7 @@ void main() {
         presence: presence,
         playback: playback,
         labels: () => _labels,
+        repaint: () => repaints++,
       );
 
   setUp(() {
@@ -135,6 +137,7 @@ void main() {
     playback = _FakePlayback();
     backend = _FakeAutostartBackend();
     presenceStarts = [];
+    repaints = 0;
     presence = HeadlessPresence(
       servers: () async => ['one', 'two'],
       waitForToken: (server) async => 'token',
@@ -174,6 +177,9 @@ void main() {
 
       shell.trayOpen!();
       expect(shell.visible, isTrue);
+      // A window back from hidden draws nothing by itself (it stayed black
+      // until a resize on a Steam Deck); showing it has to ask for a frame.
+      expect(repaints, 1);
     });
 
     test('on: a video on screen is paused when the window goes away',

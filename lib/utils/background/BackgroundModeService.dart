@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:ui' show Locale, PlatformDispatcher;
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:player/l10n/app_localizations.dart';
 import 'package:player/utils/DeviceService.dart';
 import 'package:player/utils/LoggerService.dart';
@@ -29,7 +30,9 @@ class BackgroundModeService {
     HeadlessPresence? presence,
     BackgroundPlayback? playback,
     TrayLabels Function()? labels,
-  })  : _shell = shell ?? createDesktopShell(),
+    VoidCallback? repaint,
+  })  : _repaint = repaint ?? _forceFrames,
+        _shell = shell ?? createDesktopShell(),
         _autostartOverride = autostart,
         _presence = presence ?? HeadlessPresence.instance,
         _playback = playback ?? const HandlerBackgroundPlayback(),
@@ -42,6 +45,7 @@ class BackgroundModeService {
   final HeadlessPresence _presence;
   final BackgroundPlayback _playback;
   final TrayLabels Function() _labels;
+  final VoidCallback _repaint;
 
   AutostartService get _autostart =>
       _autostartOverride ?? AutostartService.instance;
@@ -93,7 +97,7 @@ class BackgroundModeService {
     }
     // A hidden start without background mode would be an app nobody can
     // find: the setting was switched off but a stale login entry remained.
-    if (startedHidden && !keepRunning.value) _shell.showWindow();
+    if (startedHidden && !keepRunning.value) showWindow();
     unawaited(_autostart.refresh());
   }
 
@@ -123,7 +127,24 @@ class BackgroundModeService {
 
   Future<bool> trayAvailable() => _shell.trayAvailable();
 
-  void showWindow() => _shell.showWindow();
+  void showWindow() {
+    _shell.showWindow();
+    _repaint();
+  }
+
+  /// A window that comes back from hidden has a fresh surface and nothing
+  /// that draws on it: the UI did not change while it was away, so Flutter
+  /// has no frame pending, and the window stayed black until a resize forced
+  /// one. Forced frames are produced even while the app counts as hidden.
+  /// Repeated, because the surface is only there once the compositor has
+  /// mapped the window, which is after `show()` returns.
+  static void _forceFrames() {
+    void frame() => SchedulerBinding.instance.scheduleForcedFrame();
+    frame();
+    for (final ms in const [100, 400, 1000]) {
+      Timer(Duration(milliseconds: ms), frame);
+    }
+  }
 
   /// Ends the app for real — the tray's and the settings page's "Quit".
   Future<void> quit() async {
