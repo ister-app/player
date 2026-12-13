@@ -95,8 +95,9 @@ class MediaPlayerHandler extends BaseAudioHandler
 
     _videoController = VideoController(
       _player,
-      configuration: const VideoControllerConfiguration(
+      configuration: VideoControllerConfiguration(
         enableHardwareAcceleration: true,
+        fitOutputToWidget: fitVideoOutputToWidget,
       ),
     );
 

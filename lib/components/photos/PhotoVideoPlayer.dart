@@ -36,7 +36,12 @@ class PhotoVideoPlayer extends StatefulWidget {
 
 class _PhotoVideoPlayerState extends State<PhotoVideoPlayer> {
   late final Player _player = Player();
-  late final VideoController _controller = VideoController(_player);
+  late final VideoController _controller = VideoController(
+    _player,
+    configuration: VideoControllerConfiguration(
+      fitOutputToWidget: fitVideoOutputToWidget,
+    ),
+  );
   StreamSubscription<bool>? _completed;
 
   @override

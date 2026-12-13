@@ -44,14 +44,18 @@ Future<void> applyMpvNetworkOptions(Player player) async {
     // without setProperty, so a static call breaks dart2js/dart2wasm even
     // though this code is unreachable there.
     final dynamic native = platform;
-    // When video falls behind the audio clock (e.g. right after unpausing on
-    // a low-end TV), the default framedrop=vo only drops frames *after*
-    // they were decoded, copied and uploaded — on the mediacodec-copy path
-    // that keeps the pipeline saturated for seconds (a visible slideshow
-    // until it catches up). Dropping at the decoder as well skips the
-    // expensive part of the pipeline and recovers within a few frames.
     await applyMpvAudioOutput(player);
-    await native.setProperty('framedrop', 'decoder+vo');
+    final framedrop = mpvFramedrop(defaultTargetPlatform);
+    if (framedrop != null) await native.setProperty('framedrop', framedrop);
+    // One by one: a libmpv that does not know a filter name must not take
+    // the rest of the setup down with it.
+    for (final option in mpvVideoQualityOptions(defaultTargetPlatform).entries) {
+      try {
+        await native.setProperty(option.key, option.value);
+      } catch (e) {
+        LoggerService().logger.w('mpv refused ${option.key}: $e');
+      }
+    }
     // media_kit turns on cache-on-disk but sets no demuxer-cache-dir, and
     // libmpv runs with config=no, under which mpv resolves no user cache
     // dir on any platform (path.c hands out NULL for everything but an
@@ -67,6 +71,59 @@ Future<void> applyMpvNetworkOptions(Player player) async {
     LoggerService().logger.w('Failed to set mpv network options: $e');
   }
 }
+
+/// mpv's `--framedrop`, or null to leave mpv's own default (`vo`) alone.
+///
+/// When video falls behind the audio clock (e.g. right after unpausing on a
+/// low-end TV), `vo` only drops frames *after* they were decoded, copied and
+/// uploaded — on Android's mediacodec-copy path that keeps the pipeline
+/// saturated for seconds (a visible slideshow until it catches up). Dropping
+/// at the decoder as well skips the expensive part and recovers within a few
+/// frames. A desktop has the headroom to simply show the late frame: there
+/// the decoder drop only turns a hiccup nobody would have seen into a
+/// visible skip.
+String? mpvFramedrop(TargetPlatform platform) =>
+    platform == TargetPlatform.android ? 'decoder+vo' : null;
+
+/// Scaling and dithering for the platforms with a GPU to spare.
+///
+/// media_kit configures every player for the weakest device it runs on:
+/// bilinear scaling, no dithering, none of the corrections. That is right
+/// for a phone or a TV box and a visible loss on a desktop, where the same
+/// mpv on its own defaults looks sharper and calmer — these *are* those
+/// defaults, spelled out because media_kit overrode them. They only do
+/// something where mpv itself scales, i.e. where the output is sized to the
+/// widget ([fitVideoOutputToWidget]) instead of to the video.
+Map<String, String> mpvVideoQualityOptions(TargetPlatform platform) {
+  const desktop = {
+    TargetPlatform.linux,
+    TargetPlatform.windows,
+    TargetPlatform.macOS,
+  };
+  if (!desktop.contains(platform)) return const {};
+  return const {
+    'scale': 'lanczos',
+    'dscale': 'hermite',
+    'dither': 'fruit',
+    'correct-downscaling': 'yes',
+    'linear-downscaling': 'yes',
+    'sigmoid-upscaling': 'yes',
+    'hdr-compute-peak': 'auto',
+  };
+}
+
+/// Whether the video output is rendered at the size of the widget showing
+/// it (`VideoControllerConfiguration.fitOutputToWidget`) rather than at the
+/// video's own size.
+///
+/// That is what puts [mpvVideoQualityOptions] to work: at the video's own
+/// size mpv never scales, and Flutter stretches or shrinks the texture with
+/// a bilinear tap — soft when a 720p file fills a large screen, shimmering
+/// when a 4K one sits in a small window. Linux only for now: the Windows and
+/// macOS outputs take the same size message but have not been tried with
+/// sizes that change while a video plays.
+bool get fitVideoOutputToWidget =>
+    !kIsWeb && defaultTargetPlatform == TargetPlatform.linux;
 
 /// mpv demuxer cache budget. media_kit applies this value to *both*
 /// demuxer-max-bytes and demuxer-max-back-bytes, so the real ceiling is
