@@ -1,0 +1,597 @@
+name: Release assets
+
+# Everything a release gets *after* it exists: the Windows zip, the macOS zip + pkg, the
+# iOS ipa (the last two also go to TestFlight) and the Pages deployment of the web build.
+#
+# These used to be jobs in front of `publish` in release.yml, and that made the whole
+# release depend on the least reliable parts of the pipeline: on 2026-12-14 no macOS
+# runner was free for fifteen minutes and five commits did not get released at all; a
+# night earlier the Pages deployment timed out and the site stayed on the old version
+# with nothing to re-run. Now the release is cut from what the Linux runner builds, and
+# each job here builds from the release *tag* and adds its asset to the release that is
+# already there — so every one of them can be repeated on its own, any number of times.
+#
+# Three ways in:
+#   - release.yml calls this right after `publish` (from_release: true);
+#   - the nightly schedule looks at the latest release and builds whatever it still
+#     lacks, which is how an asset that failed is delivered without anybody acting;
+#   - by hand, for a given tag ("missing" or "all").
+#
+# A job that fails is red, in the release run and again every night until the asset is
+# there or a newer release replaces it: a release without its ipa must not look finished
+# (v2.6.0 did, for a day).
+on:
+  workflow_call:
+    inputs:
+      tag:
+        description: The release tag to build for (vX.Y.Z)
+        type: string
+        required: true
+      platforms:
+        description: missing = only what the release lacks, all = rebuild and replace
+        type: string
+        default: missing
+      from_release:
+        description: Set by release.yml, whose own run this then is part of
+        type: boolean
+        default: false
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag (vX.Y.Z); empty = the latest release
+        type: string
+        default: ''
+      platforms:
+        description: missing = only what the release lacks, all = rebuild and replace
+        type: choice
+        default: missing
+        options: [missing, all]
+  schedule:
+    # Off the hour (GitHub delays those most) and well after the release's own slot.
+    - cron: '47 11 * * *'
+
+jobs:
+  # Decides what there is to do. Cheap, and the only job on a night with a complete release.
+  plan:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read     # gh run list
+    outputs:
+      tag: ${{ steps.plan.outputs.tag }}
+      version: ${{ steps.plan.outputs.version }}
+      windows: ${{ steps.plan.outputs.windows }}
+      macos: ${{ steps.plan.outputs.macos }}
+      ios: ${{ steps.plan.outputs.ios }}
+      pages: ${{ steps.plan.outputs.pages }}
+    steps:
+      - name: What does the release still lack?
+        id: plan
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          TAG_INPUT: ${{ inputs.tag }}
+          PLATFORMS: ${{ inputs.platforms || 'missing' }}
+          FROM_RELEASE: ${{ inputs.from_release || false }}
+        run: |
+          set -euo pipefail
+          none() {
+            for p in windows macos ios pages; do echo "$p=false" >> "$GITHUB_OUTPUT"; done
+          }
+
+          latest=$(gh release view --json tagName --jq .tagName 2>/dev/null || true)
+          tag="${TAG_INPUT:-$latest}"
+          if [ -z "$tag" ]; then
+            echo "::notice::no release yet — nothing to do."
+            none; exit 0
+          fi
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] \
+            || { echo "::error::'$tag' is not a release tag (vX.Y.Z)"; exit 1; }
+          version="${tag#v}"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+          # A release run that is still going builds these itself; building them here
+          # too would upload the same build number to TestFlight twice. The next night
+          # picks up whatever that run leaves behind.
+          if [ "$FROM_RELEASE" != true ]; then
+            busy=$(gh run list --workflow release.yml --limit 20 --json status \
+                     --jq '[.[] | select(.status != "completed")] | length')
+            if [ "$busy" -gt 0 ]; then
+              echo "::notice::a Release run is in progress — leaving $tag to it."
+              none; exit 0
+            fi
+          fi
+
+          assets=$(gh release view "$tag" --json assets --jq '.assets[].name')
+          has() { grep -qxF "$1" <<<"$assets"; }
+          decide() {  # decide <platform> <asset>...
+            local platform="$1" need=false; shift
+            if [ "$PLATFORMS" = all ]; then
+              need=true
+            else
+              for asset in "$@"; do has "$asset" || need=true; done
+            fi
+            echo "$platform=$need" >> "$GITHUB_OUTPUT"
+            [ "$need" = true ] && echo "::notice::$tag: building $platform" || true
+          }
+          decide windows "player-windows-x64-${version}.zip"
+          decide macos   "player-macos-${version}.zip" "player-macos-${version}.pkg"
+          decide ios     "player-ios-${version}.ipa"
+
+          # The site only ever serves the latest release. Flutter's web build carries
+          # its own version.json, so the deployed site says which version it is.
+          pages=false
+          if [ "$tag" = "$latest" ]; then
+            deployed=$(curl -fsS --max-time 20 https://player.ister.app/version.json | jq -r '.version // empty' || true)
+            if [ "$PLATFORMS" = all ] || [ "$deployed" != "$version" ]; then
+              pages=true
+              echo "::notice::$tag: deploying Pages (the site serves '${deployed:-nothing readable}')"
+            fi
+          fi
+          echo "pages=$pages" >> "$GITHUB_OUTPUT"
+
+  windows:
+    needs: plan
+    if: needs.plan.outputs.windows == 'true'
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 45
+    permissions:
+      contents: write   # add the zip to the release
+    env:
+      # See the same setting in workflow.yml: %LOCALAPPDATA%\Pub\Cache is the real
+      # default on Windows, and media_kit downloads libmpv into the pub cache.
+      PUB_CACHE: ${{ github.workspace }}\.pub-cache
+      TAG: ${{ needs.plan.outputs.tag }}
+      VERSION: ${{ needs.plan.outputs.version }}
+    steps:
+      # The tag is the release commit, which carries the released version in pubspec.yaml:
+      # nothing has to be stamped here, and a rebuild a week later gives the same app.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.plan.outputs.tag }}
+
+      - name: Check the tag carries the release version
+        id: version
+        shell: bash
+        run: |
+          grep -qE "^version: ${VERSION//./\\.}\+[0-9]+$" pubspec.yaml \
+            || { echo "::error::pubspec.yaml at $TAG does not say version $VERSION"; exit 1; }
+          echo "sha=$(git rev-parse --short HEAD)" >> "$GITHUB_OUTPUT"
+
+      # See the same step in workflow.yml: flutter-action needs `unzip` on a
+      # cache miss and the Windows image no longer has one.
+      - name: Make unzip available
+        shell: bash
+        run: |
+          command -v unzip >/dev/null && exit 0
+          tools="$RUNNER_TEMP/unzip-bin"
+          mkdir -p "$tools"
+          cat > "$tools/unzip" <<'SHIM'
+          #!/usr/bin/env bash
+          # unzip [-q] [-o] <archive> -d <dir>, by way of Windows' own bsdtar.
+          set -euo pipefail
+          archive=""
+          dest="."
+          while [ $# -gt 0 ]; do
+            case "$1" in
+              -d) dest="$2"; shift 2 ;;
+              -*) shift ;;
+              *) archive="$1"; shift ;;
+            esac
+          done
+          mkdir -p "$dest"
+          exec /c/Windows/System32/tar.exe -xf "$(cygpath -w "$archive")" -C "$(cygpath -w "$dest")"
+          SHIM
+          chmod +x "$tools/unzip"
+          cygpath -w "$tools" >> "$GITHUB_PATH"
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          channel: stable
+          flutter-version-file: pubspec.yaml
+          cache: true
+      - name: Cache pub dependencies
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ github.workspace }}\.pub-cache
+          # No restore-keys fallback, for the same reason as workflow.yml's build job.
+          key: pub-${{ runner.os }}-${{ hashFiles('pubspec.lock') }}
+      - run: flutter pub get
+
+      - name: Build Windows
+        run: flutter build windows --release --dart-define=GIT_COMMIT=${{ steps.version.outputs.sha }}
+
+      - name: Package the Windows build
+        shell: pwsh
+        run: Compress-Archive -Path build/windows/x64/runner/Release/* -DestinationPath "player-windows-x64-$env:VERSION.zip"
+
+      - name: Add the zip to the release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload "$TAG" "player-windows-x64-${VERSION}.zip" --clobber
+
+  macos:
+    needs: plan
+    if: needs.plan.outputs.macos == 'true'
+    runs-on: macos-26
+    timeout-minutes: 75
+    permissions:
+      contents: write   # add the zip and the pkg to the release
+    env:
+      TAG: ${{ needs.plan.outputs.tag }}
+      VERSION: ${{ needs.plan.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.plan.outputs.tag }}
+
+      - name: Check the tag carries the release version
+        id: version
+        run: |
+          grep -qE "^version: ${VERSION//./\\.}\+[0-9]+$" pubspec.yaml \
+            || { echo "::error::pubspec.yaml at $TAG does not say version $VERSION"; exit 1; }
+          echo "sha=$(git rev-parse --short HEAD)" >> "$GITHUB_OUTPUT"
+
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          channel: stable
+          flutter-version-file: pubspec.yaml
+          cache: true
+      - name: Cache pub dependencies
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.pub-cache
+          # No restore-keys fallback, for the same reason as workflow.yml's build job.
+          key: pub-${{ runner.os }}-${{ hashFiles('pubspec.lock') }}
+      - run: flutter pub get
+
+      - name: Build macOS
+        run: flutter build macos --release --dart-define=GIT_COMMIT=${{ steps.version.outputs.sha }}
+
+      - name: Package the app bundle
+        # ditto, not zip: a plain zip flattens the symlinks inside the bundled
+        # frameworks and the .app will not launch after being downloaded.
+        run: |
+          cd build/macos/Build/Products/Release
+          ditto -c -k --sequesterRsrc --keepParent "Ister player.app" \
+            "${GITHUB_WORKSPACE}/player-macos-${VERSION}.zip"
+
+      # Straight away, before the TestFlight half: whatever happens below, the zip is out.
+      - name: Add the zip to the release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload "$TAG" "player-macos-${VERSION}.zip" --clobber
+
+      # ---- TestFlight. A failure below costs the pkg, not the zip above; the job is
+      # red and the nightly run builds the pkg again. ----
+
+      - name: Install the App Store Connect API key
+        env:
+          KEY_P8: ${{ secrets.APP_STORE_CONNECT_KEY_P8 }}
+          KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+        run: |
+          mkdir -p ~/.appstoreconnect/private_keys
+          printf '%s\n' "$KEY_P8" > ~/.appstoreconnect/private_keys/"AuthKey_${KEY_ID}.p8"
+
+      # Unlike iOS, the archive is signed — ad-hoc ("-" from the pbxproj), which
+      # needs no keychain but DOES embed the sandbox + keychain entitlements the
+      # Mac App Store validator requires (an entirely unsigned archive risks
+      # ITMS-90296 "App sandbox not enabled" at validate). The export re-signs
+      # everything with Apple's cloud-managed distribution certificates via the
+      # API key, exactly like the iOS job. The flutter build above already ran
+      # pod install and generated Generated.xcconfig + DART_DEFINES, so this
+      # archives the same app.
+      - name: Build the signed pkg
+        env:
+          KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+        run: |
+          KEY="$HOME/.appstoreconnect/private_keys/AuthKey_${KEY_ID}.p8"
+
+          # The checked-in Release.entitlements deliberately lacks
+          # keychain-access-groups: it is a restricted entitlement and AMFI
+          # refuses to launch the ad-hoc signed zip built above if it carries
+          # one (RBS error 163 — shipped broken in v2.4.0). The team-signed
+          # TestFlight build does need it (Keychain access for the OIDC
+          # tokens), so swap in the TestFlight variant for the archive only.
+          cp macos/Runner/ReleaseTestFlight.entitlements macos/Runner/Release.entitlements
+
+          xcodebuild -workspace macos/Runner.xcworkspace -scheme Runner \
+            -configuration Release -destination 'generic/platform=macOS' \
+            -archivePath build/macos/archive/Runner.xcarchive archive
+
+          # `app-store-connect` needs Xcode >= 15.3; the macOS 26 image is well past that.
+          cat > "$RUNNER_TEMP/ExportOptionsMac.plist" <<'EOF'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>teamID</key><string>68TXJMQZH4</string>
+            <key>uploadSymbols</key><true/>
+          </dict>
+          </plist>
+          EOF
+
+          xcodebuild -exportArchive \
+            -archivePath build/macos/archive/Runner.xcarchive \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptionsMac.plist" \
+            -exportPath build/macos/pkg \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$KEY" \
+            -authenticationKeyID "$KEY_ID" \
+            -authenticationKeyIssuerID "$ISSUER_ID"
+
+      # Same rationale as the iOS job's check, plus the archived entitlements:
+      # the validator rejects a pkg whose app lost the sandbox or keychain group,
+      # and this log line is the only place to see what actually got signed.
+      - name: Verify libmpv is embedded and the entitlements survived
+        run: |
+          APP="build/macos/archive/Runner.xcarchive/Products/Applications/Ister player.app"
+          if [ ! -d "$APP/Contents/Frameworks/Mpv.framework" ]; then
+            echo "::error::Mpv.framework missing from $APP — media_kit fell back to its stub"
+            ls -la "$APP/Contents/Frameworks" || true
+            exit 1
+          fi
+          dwarfdump --uuid "$APP/Contents/Frameworks/Mpv.framework/Mpv"
+          codesign -d --entitlements - "$APP"
+
+      - name: Add the pkg to the release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mv build/macos/pkg/*.pkg "player-macos-${VERSION}.pkg"
+          gh release upload "$TAG" "player-macos-${VERSION}.pkg" --clobber
+
+      - name: Upload to TestFlight
+        env:
+          KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+        run: |
+          xcrun altool --validate-app -f "player-macos-${VERSION}.pkg" -t macos \
+            --apiKey "$KEY_ID" --apiIssuer "$ISSUER_ID"
+          xcrun altool --upload-app -f "player-macos-${VERSION}.pkg" -t macos \
+            --apiKey "$KEY_ID" --apiIssuer "$ISSUER_ID"
+
+  # A broken iOS build no longer holds the release back, but it is never silent either:
+  # this job has no continue-on-error, so the release run is red without an ipa and the
+  # nightly run stays red until there is one. (v2.6.0 shipped without an ipa and without
+  # a TestFlight build while the release looked green, and nobody noticed for a day.)
+  #
+  # The one thing that may still fail freely is the TestFlight upload at the bottom:
+  # that is Apple's service being reachable, not the build being correct, and the ipa is
+  # already on the release by then.
+  ios:
+    needs: plan
+    if: needs.plan.outputs.ios == 'true'
+    runs-on: macos-26
+    timeout-minutes: 75
+    permissions:
+      contents: write   # add the ipa to the release
+    env:
+      TAG: ${{ needs.plan.outputs.tag }}
+      VERSION: ${{ needs.plan.outputs.version }}
+    steps:
+      # pubspec.yaml at the tag is `<semver>+<commit count>`: CFBundleShortVersionString
+      # and CFBundleVersion. TestFlight refuses a build number it has seen for the same
+      # version; the commit count is monotonic because every release adds its own
+      # chore(release) commit.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.plan.outputs.tag }}
+
+      - name: Check the tag carries the release version
+        id: version
+        run: |
+          grep -qE "^version: ${VERSION//./\\.}\+[0-9]+$" pubspec.yaml \
+            || { echo "::error::pubspec.yaml at $TAG does not say version $VERSION"; exit 1; }
+          echo "sha=$(git rev-parse --short HEAD)" >> "$GITHUB_OUTPUT"
+
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          channel: stable
+          flutter-version-file: pubspec.yaml
+          cache: true
+      - name: Cache pub dependencies
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.pub-cache
+          # No restore-keys fallback, for the same reason as workflow.yml's build job.
+          key: pub-${{ runner.os }}-${{ hashFiles('pubspec.lock') }}
+      - run: flutter pub get
+
+      # ~/.appstoreconnect/private_keys is where altool finds the key on its own.
+      # xcodebuild does NOT look there — it needs the -authenticationKey* flags below
+      # (`flutter build ipa` cannot pass them, which is why the archive/export steps
+      # call xcodebuild directly: without the flags automatic signing has no
+      # credentials and dies on "No profiles for 'app.ister.player' were found").
+      - name: Install the App Store Connect API key
+        env:
+          KEY_P8: ${{ secrets.APP_STORE_CONNECT_KEY_P8 }}
+          KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+        run: |
+          mkdir -p ~/.appstoreconnect/private_keys
+          printf '%s\n' "$KEY_P8" > ~/.appstoreconnect/private_keys/"AuthKey_${KEY_ID}.p8"
+
+      # The archive is deliberately built UNSIGNED: signing at archive time would
+      # need an Apple Development certificate whose private key lives in a keychain,
+      # and the runner has none. (Forcing an identity on the command line does not
+      # work either: a command-line CODE_SIGN_IDENTITY cannot beat the pbxproj's
+      # sdk-qualified one, xcodebuild reads "CODE_SIGN_IDENTITY[sdk=iphoneos*]=-" as
+      # a certificate *named* 'iphoneos*]=-', and CODE_SIGN_STYLE=Manual then demands
+      # a provisioning profile even for ad-hoc.) The export step below does all the
+      # real signing via Apple's cloud-managed Apple Distribution certificate: the API
+      # key mints or fetches the certificate and the App Store profile, so no keychain,
+      # .p12 or profile ever touches the runner.
+      #
+      # But an unsigned archive means Xcode never runs ProcessProductPackaging, so
+      # Runner.entitlements never reaches the binary — and -exportArchive *preserves*
+      # the archived app's entitlements, it does not synthesise them from the pbxproj.
+      # v2.6.0 shipped an ipa with only the profile's four default keys because of
+      # that. So the archived app is ad-hoc signed by hand with the entitlements
+      # first: no keychain needed, no build setting touched (which is what keeps the
+      # SwiftPM plugin targets out of it), and the export re-signs everything properly
+      # afterwards. macOS gets the same shape for free — its pbxproj signs ad-hoc.
+      - name: Build the signed ipa
+        env:
+          KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+        run: |
+          # Generates Generated.xcconfig and the encoded DART_DEFINES so the direct
+          # xcodebuild below produces the same app `flutter build ipa` would.
+          flutter build ios --release --config-only \
+            --dart-define=GIT_COMMIT=${{ steps.version.outputs.sha }}
+
+          KEY="$HOME/.appstoreconnect/private_keys/AuthKey_${KEY_ID}.p8"
+
+          xcodebuild -workspace ios/Runner.xcworkspace -scheme Runner \
+            -configuration Release -destination 'generic/platform=iOS' \
+            -archivePath build/ios/archive/Runner.xcarchive archive \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO
+
+          # Ad-hoc sign the archived app with the entitlements, so the export below has
+          # something to carry over. Nested code first: codesign refuses a bundle whose
+          # frameworks are unsigned.
+          APP="build/ios/archive/Runner.xcarchive/Products/Applications/Runner.app"
+          find "$APP/Frameworks" -maxdepth 1 \( -name '*.framework' -o -name '*.dylib' \) \
+            -exec codesign --force --sign - {} \;
+          [ -d "$APP/PlugIns" ] && find "$APP/PlugIns" -maxdepth 1 -name '*.appex' \
+            -exec codesign --force --sign - {} \; || true
+          codesign --force --sign - --generate-entitlement-der \
+            --entitlements ios/Runner/Runner.entitlements "$APP"
+
+          # `app-store-connect` needs Xcode >= 15.3; the macOS 26 image is well past that.
+          cat > "$RUNNER_TEMP/ExportOptions.plist" <<'EOF'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>teamID</key><string>68TXJMQZH4</string>
+            <key>uploadSymbols</key><true/>
+          </dict>
+          </plist>
+          EOF
+
+          xcodebuild -exportArchive \
+            -archivePath build/ios/archive/Runner.xcarchive \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" \
+            -exportPath build/ios/ipa \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$KEY" \
+            -authenticationKeyID "$KEY_ID" \
+            -authenticationKeyIssuerID "$ISSUER_ID"
+
+      # Same check as workflow.yml's compile gate: a green build does not prove which
+      # libmpv got embedded — without the xcframework, media_kit_video silently
+      # compiles its stub sources and ships an app with sound but no picture.
+      - name: Verify libmpv is embedded
+        run: |
+          APP="build/ios/archive/Runner.xcarchive/Products/Applications/Runner.app"
+          if [ ! -d "$APP/Frameworks/Mpv.framework" ]; then
+            echo "::error::Mpv.framework missing from $APP — media_kit fell back to its stub"
+            ls -la "$APP/Frameworks" || true
+            exit 1
+          fi
+          dwarfdump --uuid "$APP/Frameworks/Mpv.framework/Mpv"
+
+      - name: Name the ipa
+        run: mv build/ios/ipa/*.ipa "player-ios-${VERSION}.ipa"
+
+      # Two ways to lose the entitlement, both silent: the ad-hoc signing above stops
+      # embedding it (then the archive is already wrong), or the CarPlay Audio
+      # capability is dropped from the app.ister.player App ID, after which automatic
+      # signing quietly hands back a profile without it and the app disappears from the
+      # CarPlay home screen. Either way the app still builds, installs and plays.
+      - name: Verify the CarPlay entitlement survived signing
+        run: |
+          rm -rf "$RUNNER_TEMP/ipacheck"
+          unzip -q "player-ios-${VERSION}.ipa" -d "$RUNNER_TEMP/ipacheck"
+          APP=$(echo "$RUNNER_TEMP/ipacheck/Payload/"*.app)
+          codesign -d --entitlements - --xml "$APP" > "$RUNNER_TEMP/ipa-entitlements.plist"
+          plutil -p "$RUNNER_TEMP/ipa-entitlements.plist"
+          if ! /usr/libexec/PlistBuddy -c 'Print :com.apple.developer.carplay-audio' \
+               "$RUNNER_TEMP/ipa-entitlements.plist" 2>/dev/null | grep -q true; then
+            echo "::error::com.apple.developer.carplay-audio missing from the signed ipa — check the capability on the App ID"
+            exit 1
+          fi
+
+      - name: Add the ipa to the release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload "$TAG" "player-ios-${VERSION}.ipa" --clobber
+
+      # Validate before uploading: the difference between a readable error in this log
+      # and a mail from Apple half an hour after the upload.
+      #
+      # The only step of this job allowed to fail: the ipa is on the release by now, so
+      # an unreachable App Store Connect costs the TestFlight build, not the ipa. Check
+      # this log when a version never turns up in TestFlight.
+      - name: Upload to TestFlight
+        continue-on-error: true
+        env:
+          KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+        run: |
+          xcrun altool --validate-app -f "player-ios-${VERSION}.ipa" -t ios \
+            --apiKey "$KEY_ID" --apiIssuer "$ISSUER_ID"
+          xcrun altool --upload-app -f "player-ios-${VERSION}.ipa" -t ios \
+            --apiKey "$KEY_ID" --apiIssuer "$ISSUER_ID"
+
+  # Deploys the released web build to GitHub Pages, served at https://player.ister.app
+  # (the custom domain is configured in the repo's Pages settings; DNS points
+  # player.ister.app at GitHub Pages). The site comes from the release's own web
+  # tarball, so it only ever serves a build that actually made it out as a release —
+  # and so this job needs nothing from the run that built it.
+  pages:
+    needs: plan
+    if: needs.plan.outputs.pages == 'true'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    permissions:
+      contents: read    # download the web tarball from the release
+      pages: write      # deploy to Pages
+      id-token: write   # verify the deployment's origin
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url || steps.redeployment.outputs.page_url }}
+    steps:
+      # Creates the Pages site on first run, so no manual "enable Pages" step is needed.
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+        with:
+          enablement: true
+
+      - name: Fetch the released web build
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ needs.plan.outputs.tag }}
+          VERSION: ${{ needs.plan.outputs.version }}
+        run: |
+          gh release download "$TAG" --pattern "player-web-${VERSION}.tar.gz"
+          mkdir site
+          tar -xzf "player-web-${VERSION}.tar.gz" -C site
+
+      # A single-page app: any deep link (e.g. /server/foo/...) must serve the app shell.
+      # GitHub Pages serves 404.html for unknown paths, so the shell doubles as the 404 page.
+      - name: Add the SPA 404 fallback
+        run: cp site/index.html site/404.html
+
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: site
+
+      # Pages sometimes never reports a deployment as finished (2026-12-13: ten minutes
+      # of "Getting Pages deployment status", then a timeout). A second request for the
+      # same artifact goes through.
+      - id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+      - id: redeployment
+        if: steps.deployment.outcome == 'failure'
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

@@ -1,0 +1,22 @@
+# The workflows pin every action by commit sha and every runner image by version, so
+# that the environment only changes in a commit of its own — not underneath a feature
+# commit, where a broken action or image looks like a broken change (2026-12-13: the
+# Windows image lost `unzip` in the middle of a Flutter upgrade).
+#
+# Dependabot is what keeps those pins moving: one grouped pull request a week, which
+# runs the whole pipeline before anything is merged. It rewrites the sha and the
+# version comment behind it.
+#
+# The runner images (`runs-on:`) and the flatpak container tag are not something
+# Dependabot can see; bump those by hand, each in its own commit.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: ci
+    groups:
+      actions:
+        patterns: ['*']

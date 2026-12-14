@@ -19,7 +19,7 @@ jobs:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-26.04
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
       - name: Check the subjects against the convention
@@ -44,14 +44,14 @@ jobs:
     if: ${{ github.event_name == 'pull_request' || !startsWith(github.event.head_commit.message, 'chore(release):') }}
     runs-on: ubuntu-26.04
     steps:
-      - uses: actions/checkout@v7
-      - uses: subosito/flutter-action@v2
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
         with:
           channel: stable
           flutter-version-file: pubspec.yaml
           cache: true
       - name: Cache pub dependencies
-        uses: actions/cache@v6
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.pub-cache
           key: pub-${{ runner.os }}-${{ hashFiles('pubspec.lock') }}
@@ -65,8 +65,8 @@ jobs:
     runs-on: ubuntu-26.04
 
     steps:
-      - uses: actions/checkout@v7
-      - uses: subosito/flutter-action@v2
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
         with:
           channel: stable
           flutter-version-file: pubspec.yaml
@@ -74,14 +74,14 @@ jobs:
           cache: true
 
       - name: Cache pub dependencies
-        uses: actions/cache@v6
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.pub-cache
           # No restore-keys fallback: a cache from an older pubspec.lock can hold the
           # git-dependency mirrors without a newly pinned commit, and pub's mid-resolution
           # fetch then drops their transitive deps and corrupts package_graph.json.
           key: pub-${{ runner.os }}-${{ hashFiles('pubspec.lock') }}
-      - uses: actions/setup-java@v6
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           java-version: 21
           distribution: 'zulu' # Alternative distribution options are available
@@ -113,34 +113,12 @@ jobs:
         run: flutter pub get
 
       - name: Run tests
-        # Normally ~5 min. A hang (2026-11-20: 3h50m, no log) must fail with
-        # a log that names the test, so: a timeout and one line per test.
-        # A hang used to leave nothing to debug: on 2026-12-13/14 the run twice
-        # stopped after 1314 of 1315 tests, in media_player_handler_local_url_test
-        # right after its second `open`, with the test's own 30 s timeout never
-        # firing (so the isolate is blocked in native code). Not the audio output:
-        # ISTER_MPV_AO=null hung the same way. Hence the watchdog: after 12
-        # minutes it prints the native stacks of whatever test process is left.
-        timeout-minutes: 20
-        run: |
-          flutter test -r expanded &
-          pid=$!
-          (
-            for _ in $(seq 144); do
-              sleep 5
-              kill -0 "$pid" 2>/dev/null || exit 0
-            done
-            echo "::error::flutter test still running after 12 minutes, native stacks follow"
-            for p in $(pgrep flutter_tester); do
-              echo "--- flutter_tester $p: $(tr '\0' ' ' < "/proc/$p/cmdline" | cut -c1-300)"
-              sudo gdb -p "$p" -batch -ex "set pagination off" -ex "thread apply all bt 25" 2>&1 | tail -n 600
-            done
-            pkill flutter_tester || true
-            kill "$pid" 2>/dev/null || true
-          ) &
-          rc=0
-          wait "$pid" || rc=$?
-          exit "$rc"
+        # ci/run-unit-tests.sh keeps the tests that load libmpv apart from the rest and
+        # runs both under a watchdog: a test process that blocks in native code gets its
+        # stacks printed and is killed, and only such a hang earns the libmpv group a
+        # second run. Normally ~5 min; the limit is for the watchdog itself failing.
+        timeout-minutes: 30
+        run: ci/run-unit-tests.sh
 
       - name: Build Linux
         run: flutter build linux --release
@@ -152,19 +130,19 @@ jobs:
         run: flutter build web --release --wasm --no-web-resources-cdn
 
       - name: Upload Web Build
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: web-build
           path: build/web/
 
       - name: Upload Linux Build
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: linux-build
           path: build/linux/x64/release/bundle/
 
       - name: Upload Android Build
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: android-apk
           path: build/app/outputs/flutter-apk/app-release.apk
@@ -176,7 +154,8 @@ jobs:
   build-windows:
     name: Build Windows
     if: ${{ github.event_name == 'pull_request' || !startsWith(github.event.head_commit.message, 'chore(release):') }}
-    runs-on: windows-latest
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 45
     env:
       # Dart's default cache on Windows is %LOCALAPPDATA%\Pub\Cache, which the cache
       # step below would never see. It matters more here than elsewhere: media_kit's
@@ -184,7 +163,7 @@ jobs:
       # time, so a cache miss also re-downloads that.
       PUB_CACHE: ${{ github.workspace }}\.pub-cache
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       # flutter-action unpacks the SDK with `unzip` when its cache misses (every
       # Flutter bump), and windows-latest stopped having one: the 3.50.3 bump
       # died in its setup.sh with "unzip: command not found". Windows' own tar
@@ -214,13 +193,13 @@ jobs:
           SHIM
           chmod +x "$tools/unzip"
           cygpath -w "$tools" >> "$GITHUB_PATH"
-      - uses: subosito/flutter-action@v2
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
         with:
           channel: stable
           flutter-version-file: pubspec.yaml
           cache: true
       - name: Cache pub dependencies
-        uses: actions/cache@v6
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ github.workspace }}\.pub-cache
           # No restore-keys fallback, for the same reason as the Linux job above.
@@ -232,16 +211,17 @@ jobs:
   build-macos:
     name: Build macOS
     if: ${{ github.event_name == 'pull_request' || !startsWith(github.event.head_commit.message, 'chore(release):') }}
-    runs-on: macos-latest
+    runs-on: macos-26
+    timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v7
-      - uses: subosito/flutter-action@v2
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
         with:
           channel: stable
           flutter-version-file: pubspec.yaml
           cache: true
       - name: Cache pub dependencies
-        uses: actions/cache@v6
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.pub-cache
           # No restore-keys fallback, for the same reason as the Linux job above.
@@ -258,16 +238,17 @@ jobs:
   build-ios:
     name: Build iOS
     if: ${{ github.event_name == 'pull_request' || !startsWith(github.event.head_commit.message, 'chore(release):') }}
-    runs-on: macos-latest
+    runs-on: macos-26
+    timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v7
-      - uses: subosito/flutter-action@v2
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
         with:
           channel: stable
           flutter-version-file: pubspec.yaml
           cache: true
       - name: Cache pub dependencies
-        uses: actions/cache@v6
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.pub-cache
           # No restore-keys fallback, for the same reason as the Linux job above.
@@ -300,7 +281,7 @@ jobs:
     # said nothing about this job), and the schema preflight below now removes the
     # main source of expected-but-confusing failures.
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           path: player
 
@@ -310,13 +291,13 @@ jobs:
       - name: Read the e2e pins
         run: grep -E '^[A-Z_]+=' player/ci/e2e-pins.env >> "$GITHUB_ENV"
 
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: ister-app/chart
           ref: ${{ env.CHART_REF }}
           path: chart
 
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: ister-app/testdata
           ref: ${{ env.TESTDATA_REF }}
@@ -340,7 +321,7 @@ jobs:
 
       # Same cache key scheme as the chart repo's CI, so both share the fixtures.
       - name: Restore media fixtures
-        uses: actions/cache@v6
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
             testdata/node1/disk1
@@ -350,14 +331,14 @@ jobs:
       - name: Trim testdata to what the cluster mounts
         run: rm -rf testdata/node2 testdata/node1/disk2
 
-      - uses: subosito/flutter-action@v2
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
         with:
           channel: stable
           flutter-version-file: player/pubspec.yaml
           cache: true
 
       - name: Cache pub dependencies
-        uses: actions/cache@v6
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.pub-cache
           # No restore-keys fallback: see the pub cache step in the build job.
@@ -372,10 +353,10 @@ jobs:
           sudo apt-get -o Acquire::Retries=3 update
           sudo -E apt-get -o Acquire::Retries=3 install -y ffmpeg zip curl git unzip xz-utils libglu1-mesa clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev libstdc++-12-dev libmpv-dev mpv libsecret-1-0 libsecret-1-dev libjsoncpp26 libjsoncpp-dev xvfb dbus-x11 pulseaudio pipewire gdb imagemagick x11-utils
 
-      - uses: azure/setup-helm@v5
+      - uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
 
       - name: Install kind
-        uses: helm/kind-action@v1
+        uses: helm/kind-action@ef37e7f390d99f746eb8b610417061a60e82a6cc # v1.14.0
         with:
           install_only: true
 
@@ -530,7 +511,7 @@ jobs:
 
       - name: Upload hang dumps and failed-file logs
         if: always() && steps.chart-e2e.outputs.supported == 'true'
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: e2e-hang
           path: ${{ runner.temp }}/e2e-hang
@@ -596,7 +577,7 @@ jobs:
 
       - name: Upload full pod logs
         if: failure() && steps.chart-e2e.outputs.supported == 'true'
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: e2e-pod-logs
           path: ${{ runner.temp }}/e2e-pod-logs
@@ -611,10 +592,10 @@ jobs:
       image: ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08
       options: --privileged
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Download Linux build
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: linux-build
           path: build/linux/x64/release/bundle
@@ -638,7 +619,7 @@ jobs:
           flatpak list --runtime --columns=ref | head -20
 
       - name: Build Flatpak
-        uses: flatpak/flatpak-github-actions/flatpak-builder@v6
+        uses: flatpak/flatpak-github-actions/flatpak-builder@79327416609af08178ad73b352877e51450790b3 # v6.8
         with:
           manifest-path: app.ister.Player.yaml
           bundle: app.ister.Player.flatpak
@@ -652,23 +633,23 @@ jobs:
       contents: read
       packages: write
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Download Web build
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: web-build
           path: build/web
 
       - name: Log in to GitHub Container Registry
-        uses: docker/login-action@v4
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Build and push Docker image
-        uses: docker/build-push-action@v7
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: .
           push: true

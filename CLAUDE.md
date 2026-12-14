@@ -16,6 +16,9 @@ dart run build_runner watch
 
 # Run tests (single file: flutter test test/widget_test.dart)
 flutter test
+# CI runs them through ci/run-unit-tests.sh instead: the files that call
+# MediaKit.ensureInitialized() (real libmpv) as a group of their own, both groups under a
+# watchdog that gdb-dumps and kills a test process stuck in native code. Works locally too.
 # `flutter test` compiles nativeapi's C++ through a Dart build hook, which looks `clang` up on
 # PATH and resolves symlinks: with ccache's compiler links first on PATH (Fedora:
 # /usr/lib64/ccache) it ends up running `ccache -fPIC …` and fails with "Building native assets
@@ -37,10 +40,10 @@ flutter build web --release
 # Windows, macOS and iOS cannot be cross-built from Linux (MSVC resp. Xcode); CI builds these.
 flutter build windows --release
 flutter build macos --release
-# iOS: workflow.yml compiles unsigned as a gate (--no-codesign); release.yml builds a signed
-# .ipa (App Store Connect API key in secrets, DEVELOPMENT_TEAM in the pbxproj) and uploads it
-# to TestFlight. Local builds need a signing team (see README). macOS gets the same TestFlight
-# treatment in release.yml (ad-hoc archive, cloud-signed .pkg via -exportArchive, altool -t
+# iOS: workflow.yml compiles unsigned as a gate (--no-codesign); release-assets.yml builds a
+# signed .ipa (App Store Connect API key in secrets, DEVELOPMENT_TEAM in the pbxproj) and
+# uploads it to TestFlight. Local builds need a signing team (see README). macOS gets the same
+# TestFlight treatment there (ad-hoc archive, cloud-signed .pkg via -exportArchive, altool -t
 # macos) on top of the ad-hoc zip it always shipped.
 flutter build ios --release
 
@@ -62,6 +65,17 @@ Do not remove the `analyzer.exclude` entries in `analysis_options.yaml` — with
 ## Commits and releases
 
 Commit subjects must follow [Conventional Commits](https://www.conventionalcommits.org/) (see `CONTRIBUTING.md`); a `commit-lint` job enforces it, and the nightly release workflow derives the version bump and release notes from the subjects. `feat` → minor, `fix`/`perf`/`refactor`/`test`/`docs`/`build`/`ci`/`chore` → patch, `!` or a `BREAKING CHANGE:` body → major. Never hand-edit `version` in `pubspec.yaml` — the release workflow writes it (`<semver>+<commit count>`).
+
+`release.yml` cuts the release from what the Linux runner builds (web, apk, flatpak, docs) and
+every step of its `publish` job can be repeated. Windows, macOS, iOS and the Pages deployment
+come **after** the release exists, from `release-assets.yml`: each job checks out the release
+tag, builds, and adds its asset with `gh release upload --clobber`. That workflow also runs
+nightly and by hand (`gh workflow run release-assets.yml -f tag=vX.Y.Z -f platforms=all`) and
+builds whatever the latest release still lacks, so a failed platform build is delivered later
+without anybody acting — and stays red until it is. `ci-retry.yml` re-runs a failed run once
+when every failed step is infrastructure (its allow-list of step names is the definition; a
+new set-up step that can fail on the network belongs on it). Actions are pinned by commit sha
+and runner images by version; Dependabot proposes the action bumps weekly.
 
 ## Integration tests and e2e pins
 
@@ -138,9 +152,9 @@ parallel tarball pin that must be kept in sync but is effectively dead code, and
 `system("make")` swallows failures. A green macOS build therefore proves nothing about which
 libmpv got embedded: after a bump, check the `LC_UUID` of `Mpv.framework` inside the released
 `player-macos-*.zip` against the new libmpv release asset (this exact miss shipped v1.17.2 with
-the old crashing mpv). The release workflow's macOS TestFlight steps print exactly that
-`dwarfdump --uuid` (plus the signed entitlements) for the archived app, so the release run log
-is the place to read it off.
+the old crashing mpv). The macOS TestFlight steps in `release-assets.yml` print exactly that
+`dwarfdump --uuid` (plus the signed entitlements) for the archived app, so the `assets / macos`
+job log of the release run is the place to read it off.
 
 Platform notes that bit before:
 
