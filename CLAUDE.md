@@ -17,8 +17,10 @@ dart run build_runner watch
 # Run tests (single file: flutter test test/widget_test.dart)
 flutter test
 # CI runs them through ci/run-unit-tests.sh instead: the files that call
-# MediaKit.ensureInitialized() (real libmpv) as a group of their own, both groups under a
-# watchdog that gdb-dumps and kills a test process stuck in native code. Works locally too.
+# MediaKit.ensureInitialized() (real libmpv) as a group of their own, with a PipeWire daemon
+# started when none runs (without one mpv >= 0.41 hangs in ao_pipewire while enumerating
+# audio devices — no `ao` setting avoids that), both groups under a watchdog that gdb-dumps
+# and kills a test process stuck in native code. Works locally too.
 # `flutter test` compiles nativeapi's C++ through a Dart build hook, which looks `clang` up on
 # PATH and resolves symlinks: with ccache's compiler links first on PATH (Fedora:
 # /usr/lib64/ccache) it ends up running `ccache -fPIC …` and fails with "Building native assets

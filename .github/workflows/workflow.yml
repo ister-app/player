@@ -101,10 +101,10 @@ jobs:
         run: flutter pub get
 
       - name: Run tests
-        # ci/run-unit-tests.sh keeps the tests that load libmpv apart from the rest and
-        # runs both under a watchdog: a test process that blocks in native code gets its
-        # stacks printed and is killed, and only such a hang earns the libmpv group a
-        # second run. Normally ~5 min; the limit is for the watchdog itself failing.
+        # ci/run-unit-tests.sh keeps the tests that load libmpv apart from the rest, gives
+        # them the PipeWire daemon mpv's audio enumeration needs, and runs both groups
+        # under a watchdog: a test process that blocks in native code gets its stacks
+        # printed and is killed. Normally ~5 min; the limit is for the watchdog failing.
         timeout-minutes: 30
         run: ci/run-unit-tests.sh
 

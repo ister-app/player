@@ -10,31 +10,29 @@
 #           nothing to debug (2026-11-20: 3h50m; 2026-12-13/14: twice at test 1314 of
 #           1315, right after a second `open`).
 #
-# The cause of those hangs is known (caught by mpv-hang-hunt.yml, 2026-12-14): media_kit
+# The groups are told apart by that one call, read from the sources on every run: there
+# is no list or tag to keep in step with the code.
+#
+# Both groups run under a watchdog. A test process (`flutter_tester`, one per file)
+# older than $TEST_PROCESS_LIMIT seconds gets its native stacks printed with gdb and is
+# killed, which fails that file and lets the rest of the run finish: a hang costs
+# minutes and leaves the stacks, instead of the step's whole time limit and nothing.
+#
+# The cause of those hangs is known (caught by repeating the mpv group on the runner
+# under this watchdog, 2026-12-14): media_kit
 # observes `audio-device-list`, for which mpv >= 0.41 asks every audio output driver for
 # its devices, and ao_pipewire against a *missing* PipeWire daemon leaves
 # pw_thread_loop_stop() joining a thread that never exits. The mpv core sits in that
 # join and the Dart isolate behind it in the next libmpv call. No `ao` setting avoids it
 # (the enumeration ignores the option); a daemon that merely exists does. So when
 # PipeWire is installed and no daemon answers, one is started for the run — the same
-# cure the integration tests got on 2026-10-06. The watchdog stays for the next cause.
-#
-# The groups are told apart by that one call, read from the sources on every run: there
-# is no list or tag to keep in step with the code.
-#
-# Both groups run under a watchdog. A test process (`flutter_tester`, one per file)
-# older than $TEST_PROCESS_LIMIT seconds gets its native stacks printed with gdb and is
-# killed, which fails that file and lets the rest of the run finish. Only for the mpv
-# group, and only when the watchdog had to kill something, the group gets a second run:
-# a native hang is not a verdict on the code under test, a failing assertion is — and
-# that is never retried.
+# cure the integration tests got on 2026-10-06. With it, 120 runs of the mpv group on
+# the runner passed where 4 of 4 shards had hung within 8. The watchdog stays for the
+# next cause.
 #
 # Usage: ci/run-unit-tests.sh            (from the repository root)
 #   TEST_PROCESS_LIMIT=300   seconds one test file may take
 #   TEST_GROUPS="plain mpv"  which groups to run
-#   MPV_RETRY=1              0 = no second run; a hang then exits with 86, which is how
-#                            the hang hunt (mpv-hang-hunt.yml) tells "caught one" from
-#                            a failing test
 #   DEBUGINFOD_URLS          when set, gdb fetches debug symbols for the stacks
 set -uo pipefail
 
@@ -42,7 +40,6 @@ cd "$(dirname "$0")/.."
 
 limit="${TEST_PROCESS_LIMIT:-300}"
 groups="${TEST_GROUPS:-plain mpv}"
-mpv_retry="${MPV_RETRY:-1}"
 
 # ccache's compiler links make the nativeapi build hook run `ccache -fPIC …` (see
 # CLAUDE.md); harmless to drop where there is no ccache.
@@ -145,17 +142,10 @@ if [[ " $groups " == *" plain "* ]] && [ "${#plain_files[@]}" -gt 0 ]; then
 fi
 
 if [[ " $groups " == *" mpv "* ]] && [ "${#mpv_files[@]}" -gt 0 ]; then
-  mpv_status=0
-  run_group mpv "${mpv_files[@]}" || mpv_status=$?
-  if [ "$mpv_status" -ne 0 ] && [ -s "$killed_flag" ] && [ "$mpv_retry" = 0 ]; then
-    exit 86
+  run_group mpv "${mpv_files[@]}" || status=$?
+  if [ -s "$killed_flag" ]; then
+    echo "::error::a test process hung inside libmpv for more than ${limit}s — see the stacks above"
   fi
-  if [ "$mpv_status" -ne 0 ] && [ -s "$killed_flag" ]; then
-    echo "::warning::a test process hung inside libmpv and was killed — running the mpv group once more"
-    mpv_status=0
-    run_group "mpv, second run" "${mpv_files[@]}" || mpv_status=$?
-  fi
-  [ "$mpv_status" -eq 0 ] || status=$mpv_status
 fi
 
 exit "$status"
