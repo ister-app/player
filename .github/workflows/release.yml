@@ -240,11 +240,8 @@ jobs:
           distribution: 'zulu'
 
       - name: Install dependencies from Apt
-        run: |
-          sudo apt update -y
-          sudo apt install -y curl git unzip xz-utils zip libglu1-mesa clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev libstdc++-12-dev
-          sudo apt install -y libmpv-dev mpv                                     # media_kit
-          sudo apt install -y libsecret-1-0 libsecret-1-dev libjsoncpp26 libjsoncpp-dev  # OIDC
+        timeout-minutes: 30
+        uses: ./.github/actions/apt-install
 
       - run: flutter pub get
 
@@ -408,9 +405,10 @@ jobs:
           key: pub-${{ runner.os }}-${{ hashFiles('player/pubspec.lock') }}
 
       - name: Install dependencies from Apt
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y ffmpeg zip curl git unzip xz-utils libglu1-mesa clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev libstdc++-12-dev libmpv-dev mpv libsecret-1-0 libsecret-1-dev libjsoncpp26 libjsoncpp-dev xvfb dbus-x11 pulseaudio pipewire imagemagick
+        timeout-minutes: 30
+        uses: ./player/.github/actions/apt-install
+        with:
+          extra: ffmpeg xvfb dbus-x11 pulseaudio pipewire imagemagick
 
       - uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
 

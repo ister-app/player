@@ -1,0 +1,37 @@
+name: Install the Linux build packages
+description: >-
+  Installs what a Flutter Linux build of the player needs (GTK toolchain, libmpv for
+  media_kit, libsecret and jsoncpp for OIDC) plus whatever a job asks for on top, from
+  a mirror that answers.
+inputs:
+  extra:
+    description: Additional packages, space separated
+    default: ''
+runs:
+  using: composite
+  steps:
+    # One place for the two lessons every apt step here had to learn separately:
+    #
+    # - No `apt upgrade` of the whole runner image: it is not needed for the build.
+    # - The runner's own mirror (us-east-2.ec2.archive.ubuntu.com) crawled at ~50 kB/s on
+    #   2026-11-19/20 and a step sat there for an hour, twice, while a job that drew the
+    #   Azure mirror fetched the same set in minutes. So the Azure mirror goes first, the
+    #   main archive is the fallback, and a failed fetch is retried.
+    #
+    # Give the calling step a `timeout-minutes`: a mirror that stalls should fail the job
+    # (ci-retry.yml then re-runs it), not block it.
+    - shell: bash
+      env:
+        DEBIAN_FRONTEND: noninteractive
+        EXTRA: ${{ inputs.extra }}
+      run: |
+        printf 'http://azure.archive.ubuntu.com/ubuntu/\tpriority:1\nhttp://archive.ubuntu.com/ubuntu/\tpriority:2\n' | sudo tee /etc/apt/apt-mirrors.txt
+        sudo apt-get -o Acquire::Retries=3 update
+        # The Flutter Linux desktop set (https://docs.flutter.dev/get-started/install/linux/desktop),
+        # mpv for media_kit, libsecret + jsoncpp for OIDC.
+        # shellcheck disable=SC2086  # EXTRA is a word list on purpose
+        sudo -E apt-get -o Acquire::Retries=3 install -y \
+          curl git unzip xz-utils zip libglu1-mesa clang cmake ninja-build pkg-config \
+          libgtk-3-dev liblzma-dev libstdc++-12-dev \
+          libmpv-dev mpv libsecret-1-0 libsecret-1-dev libjsoncpp26 libjsoncpp-dev \
+          $EXTRA

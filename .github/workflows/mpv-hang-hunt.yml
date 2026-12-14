@@ -42,17 +42,14 @@ jobs:
       # The same packages as workflow.yml's build job: the hang has to meet the same libmpv.
       - name: Install dependencies from Apt
         timeout-minutes: 30
-        env:
-          DEBIAN_FRONTEND: noninteractive
-        run: |
-          printf 'http://azure.archive.ubuntu.com/ubuntu/\tpriority:1\nhttp://archive.ubuntu.com/ubuntu/\tpriority:2\n' | sudo tee /etc/apt/apt-mirrors.txt
-          sudo apt-get -o Acquire::Retries=3 update
-          sudo -E apt-get -o Acquire::Retries=3 install -y curl git unzip xz-utils zip libglu1-mesa clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev libstdc++-12-dev \
-            libmpv-dev mpv libsecret-1-0 libsecret-1-dev libjsoncpp26 libjsoncpp-dev gdb
-          mpv --version | head -n 1
+        uses: ./.github/actions/apt-install
+        with:
+          extra: gdb
 
       - name: Install dependencies
-        run: flutter pub get
+        run: |
+          mpv --version | head -n 1
+          flutter pub get
 
       - name: Repeat the libmpv tests until one hangs
         env:
