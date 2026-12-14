@@ -115,8 +115,12 @@ jobs:
       - name: Run tests
         # Normally ~5 min. A hang (2026-11-20: 3h50m, no log) must fail with
         # a log that names the test, so: a timeout and one line per test.
+        # ISTER_MPV_AO=null: the handler tests open real mpv players, and on
+        # this runner (mpv 0.41, libpipewire, no daemon) a second `open` can
+        # wedge the mpv core in the audio output (2026-12-13: stuck after
+        # 1314 of 1315 tests). No test listens, so no output at all.
         timeout-minutes: 20
-        run: flutter test -r expanded
+        run: flutter test -r expanded --dart-define=ISTER_MPV_AO=null
 
       - name: Build Linux
         run: flutter build linux --release
