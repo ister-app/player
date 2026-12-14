@@ -10,6 +10,15 @@
 #           nothing to debug (2026-11-20: 3h50m; 2026-12-13/14: twice at test 1314 of
 #           1315, right after a second `open`).
 #
+# The cause of those hangs is known (caught by mpv-hang-hunt.yml, 2026-12-14): media_kit
+# observes `audio-device-list`, for which mpv >= 0.41 asks every audio output driver for
+# its devices, and ao_pipewire against a *missing* PipeWire daemon leaves
+# pw_thread_loop_stop() joining a thread that never exits. The mpv core sits in that
+# join and the Dart isolate behind it in the next libmpv call. No `ao` setting avoids it
+# (the enumeration ignores the option); a daemon that merely exists does. So when
+# PipeWire is installed and no daemon answers, one is started for the run — the same
+# cure the integration tests got on 2026-10-06. The watchdog stays for the next cause.
+#
 # The groups are told apart by that one call, read from the sources on every run: there
 # is no list or tag to keep in step with the code.
 #
@@ -47,7 +56,39 @@ mapfile -t plain_files < <(comm -23 <(printf '%s\n' "${all_files[@]}") <(printf 
 echo "unit tests: ${#plain_files[@]} files without libmpv, ${#mpv_files[@]} with"
 
 killed_flag=$(mktemp)
-trap 'rm -f "$killed_flag"' EXIT
+pipewire_pid=""
+own_runtime_dir=""
+cleanup() {
+  [ -z "$pipewire_pid" ] || kill "$pipewire_pid" 2>/dev/null || true
+  [ -z "$own_runtime_dir" ] || rm -rf "$own_runtime_dir"
+  rm -f "$killed_flag"
+}
+trap cleanup EXIT
+
+# A hosted runner has no session: no XDG_RUNTIME_DIR, no PipeWire daemon. A developer
+# machine has both, and is left alone.
+if [ -z "${XDG_RUNTIME_DIR:-}" ] || [ ! -d "$XDG_RUNTIME_DIR" ]; then
+  own_runtime_dir=$(mktemp -d)
+  chmod 700 "$own_runtime_dir"
+  export XDG_RUNTIME_DIR="$own_runtime_dir"
+fi
+if [ -S "$XDG_RUNTIME_DIR/${PIPEWIRE_REMOTE:-pipewire-0}" ]; then
+  echo "PipeWire daemon found"
+elif command -v pipewire >/dev/null; then
+  pipewire >/dev/null 2>&1 &
+  pipewire_pid=$!
+  for _ in $(seq 50); do
+    [ -S "$XDG_RUNTIME_DIR/pipewire-0" ] && break
+    sleep 0.1
+  done
+  if [ -S "$XDG_RUNTIME_DIR/pipewire-0" ]; then
+    echo "started a PipeWire daemon for the libmpv tests (pid $pipewire_pid)"
+  else
+    echo "::warning::could not start a PipeWire daemon — the libmpv tests may hang in ao_pipewire"
+  fi
+else
+  echo "::warning::no PipeWire daemon and none installed — the libmpv tests may hang in ao_pipewire"
+fi
 
 gdb_cmd=()
 if command -v gdb >/dev/null; then

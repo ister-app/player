@@ -44,7 +44,8 @@ jobs:
         timeout-minutes: 30
         uses: ./.github/actions/apt-install
         with:
-          extra: gdb
+          # pipewire: ci/run-unit-tests.sh starts a daemon for the libmpv tests.
+          extra: gdb pipewire
 
       - name: Install dependencies
         run: |
