@@ -77,11 +77,31 @@ jobs:
             fi
           fi
 
-          ok=$(gh run list --branch main --commit "$sha" --workflow workflow.yml \
-                 --json status,conclusion \
-                 --jq '[.[] | select(.status == "completed" and .conclusion == "success")] | length')
-          if [ "$ok" -eq 0 ]; then
-            echo "::notice::Build and Test has no successful completed run for $sha — not releasing."
+          # Green means: a completed Build and Test run for this commit in which every
+          # job succeeded — with one exception. The three compile-only gates (Windows,
+          # macOS, iOS) may be missing when they never got a runner: no step ran, so the
+          # run says nothing about the code, and holding the release back for GitHub's
+          # macOS capacity is what cost the releases of 2026-12-14. A gate that did run
+          # and failed still blocks. The platform itself is built after the release, by
+          # release-assets.yml, and is red there if it really is broken.
+          verdict=""
+          for run in $(gh run list --branch main --commit "$sha" --workflow workflow.yml \
+                         --json databaseId,status --jq '.[] | select(.status == "completed") | .databaseId'); do
+            jobs=$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$run/jobs?filter=latest&per_page=100" --jq '.jobs[]' | jq -s .)
+            blocking=$(jq -r '[.[]
+              | select(.conclusion != "success" and .conclusion != "skipped")
+              | select(((.name | test("^Build (Windows|macOS|iOS)$")) and .conclusion == "cancelled" and ((.steps // []) | length) == 0) | not)
+              | .name] | join(", ")' <<<"$jobs")
+            never_ran=$(jq -r '[.[] | select(.conclusion == "cancelled" and ((.steps // []) | length) == 0) | .name] | join(", ")' <<<"$jobs")
+            if [ -z "$blocking" ]; then
+              verdict=green
+              [ -z "$never_ran" ] || echo "::warning::run $run: $never_ran never got a runner — releasing without that compile gate."
+              break
+            fi
+            echo "run $run is not green: $blocking"
+          done
+          if [ "$verdict" != green ]; then
+            echo "::notice::Build and Test has no green completed run for $sha — not releasing."
             exit 0
           fi
 

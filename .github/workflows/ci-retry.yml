@@ -7,7 +7,9 @@ name: Retry infrastructure failures
 # Those used to look exactly like a real failure: red, and waiting for somebody to press
 # "re-run". Over two weeks in December 2026 that was most of the red on main. A failing
 # test, analyzer finding or build is never retried here: the step has to be on the list
-# below, and a run is only ever retried once.
+# below, and a run is only ever retried once — or up to three times in all when the only
+# thing wrong is that no runner picked a job up, which no amount of waiting inside the
+# run can fix and a later attempt usually does.
 on:
   workflow_run:
     workflows: [Build and Test, Release, Release assets]
@@ -21,7 +23,7 @@ jobs:
   retry:
     if: >-
       github.event.workflow_run.conclusion == 'failure' &&
-      github.event.workflow_run.run_attempt == 1
+      github.event.workflow_run.run_attempt <= 3
     runs-on: ubuntu-26.04
     timeout-minutes: 5
     steps:
@@ -30,6 +32,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
           RUN_ID: ${{ github.event.workflow_run.id }}
+          ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
         run: |
           set -euo pipefail
           # Step names that are infrastructure, in any of the watched workflows: runner
@@ -52,6 +55,7 @@ jobs:
           [ -n "$jobs" ] || { echo "no failed job found — nothing to retry."; exit 0; }
 
           retry=true
+          only_unstarted=true
           while IFS= read -r job; do
             name=$(jq -r .name <<<"$job")
             mapfile -t steps < <(jq -r '.steps[]' <<<"$job")
@@ -61,6 +65,7 @@ jobs:
               continue
             fi
             for step in "${steps[@]}"; do
+              only_unstarted=false
               if grep -qE "$pattern" <<<"$step"; then
                 echo "infra:   $name — $step"
               else
@@ -70,8 +75,17 @@ jobs:
             done
           done <<<"$jobs"
 
+          if [ "$retry" = true ] && [ "$ATTEMPT" -gt 1 ] && [ "$only_unstarted" != true ]; then
+            echo "::notice::attempt $ATTEMPT failed on infrastructure again — leaving it."
+            exit 0
+          fi
+          if [ "$retry" = true ] && [ "$ATTEMPT" -ge 3 ]; then
+            echo "::notice::three attempts and still no runner — leaving it."
+            exit 0
+          fi
+
           if [ "$retry" = true ]; then
-            echo "::notice::every failure was infrastructure — re-running the failed jobs once."
+            echo "::notice::every failure was infrastructure — re-running the failed jobs (attempt $ATTEMPT failed)."
             gh run rerun "$RUN_ID" --failed
           else
             echo "::notice::at least one failure is the project's own — not retrying."
