@@ -14,6 +14,7 @@ void main() {
   });
 
   tearDown(() async {
+    await DownloadStore.flushAllForTest();
     await root.delete(recursive: true);
   });
 

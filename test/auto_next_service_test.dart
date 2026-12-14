@@ -211,6 +211,7 @@ void main() {
     // its failure into a manifest that is no longer there.
     await downloads.pauseAll();
     await _waitFor(() => downloads.runningCount.value == 0, 'downloads to stop');
+    await DownloadStore.flushAllForTest();
     await root.delete(recursive: true);
   });
 

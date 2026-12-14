@@ -14,9 +14,29 @@ import 'package:player/utils/download/DownloadModels.dart';
 /// progress update can never interleave with a removal. Entries are kept in
 /// memory after the first load; [DownloadService] owns the mutations.
 class DownloadStore {
-  DownloadStore({this._rootOverride});
+  DownloadStore({this._rootOverride}) {
+    if (_rootOverride != null) _overridden.add(WeakReference(this));
+  }
 
   final Directory? _rootOverride;
+
+  /// The stores that were given their own root — which is what a test does.
+  static final List<WeakReference<DownloadStore>> _overridden = [];
+
+  /// Waits for every write queued so far on every store with a root override.
+  ///
+  /// A test that deletes its temporary directory must call this first: the
+  /// services write fire-and-forget, and a write that loses the race renames
+  /// its temp file into a directory that is gone — an unhandled
+  /// `PathNotFoundException` that fails whichever test happens to be running
+  /// by then (`test/temp_store_teardown_lint_test.dart` checks for the call).
+  @visibleForTesting
+  static Future<void> flushAllForTest() async {
+    for (final ref in List.of(_overridden)) {
+      await ref.target?.flush();
+    }
+    _overridden.removeWhere((ref) => ref.target == null);
+  }
   Directory? _root;
   final Map<String, List<DownloadEntry>> _entries = {};
   Future<void> _writeChain = Future.value();

@@ -132,6 +132,7 @@ void main() {
     final active = DownloadService.instance;
     await active.pauseAll();
     await active.settle();
+    await DownloadStore.flushAllForTest();
     await root.delete(recursive: true);
   });
 

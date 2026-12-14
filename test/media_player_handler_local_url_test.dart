@@ -89,6 +89,7 @@ void main() {
     ClientManager.testClientBuilder = null;
     // Let the handler's fire-and-forget lastPlayedAt stamp land first.
     await Future.delayed(const Duration(milliseconds: 50));
+    await DownloadStore.flushAllForTest();
     await root.delete(recursive: true);
   });
 

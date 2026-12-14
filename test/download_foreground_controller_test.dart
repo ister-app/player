@@ -41,6 +41,7 @@ void main() {
 
   tearDown(() async {
     controller.detach();
+    await DownloadStore.flushAllForTest();
     await root.delete(recursive: true);
   });
 
