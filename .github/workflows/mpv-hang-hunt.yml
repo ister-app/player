@@ -1,0 +1,84 @@
+name: mpv hang hunt
+
+# Started by hand, to catch the native hang that twice stopped the unit tests at their
+# last file (2026-12-13/14, media_player_handler_local_url_test, right after a second
+# `open`). It shows up in roughly 1 run in 30 on the runner and not at all on a
+# developer machine (40 runs), so the only way to get the stacks is to repeat the
+# libmpv test group here until the watchdog in ci/run-unit-tests.sh catches one.
+#
+# A shard that catches a hang stops, with the gdb stacks in its log and the iteration
+# in its summary — that is the result this workflow exists for, so the job stays green.
+# A test that simply fails turns it red. Delete this workflow once the hang is fixed.
+on:
+  workflow_dispatch:
+    inputs:
+      iterations:
+        description: Runs of the libmpv test group per shard (4 shards)
+        type: number
+        default: 30
+
+jobs:
+  hunt:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          channel: stable
+          flutter-version-file: pubspec.yaml
+          cache: true
+      - name: Cache pub dependencies
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.pub-cache
+          # No restore-keys fallback, for the same reason as workflow.yml's build job.
+          key: pub-${{ runner.os }}-${{ hashFiles('pubspec.lock') }}
+
+      # The same packages as workflow.yml's build job: the hang has to meet the same libmpv.
+      - name: Install dependencies from Apt
+        timeout-minutes: 30
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: |
+          printf 'http://azure.archive.ubuntu.com/ubuntu/\tpriority:1\nhttp://archive.ubuntu.com/ubuntu/\tpriority:2\n' | sudo tee /etc/apt/apt-mirrors.txt
+          sudo apt-get -o Acquire::Retries=3 update
+          sudo -E apt-get -o Acquire::Retries=3 install -y curl git unzip xz-utils zip libglu1-mesa clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev libstdc++-12-dev \
+            libmpv-dev mpv libsecret-1-0 libsecret-1-dev libjsoncpp26 libjsoncpp-dev gdb
+          mpv --version | head -n 1
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Repeat the libmpv tests until one hangs
+        env:
+          ITERATIONS: ${{ inputs.iterations }}
+          TEST_GROUPS: mpv
+          MPV_RETRY: '0'
+          # A file of this group takes seconds; two minutes is a hang.
+          TEST_PROCESS_LIMIT: '120'
+          # Symbols for libmpv and friends, so the stacks name functions.
+          DEBUGINFOD_URLS: https://debuginfod.ubuntu.com
+        run: |
+          for i in $(seq "$ITERATIONS"); do
+            echo "=================== iteration $i of $ITERATIONS"
+            rc=0
+            ci/run-unit-tests.sh > "$RUNNER_TEMP/iteration.log" 2>&1 || rc=$?
+            if [ "$rc" -eq 86 ]; then
+              cat "$RUNNER_TEMP/iteration.log"
+              echo "::warning::caught a hang in iteration $i — the stacks are in this log"
+              echo "Caught a hang in iteration $i of shard ${{ matrix.shard }}." >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            if [ "$rc" -ne 0 ]; then
+              cat "$RUNNER_TEMP/iteration.log"
+              echo "::error::iteration $i failed without a hang (exit $rc)"
+              exit "$rc"
+            fi
+            grep -E "All tests passed" "$RUNNER_TEMP/iteration.log" | tail -n 1
+          done
+          echo "No hang in $ITERATIONS iterations (shard ${{ matrix.shard }})." >> "$GITHUB_STEP_SUMMARY"

@@ -22,11 +22,18 @@
 #
 # Usage: ci/run-unit-tests.sh            (from the repository root)
 #   TEST_PROCESS_LIMIT=300   seconds one test file may take
+#   TEST_GROUPS="plain mpv"  which groups to run
+#   MPV_RETRY=1              0 = no second run; a hang then exits with 86, which is how
+#                            the hang hunt (mpv-hang-hunt.yml) tells "caught one" from
+#                            a failing test
+#   DEBUGINFOD_URLS          when set, gdb fetches debug symbols for the stacks
 set -uo pipefail
 
 cd "$(dirname "$0")/.."
 
 limit="${TEST_PROCESS_LIMIT:-300}"
+groups="${TEST_GROUPS:-plain mpv}"
+mpv_retry="${MPV_RETRY:-1}"
 
 # ccache's compiler links make the nativeapi build hook run `ccache -fPIC …` (see
 # CLAUDE.md); harmless to drop where there is no ccache.
@@ -46,7 +53,8 @@ gdb_cmd=()
 if command -v gdb >/dev/null; then
   # A hosted runner needs root to attach (ptrace_scope); a developer machine may not
   # have passwordless sudo, and then an unprivileged attempt is the best there is.
-  if sudo -n true 2>/dev/null; then gdb_cmd=(sudo gdb); else gdb_cmd=(gdb); fi
+  if sudo -n true 2>/dev/null; then gdb_cmd=(sudo -E gdb); else gdb_cmd=(gdb); fi
+  [ -z "${DEBUGINFOD_URLS:-}" ] || gdb_cmd+=(-iex "set debuginfod enabled on")
 fi
 
 # Kills any test process that outlives the limit, after printing where it is stuck.
@@ -88,16 +96,19 @@ run_group() {
 
 status=0
 
-if [ "${#plain_files[@]}" -gt 0 ]; then
+if [[ " $groups " == *" plain "* ]] && [ "${#plain_files[@]}" -gt 0 ]; then
   run_group plain "${plain_files[@]}" || status=$?
   if [ -s "$killed_flag" ]; then
     echo "::error::a test without libmpv blocked for more than ${limit}s — see the stacks above"
   fi
 fi
 
-if [ "${#mpv_files[@]}" -gt 0 ]; then
+if [[ " $groups " == *" mpv "* ]] && [ "${#mpv_files[@]}" -gt 0 ]; then
   mpv_status=0
   run_group mpv "${mpv_files[@]}" || mpv_status=$?
+  if [ "$mpv_status" -ne 0 ] && [ -s "$killed_flag" ] && [ "$mpv_retry" = 0 ]; then
+    exit 86
+  fi
   if [ "$mpv_status" -ne 0 ] && [ -s "$killed_flag" ]; then
     echo "::warning::a test process hung inside libmpv and was killed — running the mpv group once more"
     mpv_status=0
