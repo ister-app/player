@@ -1,5 +1,48 @@
 # Changelog
 
+## player v2.22.0
+
+The web player ships as an image; the Android and Linux builds are attached to this release.
+
+| Platform | Where |
+|---|---|
+| Web | `ghcr.io/ister-app/player:2.22.0` |
+| Android | `app-release.apk` below |
+| Linux | `app.ister.Player.flatpak` below |
+
+### Features
+
+- feat(player): volume slider in the music player on desktop and web ([`225fb6f`](https://github.com/ister-app/player/commit/225fb6f))
+- feat(desktop): keep running behind a tray icon and start at login ([`5ab70b4`](https://github.com/ister-app/player/commit/5ab70b4))
+- feat(playback): report the output volume and take it from a remote control ([`65650ab`](https://github.com/ister-app/player/commit/65650ab))
+
+### Fixes
+
+- fix(desktop): repaint a window that comes back from hidden ([`4b8929f`](https://github.com/ister-app/player/commit/4b8929f))
+- fix(playback): end the session of a queue that another one replaces ([`6f14f55`](https://github.com/ister-app/player/commit/6f14f55))
+
+### Other
+
+- ci: retire the hang hunt and the second run of the libmpv tests ([`439a30b`](https://github.com/ister-app/player/commit/439a30b))
+- ci: give the libmpv unit tests a PipeWire daemon ([`072554e`](https://github.com/ister-app/player/commit/072554e))
+- ci: one apt-install action for every Linux job ([`61639aa`](https://github.com/ister-app/player/commit/61639aa))
+- test(download): flush the store before a test deletes its temporary root ([`912f7bd`](https://github.com/ister-app/player/commit/912f7bd))
+- ci: a hand-started workflow that repeats the libmpv tests until one hangs ([`6a9d2c5`](https://github.com/ister-app/player/commit/6a9d2c5))
+- ci(release): do not hold the release for a compile gate that never got a runner ([`8ffbd66`](https://github.com/ister-app/player/commit/8ffbd66))
+- ci: cut the release before the platform builds, and retry only infrastructure ([`aebb8ee`](https://github.com/ister-app/player/commit/aebb8ee))
+- ci: dump the native stacks when the unit tests hang ([`2d3c698`](https://github.com/ister-app/player/commit/2d3c698))
+- ci: run the unit tests without an mpv audio output ([`37f057d`](https://github.com/ister-app/player/commit/37f057d))
+- ci(flatpak): update the bundled SDK in the container's writable layer ([`e9efb37`](https://github.com/ister-app/player/commit/e9efb37))
+- test(playback): wait for the offline progress write before removing its folder ([`1844789`](https://github.com/ister-app/player/commit/1844789))
+
+### Run
+
+```sh
+docker pull ghcr.io/ister-app/player:2.22.0
+```
+
+**Full changelog**: https://github.com/ister-app/player/compare/v2.21.0...v2.22.0
+
 ## player v2.21.0
 
 The web player ships as an image; the Android and Linux builds are attached to this release.
