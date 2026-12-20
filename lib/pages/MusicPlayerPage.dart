@@ -129,6 +129,9 @@ class _LocalPlayerController extends QueuePlayerViewController<MediaItem> {
   @override
   void setVolume(double value) =>
       unawaited(_handler.player.setVolume(value.clamp(0.0, 100.0)));
+
+  @override
+  ValueListenable<bool>? get volumeSetByReceiver => _handler.audioPassedThrough;
   Duration _position = Duration.zero;
   Duration _duration = Duration.zero;
   Duration _buffer = Duration.zero;

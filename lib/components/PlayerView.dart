@@ -95,6 +95,10 @@ abstract class PlayerViewController extends ChangeNotifier {
   ValueListenable<double>? get volume => null;
   void setVolume(double value) {}
 
+  /// True while [setVolume] changes nothing because the sound is passed
+  /// through to a receiver, which sets the volume then. Muting still works.
+  ValueListenable<bool>? get volumeSetByReceiver => null;
+
   /// Sleep timer is device-local, so only the local player offers it — a
   /// remote controller can't put someone else's device to sleep.
   bool get supportsSleepTimer => false;
@@ -716,6 +720,7 @@ class _PlayerViewState extends State<PlayerView>
             _VolumeRow(
                 volume: volume,
                 onChanged: controller.setVolume,
+                setByReceiver: controller.volumeSetByReceiver,
                 accent: _accent),
           _buildBottomBarButtons(context, loc, controller, listenTogether,
               hasMenuEntries),
@@ -1476,12 +1481,26 @@ class _SleepTimerButton extends StatelessWidget {
 /// Speaker button (mute/unmute) with a volume slider beside it. A remote
 /// control can turn the player's volume down, and without this nothing on a
 /// desktop or in a browser could turn it back up outside a video.
+class _NeverSetByReceiver implements ValueListenable<bool> {
+  const _NeverSetByReceiver();
+  @override
+  bool get value => false;
+  @override
+  void addListener(VoidCallback listener) {}
+  @override
+  void removeListener(VoidCallback listener) {}
+}
+
 class _VolumeRow extends StatefulWidget {
   const _VolumeRow(
-      {required this.volume, required this.onChanged, required this.accent});
+      {required this.volume,
+      required this.onChanged,
+      required this.accent,
+      this.setByReceiver});
 
   final ValueListenable<double> volume;
   final ValueChanged<double> onChanged;
+  final ValueListenable<bool>? setByReceiver;
   final ValueListenable<Color> accent;
 
   @override
@@ -1532,11 +1551,22 @@ class _VolumeRowState extends State<_VolumeRow> {
                       thumbShape:
                           const RoundSliderThumbShape(enabledThumbRadius: 6),
                     ),
-                    child: Slider(
-                      key: const ValueKey('player-volume-slider'),
-                      value: volume,
-                      max: 100,
-                      onChanged: widget.onChanged,
+                    child: ValueListenableBuilder<bool>(
+                      valueListenable:
+                          widget.setByReceiver ?? const _NeverSetByReceiver(),
+                      builder: (context, locked, _) {
+                        final slider = Slider(
+                          key: const ValueKey('player-volume-slider'),
+                          value: volume,
+                          max: 100,
+                          onChanged: locked ? null : widget.onChanged,
+                        );
+                        return locked
+                            ? Tooltip(
+                                message: loc.volumeSetByReceiver,
+                                child: slider)
+                            : slider;
+                      },
                     ),
                   ),
                 ),

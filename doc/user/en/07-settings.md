@@ -29,6 +29,12 @@ Tune how media is streamed to you:
 
 ![The playback settings page](../images/en/settings-playback.png)
 
+On Linux the page has one more switch, which is kept on this computer instead of with your account: **Pass surround sound through**. Normally the player decodes Dolby and DTS sound itself and plays it over as many speakers as your system's output is set up for. With the switch on it hands that sound to the output as it is in the file, for a receiver or soundbar to decode: Dolby Digital, Dolby Digital Plus, Dolby TrueHD, DTS and DTS-HD, with the Dolby Atmos and DTS:X they carry. It is off by default.
+
+- The sound server only lets through the formats that are enabled for the output. In `pavucontrol` that is under Output Devices → Advanced: tick what your receiver decodes. What the output does not take is decoded by the player after all; lossless DTS is first tried as plain DTS, which older receivers and optical outputs do take.
+- While sound is passed through, the receiver sets the volume and the volume slider is switched off. Muting still works: the player then decodes the sound itself for as long as it is muted, and so does listening along with someone else.
+- With **Transcoding** on, the converted video keeps the sound of the file as well (this needs a server that knows the option; an older one sends stereo).
+
 ## This device
 
 Unlike the settings above, these are stored on this device only and do not travel with your account.

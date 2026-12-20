@@ -3821,6 +3821,36 @@ abstract class AppLocalizations {
   /// **'What the player does on its own while something is playing.'**
   String get playbackHintDuringPlayback;
 
+  /// Section header on the playback settings page, above the surround pass-through switch (Linux only)
+  ///
+  /// In en, this message translates to:
+  /// **'Sound'**
+  String get playbackSectionSound;
+
+  /// Hint under the Sound section header: the setting is stored on the device, not on the server
+  ///
+  /// In en, this message translates to:
+  /// **'For this computer only, whichever server you play from.'**
+  String get playbackHintSound;
+
+  /// Switch that hands Dolby and DTS sound undecoded to a receiver or soundbar
+  ///
+  /// In en, this message translates to:
+  /// **'Pass surround sound through'**
+  String get audioPassthrough;
+
+  /// Explanation under the surround pass-through switch
+  ///
+  /// In en, this message translates to:
+  /// **'Hand Dolby and DTS sound to a receiver or soundbar as it is in the file, with Dolby Atmos and DTS:X. Enable the formats your receiver decodes for the output in your system\'s sound settings; the receiver then sets the volume.'**
+  String get audioPassthroughDescription;
+
+  /// Tooltip on the disabled volume slider while sound is passed through to a receiver
+  ///
+  /// In en, this message translates to:
+  /// **'Your receiver sets the volume while surround sound is passed through'**
+  String get volumeSetByReceiver;
+
   /// Intro paragraph at the top of the sleep timer page
   ///
   /// In en, this message translates to:

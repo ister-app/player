@@ -2263,6 +2263,24 @@ class AppLocalizationsEn extends AppLocalizations {
       'What the player does on its own while something is playing.';
 
   @override
+  String get playbackSectionSound => 'Sound';
+
+  @override
+  String get playbackHintSound =>
+      'For this computer only, whichever server you play from.';
+
+  @override
+  String get audioPassthrough => 'Pass surround sound through';
+
+  @override
+  String get audioPassthroughDescription =>
+      'Hand Dolby and DTS sound to a receiver or soundbar as it is in the file, with Dolby Atmos and DTS:X. Enable the formats your receiver decodes for the output in your system\'s sound settings; the receiver then sets the volume.';
+
+  @override
+  String get volumeSetByReceiver =>
+      'Your receiver sets the volume while surround sound is passed through';
+
+  @override
   String get sleepTimerIntro =>
       'The sleep timer stops playback after a while or after a number of items. It is stored on this device only.';
 

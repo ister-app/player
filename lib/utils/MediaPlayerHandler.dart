@@ -45,6 +45,7 @@ import 'ImageUtil.dart';
 import 'PlayQueueService.dart';
 import 'SleepTimerService.dart';
 import 'playback/AndroidAutoBrowser.dart';
+import 'playback/AudioPassthrough.dart';
 import 'playback/MpvSetup.dart';
 import 'playback/PlaybackCore.dart';
 import 'playback/PlaybackVolume.dart';
@@ -88,6 +89,10 @@ class MediaPlayerHandler extends BaseAudioHandler
     // trouble and that log is a small rotating file) and with the stream
     // token mpv quotes in URLs taken out.
     _player.stream.log.listen((e) {
+      _passthrough.onLog(e.prefix, e.text);
+      // While sound is passed through the log runs at verbose level, for the
+      // one line that tells the output refused it; the rest of that is noise.
+      if (!_mpvLogLevelsKept.contains(e.level)) return;
       debugPrint('[mpv][${e.level}] ${e.prefix}: ${e.text}');
       final line = _mpvLogThrottle.admit(VideoLoadState.redact(
           '[mpv][${e.level}] ${e.prefix}: ${e.text.trimRight()}'));
@@ -148,6 +153,7 @@ class MediaPlayerHandler extends BaseAudioHandler
       _listenToErrors();
       _listenToSession();
       applyMpvNetworkOptions(_player);
+      _startAudioPassthrough();
       _stall.start();
       StreamTokenService.tokenVersion.addListener(_refreshArtworkTokens);
       SleepTimerService.instance.onExpire = suspendPlayback;
@@ -1786,7 +1792,10 @@ class MediaPlayerHandler extends BaseAudioHandler
     return ImageUtil.buildMediaFileUrl(mf,
             token: StreamTokenService.getToken(srv),
             direct: directPlay,
-            transcode: transcode) ??
+            transcode: transcode,
+            // Passing sound through: the re-encoded variants keep the audio
+            // of the file, which is all a receiver decodes.
+            copyAudio: transcode && AudioPassthroughPreferences.active) ??
         '';
   }
 
@@ -1846,6 +1855,7 @@ class MediaPlayerHandler extends BaseAudioHandler
         // playing while the new (HLS) stream loads — otherwise there's audible
         // overlap until _player.open() finishes buffering the next item.
         await _player.stop();
+        await _passthrough.noteOpening();
         await _player.open(media, play: autoPlay);
         // Web: open() fires element.play() and swallows a rejected play
         // promise into the error stream (a load() from the detach/attach of
@@ -2853,6 +2863,30 @@ class MediaPlayerHandler extends BaseAudioHandler
   /// Re-opens hung loads, skips failed ones and advances past near-end
   /// stalls; see [StallWatchdog].
   late final StallWatchdog _stall = StallWatchdog(this);
+
+  /// mpv's `fatal`/`error`/`warn`: what [PlayerConfiguration.logLevel] asks
+  /// for, and all that is printed and kept.
+  static const _mpvLogLevelsKept = {'fatal', 'error', 'warn'};
+
+  late final AudioPassthroughController _passthrough =
+      AudioPassthroughController(
+          mpv: PlayerPassthroughMpv(_player), following: () => _followMode);
+
+  /// Whether the sound goes to a receiver as it is in the file: the volume
+  /// is the receiver's then, and the one here changes nothing.
+  ValueListenable<bool> get audioPassedThrough => _passthrough.passedThrough;
+
+  // Everything that decides whether sound may be passed through re-applies
+  // it: the setting, muting (volume 0), the speed and playing along.
+  void _startAudioPassthrough() {
+    if (!audioPassthroughSupported) return;
+    void apply() => unawaited(_passthrough.apply());
+    AudioPassthroughPreferences.enabled.addListener(apply);
+    followModeNotifier.addListener(apply);
+    _player.stream.volume.map((v) => v > 0).distinct().listen((_) => apply());
+    _player.stream.rate.distinct().listen((_) => apply());
+    unawaited(AudioPassthroughPreferences.ensureLoaded());
+  }
 
   /// Listening along with another device's session: its heartbeat, the
   /// now-playing subscription and the tight-sync loop; see [FollowSession].

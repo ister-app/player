@@ -109,17 +109,22 @@ class ImageUtil {
   /// dead in-manifest tracks show up next to the external ones.
   static const String subtitleFormat = kIsWeb ? 'WEBVTT' : 'SRT';
 
-  static String? buildMediaFileUrl(Fragment$fragmentMediaFiles? mediaFile, {String? token, bool direct = true, bool transcode = true}) {
+  static String? buildMediaFileUrl(Fragment$fragmentMediaFiles? mediaFile, {String? token, bool direct = true, bool transcode = true, bool copyAudio = false}) {
     if (mediaFile == null) return null;
     return buildMasterUrl(mediaFile.directory.servingNode.url, mediaFile.id,
-        token: token, direct: direct, transcode: transcode);
+        token: token, direct: direct, transcode: transcode, copyAudio: copyAudio);
   }
 
   /// The HLS master URL for a media file known by node and id (downloads
   /// resume without the fragment object).
+  ///
+  /// With [copyAudio] the re-encoded variants carry the audio as it is in the
+  /// file instead of AAC, for a player that hands it to a receiver. Left out
+  /// of the URL when false, so every other request keeps the address it had;
+  /// a server from before the option ignores it.
   static String buildMasterUrl(String nodeUrl, String mediaFileId,
-      {String? token, bool direct = true, bool transcode = true}) {
-    final base = '$nodeUrl/hls/$mediaFileId/master.m3u8?direct=$direct&transcode=$transcode&subtitleFormat=$subtitleFormat';
+      {String? token, bool direct = true, bool transcode = true, bool copyAudio = false}) {
+    final base = '$nodeUrl/hls/$mediaFileId/master.m3u8?direct=$direct&transcode=$transcode&subtitleFormat=$subtitleFormat${copyAudio ? '&copyAudio=true' : ''}';
     return token != null ? '$base&token=$token' : base;
   }
 }

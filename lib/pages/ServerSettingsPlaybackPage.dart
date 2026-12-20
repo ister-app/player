@@ -1,7 +1,10 @@
+import 'dart:async';
+
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:player/utils/PlaybackPreferences.dart';
+import 'package:player/utils/playback/AudioPassthrough.dart';
 
 import '../components/SettingsSection.dart';
 import '../l10n/app_localizations.dart';
@@ -32,6 +35,7 @@ class _ServerSettingsPlaybackPageState
   void initState() {
     super.initState();
     _preferencesFuture = _loadPreferences();
+    unawaited(AudioPassthroughPreferences.ensureLoaded());
   }
 
   Future<void> _loadPreferences() async {
@@ -160,6 +164,28 @@ class _ServerSettingsPlaybackPageState
                   ),
                 ],
               ),
+              // Not one of the server's settings: it is about the receiver
+              // this computer is wired to.
+              if (audioPassthroughSupported)
+                SettingsSection(
+                  key: const ValueKey('playback-section-sound'),
+                  title: loc.playbackSectionSound,
+                  hint: loc.playbackHintSound,
+                  children: [
+                    ValueListenableBuilder<bool>(
+                      valueListenable: AudioPassthroughPreferences.enabled,
+                      builder: (context, enabled, _) => SwitchListTile(
+                        key: const ValueKey('playback-audio-passthrough'),
+                        secondary: const Icon(Icons.surround_sound_outlined),
+                        title: Text(loc.audioPassthrough),
+                        subtitle: Text(loc.audioPassthroughDescription),
+                        value: enabled,
+                        onChanged: (value) => unawaited(
+                            AudioPassthroughPreferences.setEnabled(value)),
+                      ),
+                    ),
+                  ],
+                ),
             ],
           );
         },

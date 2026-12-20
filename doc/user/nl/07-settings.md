@@ -29,6 +29,12 @@ Bepaal hoe media naar je wordt gestreamd:
 
 ![De pagina met afspeelinstellingen](../images/nl/settings-playback.png)
 
+Op Linux heeft de pagina nog een schakelaar, die op deze computer wordt bewaard en niet bij je account: **Surroundgeluid doorgeven**. Normaal decodeert de speler Dolby- en DTS-geluid zelf en speelt het af over zoveel luidsprekers als de uitvoer van je systeem is ingesteld. Met de schakelaar aan geeft hij dat geluid door zoals het in het bestand zit, zodat een receiver of soundbar het decodeert: Dolby Digital, Dolby Digital Plus, Dolby TrueHD, DTS en DTS-HD, met de Dolby Atmos en DTS:X die erin zitten. Hij staat standaard uit.
+
+- De geluidsserver laat alleen de formaten door die voor de uitvoer zijn aangezet. In `pavucontrol` staat dat onder Uitvoerapparaten → Geavanceerd: vink aan wat je receiver decodeert. Wat de uitvoer niet aanneemt, decodeert de speler alsnog zelf; lossless DTS wordt eerst nog als gewone DTS geprobeerd, wat oudere receivers en optische uitgangen wel aannemen.
+- Zolang geluid wordt doorgegeven regelt de receiver het volume en staat de volumeschuif uit. Dempen werkt nog wel: de speler decodeert het geluid dan zelf zolang het gedempt is, en dat doet hij ook bij meeluisteren met iemand anders.
+- Met **Transcoderen** aan houdt de omgezette video ook het geluid van het bestand (daarvoor is een server nodig die de optie kent; een oudere stuurt stereo).
+
 ## Dit apparaat
 
 Anders dan hierboven worden deze instellingen alleen op dit apparaat bewaard; ze reizen niet mee met je account.

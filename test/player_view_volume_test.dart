@@ -12,6 +12,10 @@ class _FakeController extends PlayerViewController {
 
   final bool withVolume;
   final ValueNotifier<double> level = ValueNotifier(80);
+  final ValueNotifier<bool> receiver = ValueNotifier(false);
+
+  @override
+  ValueListenable<bool>? get volumeSetByReceiver => receiver;
 
   @override
   ValueListenable<double>? get volume => withVolume ? level : null;
@@ -131,6 +135,29 @@ void main() {
     await tester.pump();
 
     expect(controller.level.value, closeTo(25, 6));
+  });
+
+  testWidgets('the slider is off while a receiver sets the volume',
+      (tester) async {
+    final controller = _FakeController();
+    await pump(tester, controller, const Size(705, 750));
+
+    controller.receiver.value = true;
+    await tester.pump();
+    expect(tester.widget<Slider>(find.byKey(slider)).onChanged, isNull);
+    final rect = tester.getRect(find.byKey(slider));
+    await tester.tapAt(Offset(rect.left + rect.width * 0.25, rect.center.dy));
+    await tester.pump();
+    expect(controller.level.value, 80);
+
+    // Muting still works: it has the player decode the sound itself.
+    await tester.tap(find.byKey(mute));
+    await tester.pump();
+    expect(controller.level.value, 0);
+
+    controller.receiver.value = false;
+    await tester.pump();
+    expect(tester.widget<Slider>(find.byKey(slider)).onChanged, isNotNull);
   });
 
   testWidgets('the slider follows a volume set elsewhere', (tester) async {

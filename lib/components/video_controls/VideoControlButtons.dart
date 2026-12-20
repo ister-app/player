@@ -229,6 +229,17 @@ class _VolumeButtonState extends State<VolumeButton> {
   bool _hovered = false;
   double _lastNonZeroVolume = 100;
 
+  // While the sound is passed through to a receiver the slider does nothing:
+  // show that. Muting still works (it has the player decode the sound).
+  Widget _passedThroughAware(
+          AppLocalizations loc, Widget Function(bool locked) build) =>
+      ValueListenableBuilder<bool>(
+        valueListenable: MediaPlayerHandler.instance.audioPassedThrough,
+        builder: (context, locked, _) => locked
+            ? Tooltip(message: loc.volumeSetByReceiver, child: build(true))
+            : build(false),
+      );
+
   @override
   Widget build(BuildContext context) {
     final player = MediaPlayerHandler.instance.player;
@@ -264,7 +275,7 @@ class _VolumeButtonState extends State<VolumeButton> {
                 child: SizedBox(
                   width: _hovered ? 84 : 0,
                   child: _hovered
-                      ? SliderTheme(
+                      ? _passedThroughAware(loc, (locked) => SliderTheme(
                           data: SliderThemeData(
                             trackHeight: 3,
                             activeTrackColor: accent,
@@ -276,11 +287,14 @@ class _VolumeButtonState extends State<VolumeButton> {
                                 enabledThumbRadius: 6),
                           ),
                           child: Slider(
+                            key: const ValueKey('video-volume-slider'),
                             value: volume.clamp(0.0, 100.0),
                             max: 100,
-                            onChanged: (v) => unawaited(player.setVolume(v)),
+                            onChanged: locked
+                                ? null
+                                : (v) => unawaited(player.setVolume(v)),
                           ),
-                        )
+                        ))
                       : null,
                 ),
               ),

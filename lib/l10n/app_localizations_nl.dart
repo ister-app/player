@@ -2273,6 +2273,24 @@ class AppLocalizationsNl extends AppLocalizations {
       'Wat de speler uit zichzelf doet terwijl er iets speelt.';
 
   @override
+  String get playbackSectionSound => 'Geluid';
+
+  @override
+  String get playbackHintSound =>
+      'Alleen voor deze computer, vanaf welke server je ook afspeelt.';
+
+  @override
+  String get audioPassthrough => 'Surroundgeluid doorgeven';
+
+  @override
+  String get audioPassthroughDescription =>
+      'Geef Dolby- en DTS-geluid door aan een receiver of soundbar zoals het in het bestand zit, met Dolby Atmos en DTS:X. Zet de formaten die je receiver decodeert aan voor de uitvoer in de geluidsinstellingen van je systeem; de receiver regelt dan het volume.';
+
+  @override
+  String get volumeSetByReceiver =>
+      'Je receiver regelt het volume zolang surroundgeluid wordt doorgegeven';
+
+  @override
   String get sleepTimerIntro =>
       'De slaaptimer stopt het afspelen na een tijd of na een aantal items. Hij wordt alleen op dit apparaat bewaard.';
 

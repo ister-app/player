@@ -61,6 +61,10 @@ modules:
       - --disable-programs
       - --disable-encoders
       - --disable-muxers
+      # What mpv wraps Dolby/DTS sound in to pass it through to a receiver
+      # (AudioPassthrough.dart). Without it mpv waits for sound that never
+      # comes.
+      - --enable-muxer=spdif
       # Hardware decode is the difference between smooth and slideshow HEVC on
       # handheld APUs (Steam Deck). Autodetect would pick VA-API up silently
       # when libva happens to be in the SDK; making it explicit turns a missing
