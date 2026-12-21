@@ -1,5 +1,27 @@
 # Changelog
 
+## player v2.23.0
+
+The web player ships as an image; the Android and Linux builds are attached to this release.
+
+| Platform | Where |
+|---|---|
+| Web | `ghcr.io/ister-app/player:2.23.0` |
+| Android | `app-release.apk` below |
+| Linux | `app.ister.Player.flatpak` below |
+
+### Features
+
+- feat(playback): pass surround sound through to a receiver on Linux ([`6c0de6a`](https://github.com/ister-app/player/commit/6c0de6a))
+
+### Run
+
+```sh
+docker pull ghcr.io/ister-app/player:2.23.0
+```
+
+**Full changelog**: https://github.com/ister-app/player/compare/v2.22.0...v2.23.0
+
 ## player v2.22.0
 
 The web player ships as an image; the Android and Linux builds are attached to this release.
