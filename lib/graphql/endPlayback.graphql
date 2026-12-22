@@ -1,0 +1,5 @@
+# The player closed: the server ends the playback session at once instead of
+# 60 s after the last heartbeat, and stops transcoding for this viewer.
+mutation endPlayback($playQueueId: ID!) {
+    endPlayback(playQueueId: $playQueueId)
+}

@@ -2198,13 +2198,27 @@ class MediaPlayerHandler extends BaseAudioHandler
         ? playbackState.value.position
         : _player.state.position;
     _teardownCount++;
+    // Whose session this was has to be read before the follow state and the
+    // queue are cleared below: only the owner of a session may end it.
+    final endedClient = _followMode ? null : graphQLClient;
+    final endedQueueId = _followMode ? null : playQueue?.id;
     await stopFollowing();
     _intendsToPlay = false;
     _sync.stopHeartbeat();
     _stopCommandSubscription();
-    if (flushProgress) {
-      unawaited(_sync.syncProgress(_player.state.position,
-          force: true, playState: Enum$PlayState.PAUSED));
+    final lastFlush = flushProgress
+        ? _sync.syncProgress(_player.state.position,
+            force: true, playState: Enum$PlayState.PAUSED)
+        : Future<void>.value();
+    if (endedClient != null && endedQueueId != null) {
+      // After the last progress update, never before it: an update that
+      // arrives later would bring the session back for another minute. The
+      // server stops transcoding for this viewer once the session is gone.
+      unawaited(lastFlush
+          .catchError((_) {})
+          .then((_) => _playQueueService.endPlayback(endedClient, endedQueueId)));
+    } else {
+      unawaited(lastFlush);
     }
     SleepTimerService.instance.notifyPlaybackStopped();
     // Remember where an own stop landed, for the play button on the page that

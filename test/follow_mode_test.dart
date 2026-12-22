@@ -143,7 +143,12 @@ MockClient _fakeGraphQL({
       final body = json.decode(request.body) as Map<String, dynamic>;
       final query = body['query'] as String? ?? '';
       Map<String, dynamic> payload;
-      if (query.contains('followPlayQueue')) {
+      if (query.contains('mutation endPlayback')) {
+        operations.add('endPlayback');
+        payload = {
+          'data': {'__typename': 'Mutation', 'endPlayback': true}
+        };
+      } else if (query.contains('followPlayQueue')) {
         operations.add('followPlayQueue');
         payload = {
           'data': {
@@ -448,6 +453,12 @@ void main() {
 
     // Followers and remote controls learn about the stop over the bus.
     expect(operations, contains('sendPlaybackCommand'));
+    // And the server is told the session is over, so it can stop transcoding
+    // for it — after the last progress update, which would otherwise bring
+    // the session back.
+    await pumpEventQueue();
+    expect(operations, contains('endPlayback'));
+    expect(operations.last, 'endPlayback');
     expect(handler.playQueue, isNull);
     expect(handler.mediaItem.valueOrNull, isNull);
     expect(handler.queue.value, isEmpty);
@@ -464,6 +475,9 @@ void main() {
 
     // No STOP on the bus: the leader's session keeps playing without us.
     expect(operations, isNot(contains('sendPlaybackCommand')));
+    // Nor is the session ended: it is the leader's, not ours.
+    await pumpEventQueue();
+    expect(operations, isNot(contains('endPlayback')));
     expect(handler.followMode, isFalse);
     expect(handler.playQueue, isNull);
     expect(handler.mediaItem.valueOrNull, isNull);

@@ -12,6 +12,7 @@ import 'package:player/graphql/movePlayQueueItem.graphql.dart';
 import 'package:player/graphql/removeFollower.graphql.dart';
 import 'package:player/graphql/removePlayQueueItem.graphql.dart';
 import 'package:player/graphql/schema.graphql.dart';
+import 'package:player/graphql/endPlayback.graphql.dart';
 import 'package:player/graphql/sendPlaybackCommand.graphql.dart';
 import 'package:player/graphql/sessionFollowers.graphql.dart';
 import 'package:player/utils/LoggerService.dart';
@@ -348,6 +349,29 @@ class PlayQueueService {
     }
     return Mutation$sendPlaybackCommand.fromJson(result.data!)
         .sendPlaybackCommand;
+  }
+
+  /// Tells the server this device's playback session of [playQueueId] is over,
+  /// so it does not have to wait 60 s for the heartbeats to be missed — which
+  /// is what lets it stop transcoding for a viewer who clicked away. Never
+  /// throws and reports nothing: a server that predates the mutation, or one
+  /// that cannot be reached, simply expires the session the old way.
+  Future<void> endPlayback(
+      GraphQLClient graphQLClient, String playQueueId) async {
+    try {
+      final QueryResult result = await graphQLClient.mutate(MutationOptions(
+          document: documentNodeMutationendPlayback,
+          fetchPolicy: FetchPolicy.noCache,
+          cacheRereadPolicy: CacheRereadPolicy.ignoreAll,
+          variables:
+              Variables$Mutation$endPlayback(playQueueId: playQueueId).toJson()));
+      final exception = result.exception;
+      if (exception != null && !isUnknownFieldError(exception)) {
+        LoggerService().logger.d('endPlayback not delivered: $exception');
+      }
+    } catch (e) {
+      LoggerService().logger.d('endPlayback failed: $e');
+    }
   }
 
   /// Registers ([active] true) or deregisters this device as a follower of
