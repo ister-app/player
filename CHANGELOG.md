@@ -1,5 +1,27 @@
 # Changelog
 
+## player v2.24.0
+
+The web player ships as an image; the Android and Linux builds are attached to this release.
+
+| Platform | Where |
+|---|---|
+| Web | `ghcr.io/ister-app/player:2.24.0` |
+| Android | `app-release.apk` below |
+| Linux | `app.ister.Player.flatpak` below |
+
+### Features
+
+- feat(playback): tell the server when a session is stopped ([`96a0f97`](https://github.com/ister-app/player/commit/96a0f97))
+
+### Run
+
+```sh
+docker pull ghcr.io/ister-app/player:2.24.0
+```
+
+**Full changelog**: https://github.com/ister-app/player/compare/v2.23.0...v2.24.0
+
 ## player v2.23.0
 
 The web player ships as an image; the Android and Linux builds are attached to this release.
